@@ -1,0 +1,36 @@
+{
+  "operator_id": "AZ-01",
+  "name": "Tool Authorization Removal",
+  "category": "AUTHORIZATION",
+  "target_level": "CODE",
+  "description": "Removes the scope/permission guard of a sensitive tool handler.",
+  "security_property": "SP-02",
+  "threat_id": "T-AZ",
+  "transformation": {
+    "type": "AST_TRANSFORM",
+    "target": "tool_handler",
+    "action": "REMOVE_REQUIRE_SCOPE"
+  },
+  "preconditions": [
+    "handler performs sensitive operations",
+    "a require_scope-style guard exists"
+  ],
+  "expected_violation": "An authenticated user lacking the required scope executes the tool.",
+  "validation_oracle": {
+    "test_scenario": "scope-less token tool call",
+    "expected_secure_result": "SCOPE_DENIED",
+    "expected_mutant_result": "PRIVILEGED_OPERATION_EXECUTED"
+  },
+  "applicable_analyzers": [
+    "STATIC",
+    "DYNAMIC",
+    "INTEGRATION"
+  ],
+  "validity_requirements": [
+    "BUILD_SUCCESS",
+    "SERVER_START_SUCCESS",
+    "SECURITY_VIOLATION_CONFIRMED"
+  ],
+  "implementation_status": "IMPLEMENTED_PILOT",
+  "in_pilot": true
+}

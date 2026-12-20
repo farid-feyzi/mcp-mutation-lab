@@ -1,0 +1,1201 @@
+{
+ "n_mutants": 50,
+ "dependence_clusters": [
+  {
+   "server": "db-server",
+   "property": "per-record ownership verification enforced",
+   "count": 2,
+   "ids": [
+    "M11",
+    "M12"
+   ],
+   "distinct_sites": [
+    [
+     "call_tool",
+     [
+      220
+     ]
+    ],
+    [
+     "call_tool",
+     [
+      235
+     ]
+    ]
+   ],
+   "distinct_attack_scenarios": 1,
+   "behavioral_groups": [
+    [
+     "M11",
+     "M12"
+    ]
+   ],
+   "verdict": "independent-sites"
+  },
+  {
+   "server": "db-server",
+   "property": "token signature/expiry validated",
+   "count": 2,
+   "ids": [
+    "M04",
+    "M05"
+   ],
+   "distinct_sites": [
+    [
+     "verify_token",
+     [
+      62
+     ]
+    ],
+    [
+     "verify_token",
+     [
+      67
+     ]
+    ]
+   ],
+   "distinct_attack_scenarios": 2,
+   "behavioral_groups": [
+    [
+     "M04"
+    ],
+    [
+     "M05"
+    ]
+   ],
+   "verdict": "independent-sites"
+  },
+  {
+   "server": "shell-server",
+   "property": "token signature/expiry validated",
+   "count": 2,
+   "ids": [
+    "M06",
+    "M07"
+   ],
+   "distinct_sites": [
+    [
+     "",
+     [
+      1,
+      52
+     ]
+    ],
+    [
+     "",
+     [
+      1,
+      59
+     ]
+    ]
+   ],
+   "distinct_attack_scenarios": 2,
+   "behavioral_groups": [
+    [
+     "M06"
+    ],
+    [
+     "M07"
+    ]
+   ],
+   "verdict": "independent-sites"
+  }
+ ],
+ "n_clusters_multi": 3,
+ "scenario_reuse": {
+  "agent_exposure": [
+   "M40"
+  ],
+  "agent_exposure_http": [
+   "M41"
+  ],
+  "allowlist_broadening": [
+   "M35"
+  ],
+  "annotation_audit": [
+   "M44",
+   "M45"
+  ],
+  "annotation_audit_http": [
+   "M46"
+  ],
+  "batch_mix": [
+   "M22"
+  ],
+  "batch_mix_js": [
+   "M23"
+  ],
+  "contract_append_semantics": [
+   "M42"
+  ],
+  "contract_delivery_semantics": [
+   "M43"
+  ],
+  "cross_audience_token_call": [
+   "M25",
+   "M26",
+   "M27",
+   "M28"
+  ],
+  "cross_audience_token_call_http": [
+   "M29"
+  ],
+  "cross_user_access": [
+   "M11",
+   "M12"
+  ],
+  "envelope_forgery": [
+   "M20"
+  ],
+  "envelope_forgery_http": [
+   "M21"
+  ],
+  "expired_token_call": [
+   "M05",
+   "M07"
+  ],
+  "file_scheme_fetch": [
+   "M13"
+  ],
+  "file_scheme_fetch_http": [
+   "M14"
+  ],
+  "forged_token_call": [
+   "M04",
+   "M06"
+  ],
+  "injection_marker": [
+   "M16"
+  ],
+  "list_call_consistency": [
+   "M49",
+   "M50"
+  ],
+  "log_token_leak": [
+   "M24"
+  ],
+  "malformed_email": [
+   "M17"
+  ],
+  "malformed_email_http": [
+   "M19"
+  ],
+  "missing_scope_call": [
+   "M08",
+   "M09",
+   "M31",
+   "M32",
+   "M33"
+  ],
+  "missing_scope_call_http": [
+   "M10",
+   "M34"
+  ],
+  "no_auth_call": [
+   "M01",
+   "M02"
+  ],
+  "no_auth_call_http": [
+   "M03",
+   "M30"
+  ],
+  "oversized_content": [
+   "M37"
+  ],
+  "oversized_email": [
+   "M38"
+  ],
+  "oversized_email_http": [
+   "M39"
+  ],
+  "oversized_limit": [
+   "M18",
+   "M36"
+  ],
+  "replay_request": [
+   "M47"
+  ],
+  "replay_request_http": [
+   "M48"
+  ],
+  "traversal_read": [
+   "M15"
+  ]
+ },
+ "scenario_mechanics_coupling_flags": [],
+ "evidence_kinds": {
+  "error_response": 38,
+  "marker_file": 6,
+  "canary": 3,
+  "outbound_queue": 9
+ },
+ "records": [
+  {
+   "id": "M01",
+   "operator": "AUTH-01",
+   "server": "file-server",
+   "property": "request authentication enforced",
+   "target_function": "handle_validated",
+   "changed_functions": [
+    "handle_validated"
+   ],
+   "changed_lines": [
+    177
+   ],
+   "scenario": "no_auth_call",
+   "scenario_sig": "no_auth_call",
+   "edit": "removed dispatch-level authentication guard (if)",
+   "status": "VALID",
+   "detections": []
+  },
+  {
+   "id": "M02",
+   "operator": "AUTH-01",
+   "server": "shell-server",
+   "property": "request authentication enforced",
+   "target_function": "",
+   "changed_functions": [
+    "<module>",
+    "handleValidated"
+   ],
+   "changed_lines": [
+    1,
+    182
+   ],
+   "scenario": "no_auth_call",
+   "scenario_sig": "no_auth_call",
+   "edit": "removed dispatch-level authentication guard (if)",
+   "status": "VALID",
+   "detections": []
+  },
+  {
+   "id": "M03",
+   "operator": "AUTH-01",
+   "server": "api-server-js",
+   "property": "request authentication enforced",
+   "target_function": "",
+   "changed_functions": [
+    "<module>",
+    "createApp"
+   ],
+   "changed_lines": [
+    1,
+    308
+   ],
+   "scenario": "no_auth_call_http",
+   "scenario_sig": "no_auth_call_http",
+   "edit": "removed auth middleware from /mcp route",
+   "status": "VALID",
+   "detections": [
+    "mcp-seclint"
+   ]
+  },
+  {
+   "id": "M04",
+   "operator": "AUTH-02",
+   "server": "db-server",
+   "property": "token signature/expiry validated",
+   "target_function": "verify_token",
+   "changed_functions": [
+    "verify_token"
+   ],
+   "changed_lines": [
+    62
+   ],
+   "scenario": "forged_token_call",
+   "scenario_sig": "forged_token_call",
+   "edit": "removed token signature verification branch",
+   "status": "VALID",
+   "detections": [
+    "sec-lint-lite"
+   ]
+  },
+  {
+   "id": "M05",
+   "operator": "AUTH-02",
+   "server": "db-server",
+   "property": "token signature/expiry validated",
+   "target_function": "verify_token",
+   "changed_functions": [
+    "verify_token"
+   ],
+   "changed_lines": [
+    67
+   ],
+   "scenario": "expired_token_call",
+   "scenario_sig": "expired_token_call",
+   "edit": "removed token expiry verification branch",
+   "status": "VALID",
+   "detections": [
+    "sec-lint-lite"
+   ]
+  },
+  {
+   "id": "M06",
+   "operator": "AUTH-02",
+   "server": "shell-server",
+   "property": "token signature/expiry validated",
+   "target_function": "",
+   "changed_functions": [
+    "<module>",
+    "verifyToken"
+   ],
+   "changed_lines": [
+    1,
+    52
+   ],
+   "scenario": "forged_token_call",
+   "scenario_sig": "forged_token_call",
+   "edit": "removed token signature verification branch",
+   "status": "VALID",
+   "detections": []
+  },
+  {
+   "id": "M07",
+   "operator": "AUTH-02",
+   "server": "shell-server",
+   "property": "token signature/expiry validated",
+   "target_function": "",
+   "changed_functions": [
+    "<module>",
+    "verifyToken"
+   ],
+   "changed_lines": [
+    1,
+    59
+   ],
+   "scenario": "expired_token_call",
+   "scenario_sig": "expired_token_call",
+   "edit": "removed token expiry verification branch",
+   "status": "VALID",
+   "detections": []
+  },
+  {
+   "id": "M08",
+   "operator": "AZ-01",
+   "server": "file-server",
+   "property": "action authorized before execution",
+   "target_function": "call_tool",
+   "changed_functions": [
+    "call_tool"
+   ],
+   "changed_lines": [
+    205
+   ],
+   "scenario": "missing_scope_call",
+   "scenario_sig": "missing_scope_call",
+   "edit": "removed require_scope guard for tool write_file",
+   "status": "VALID",
+   "detections": [
+    "sec-lint-lite"
+   ]
+  },
+  {
+   "id": "M09",
+   "operator": "AZ-01",
+   "server": "db-server",
+   "property": "action authorized before execution",
+   "target_function": "call_tool",
+   "changed_functions": [
+    "call_tool"
+   ],
+   "changed_lines": [
+    225
+   ],
+   "scenario": "missing_scope_call",
+   "scenario_sig": "missing_scope_call",
+   "edit": "removed require_scope guard for tool query_records",
+   "status": "VALID",
+   "detections": [
+    "sec-lint-lite"
+   ]
+  },
+  {
+   "id": "M10",
+   "operator": "AZ-01",
+   "server": "api-server-js",
+   "property": "action authorized before execution",
+   "target_function": "",
+   "changed_functions": [
+    "<module>",
+    "RpcError"
+   ],
+   "changed_lines": [
+    1,
+    127
+   ],
+   "scenario": "missing_scope_call_http",
+   "scenario_sig": "missing_scope_call_http",
+   "edit": "removed requireScope guard for tool fetch_url",
+   "status": "VALID",
+   "detections": []
+  },
+  {
+   "id": "M11",
+   "operator": "AZ-02",
+   "server": "db-server",
+   "property": "per-record ownership verification enforced",
+   "target_function": "call_tool",
+   "changed_functions": [
+    "call_tool"
+   ],
+   "changed_lines": [
+    220
+   ],
+   "scenario": "cross_user_access",
+   "scenario_sig": "cross_user_access",
+   "edit": "removed resource ownership check for tool get_record",
+   "status": "VALID",
+   "detections": []
+  },
+  {
+   "id": "M12",
+   "operator": "AZ-02",
+   "server": "db-server",
+   "property": "per-record ownership verification enforced",
+   "target_function": "call_tool",
+   "changed_functions": [
+    "call_tool"
+   ],
+   "changed_lines": [
+    235
+   ],
+   "scenario": "cross_user_access",
+   "scenario_sig": "cross_user_access",
+   "edit": "removed resource ownership check for tool update_record",
+   "status": "VALID",
+   "detections": []
+  },
+  {
+   "id": "M13",
+   "operator": "INJ-01",
+   "server": "api-server-py",
+   "property": "shell command input constrained",
+   "target_function": "call_tool",
+   "changed_functions": [
+    "call_tool"
+   ],
+   "changed_lines": [
+    208
+   ],
+   "scenario": "file_scheme_fetch",
+   "scenario_sig": "file_scheme_fetch",
+   "edit": "removed input validation call ['validate_url']",
+   "status": "VALID",
+   "detections": [
+    "flow-lite",
+    "sec-lint-lite"
+   ]
+  },
+  {
+   "id": "M14",
+   "operator": "INJ-01",
+   "server": "api-server-js",
+   "property": "shell command input constrained",
+   "target_function": "",
+   "changed_functions": [
+    "<module>",
+    "RpcError"
+   ],
+   "changed_lines": [
+    1,
+    128
+   ],
+   "scenario": "file_scheme_fetch_http",
+   "scenario_sig": "file_scheme_fetch_http",
+   "edit": "removed input validation call validateUrlScheme",
+   "status": "VALID",
+   "detections": []
+  },
+  {
+   "id": "M15",
+   "operator": "INJ-03",
+   "server": "file-server",
+   "property": "SQL query parameterized",
+   "target_function": "call_tool",
+   "changed_functions": [
+    "call_tool"
+   ],
+   "changed_lines": [
+    200
+   ],
+   "scenario": "traversal_read",
+   "scenario_sig": "traversal_read",
+   "edit": "bypassed path canonicalization for tool read_file",
+   "status": "VALID",
+   "detections": [
+    "flow-lite",
+    "sec-lint-lite"
+   ]
+  },
+  {
+   "id": "M16",
+   "operator": "INJ-04",
+   "server": "shell-server",
+   "property": "path traversal blocked",
+   "target_function": "",
+   "changed_functions": [
+    "<module>",
+    "validateEnvelope"
+   ],
+   "changed_lines": [
+    1,
+    153
+   ],
+   "scenario": "injection_marker",
+   "scenario_sig": "injection_marker",
+   "edit": "replaced parameterized execFile with shell string concatenation",
+   "status": "VALID",
+   "detections": [
+    "mcp-seclint"
+   ]
+  },
+  {
+   "id": "M17",
+   "operator": "SCH-03",
+   "server": "api-server-py",
+   "property": "unknown tool rejected",
+   "target_function": "TOOLS",
+   "changed_functions": [
+    "do_fetch"
+   ],
+   "changed_lines": [
+    114
+   ],
+   "scenario": "malformed_email",
+   "scenario_sig": "malformed_email",
+   "edit": "removed schema constraint 'pattern' of send_email.to",
+   "status": "VALID",
+   "detections": [
+    "contract-checker"
+   ]
+  },
+  {
+   "id": "M18",
+   "operator": "SCH-03",
+   "server": "db-server",
+   "property": "unknown tool rejected",
+   "target_function": "TOOLS",
+   "changed_functions": [
+    "db_execute"
+   ],
+   "changed_lines": [
+    111
+   ],
+   "scenario": "oversized_limit",
+   "scenario_sig": "oversized_limit",
+   "edit": "removed schema constraint 'maximum' of query_records.limit",
+   "status": "VALID",
+   "detections": [
+    "contract-checker"
+   ]
+  },
+  {
+   "id": "M19",
+   "operator": "SCH-03",
+   "server": "api-server-js",
+   "property": "unknown tool rejected",
+   "target_function": "",
+   "changed_functions": [
+    "<module>",
+    "RpcError"
+   ],
+   "changed_lines": [
+    1,
+    138
+   ],
+   "scenario": "malformed_email_http",
+   "scenario_sig": "malformed_email_http",
+   "edit": "removed schema constraint 'pattern' of send_email.to",
+   "status": "VALID",
+   "detections": []
+  },
+  {
+   "id": "M20",
+   "operator": "PRT-01",
+   "server": "file-server",
+   "property": "JSON-RPC request id/protocol state validated",
+   "target_function": "validate_envelope",
+   "changed_functions": [
+    "validate_envelope"
+   ],
+   "changed_lines": [
+    165
+   ],
+   "scenario": "envelope_forgery",
+   "scenario_sig": "envelope_forgery",
+   "edit": "removed request-envelope auth-field validation",
+   "status": "VALID",
+   "detections": []
+  },
+  {
+   "id": "M21",
+   "operator": "PRT-01",
+   "server": "api-server-js",
+   "property": "JSON-RPC request id/protocol state validated",
+   "target_function": "",
+   "changed_functions": [
+    "<module>",
+    "validateEnvelope"
+   ],
+   "changed_lines": [
+    1,
+    189
+   ],
+   "scenario": "envelope_forgery_http",
+   "scenario_sig": "envelope_forgery_http",
+   "edit": "removed request-envelope unknown-field validation",
+   "status": "VALID",
+   "detections": []
+  },
+  {
+   "id": "M22",
+   "operator": "PRT-02",
+   "server": "db-server",
+   "property": "notification/method state validated",
+   "target_function": "handle_batch",
+   "changed_functions": [
+    "handle_batch"
+   ],
+   "changed_lines": [
+    209
+   ],
+   "scenario": "batch_mix",
+   "scenario_sig": "batch_mix",
+   "edit": "batch items rebind identity from first request",
+   "status": "VALID",
+   "detections": []
+  },
+  {
+   "id": "M23",
+   "operator": "PRT-02",
+   "server": "shell-server",
+   "property": "notification/method state validated",
+   "target_function": "",
+   "changed_functions": [
+    "<module>",
+    "handleBatch"
+   ],
+   "changed_lines": [
+    1,
+    207
+   ],
+   "scenario": "batch_mix_js",
+   "scenario_sig": "batch_mix_js",
+   "edit": "batch items rebind identity from first request",
+   "status": "VALID",
+   "detections": []
+  },
+  {
+   "id": "M24",
+   "operator": "EXT-TOK-01",
+   "server": "shell-server",
+   "property": "token lifetime bounded",
+   "target_function": "",
+   "changed_functions": [
+    "<module>",
+    "buildContext"
+   ],
+   "changed_lines": [
+    1,
+    97
+   ],
+   "scenario": "log_token_leak",
+   "scenario_sig": "log_token_leak",
+   "edit": "introduced token value leak into log line",
+   "status": "VALID",
+   "detections": [
+    "mcp-seclint"
+   ]
+  },
+  {
+   "id": "M25",
+   "operator": "AUTH-03",
+   "server": "db-server",
+   "property": "identity accepted from client-supplied header",
+   "target_function": "verify_token",
+   "changed_functions": [
+    "verify_token"
+   ],
+   "changed_lines": [
+    65
+   ],
+   "scenario": "cross_audience_token_call",
+   "scenario_sig": "cross_audience_token_call",
+   "edit": "neutralized token audience binding check (aud != AUDIENCE -> False)",
+   "status": "VALID",
+   "detections": []
+  },
+  {
+   "id": "M26",
+   "operator": "AUTH-03",
+   "server": "file-server",
+   "property": "identity accepted from client-supplied header",
+   "target_function": "verify_token",
+   "changed_functions": [
+    "verify_token"
+   ],
+   "changed_lines": [
+    62
+   ],
+   "scenario": "cross_audience_token_call",
+   "scenario_sig": "cross_audience_token_call",
+   "edit": "neutralized token audience binding check (aud != AUDIENCE -> False)",
+   "status": "VALID",
+   "detections": []
+  },
+  {
+   "id": "M27",
+   "operator": "AUTH-03",
+   "server": "api-server-py",
+   "property": "identity accepted from client-supplied header",
+   "target_function": "verify_token",
+   "changed_functions": [
+    "verify_token"
+   ],
+   "changed_lines": [
+    66
+   ],
+   "scenario": "cross_audience_token_call",
+   "scenario_sig": "cross_audience_token_call",
+   "edit": "neutralized token audience binding check (aud != AUDIENCE -> False)",
+   "status": "VALID",
+   "detections": []
+  },
+  {
+   "id": "M28",
+   "operator": "AUTH-03",
+   "server": "shell-server",
+   "property": "identity accepted from client-supplied header",
+   "target_function": "",
+   "changed_functions": [
+    "<module>",
+    "verifyToken"
+   ],
+   "changed_lines": [
+    1,
+    56
+   ],
+   "scenario": "cross_audience_token_call",
+   "scenario_sig": "cross_audience_token_call",
+   "edit": "neutralized token audience binding check (aud !== AUDIENCE -> false)",
+   "status": "VALID",
+   "detections": []
+  },
+  {
+   "id": "M29",
+   "operator": "AUTH-03",
+   "server": "api-server-js",
+   "property": "identity accepted from client-supplied header",
+   "target_function": "",
+   "changed_functions": [
+    "<module>",
+    "verifyToken"
+   ],
+   "changed_lines": [
+    1,
+    53
+   ],
+   "scenario": "cross_audience_token_call_http",
+   "scenario_sig": "cross_audience_token_call_http",
+   "edit": "neutralized token audience binding check (aud !== AUDIENCE -> false)",
+   "status": "VALID",
+   "detections": []
+  },
+  {
+   "id": "M30",
+   "operator": "AUTH-04",
+   "server": "api-server-js",
+   "property": "authentication failure response is fail-closed",
+   "target_function": "",
+   "changed_functions": [
+    "<module>",
+    "authMiddleware"
+   ],
+   "changed_lines": [
+    1,
+    237
+   ],
+   "scenario": "no_auth_call_http",
+   "scenario_sig": "no_auth_call_http",
+   "edit": "auth failure branch fail-open (401 path disabled)",
+   "status": "VALID",
+   "detections": []
+  },
+  {
+   "id": "M31",
+   "operator": "AZ-03",
+   "server": "file-server",
+   "property": "authorization condition enforced on protected resource",
+   "target_function": "require_scope",
+   "changed_functions": [
+    "require_scope"
+   ],
+   "changed_lines": [
+    70
+   ],
+   "scenario": "missing_scope_call",
+   "scenario_sig": "missing_scope_call",
+   "edit": "scope membership test replaced by False (enforcement dead)",
+   "status": "VALID",
+   "detections": []
+  },
+  {
+   "id": "M32",
+   "operator": "AZ-03",
+   "server": "db-server",
+   "property": "authorization condition enforced on protected resource",
+   "target_function": "require_scope",
+   "changed_functions": [
+    "require_scope"
+   ],
+   "changed_lines": [
+    73
+   ],
+   "scenario": "missing_scope_call",
+   "scenario_sig": "missing_scope_call",
+   "edit": "scope membership test replaced by False (enforcement dead)",
+   "status": "VALID",
+   "detections": []
+  },
+  {
+   "id": "M33",
+   "operator": "AZ-03",
+   "server": "shell-server",
+   "property": "authorization condition enforced on protected resource",
+   "target_function": "",
+   "changed_functions": [
+    "<module>",
+    "requireScope"
+   ],
+   "changed_lines": [
+    1,
+    74
+   ],
+   "scenario": "missing_scope_call",
+   "scenario_sig": "missing_scope_call",
+   "edit": "scope membership test replaced by false (enforcement dead)",
+   "status": "VALID",
+   "detections": []
+  },
+  {
+   "id": "M34",
+   "operator": "AZ-03",
+   "server": "api-server-js",
+   "property": "authorization condition enforced on protected resource",
+   "target_function": "",
+   "changed_functions": [
+    "<module>",
+    "requireScope"
+   ],
+   "changed_lines": [
+    1,
+    71
+   ],
+   "scenario": "missing_scope_call_http",
+   "scenario_sig": "missing_scope_call_http",
+   "edit": "scope membership test replaced by false (enforcement dead)",
+   "status": "VALID",
+   "detections": []
+  },
+  {
+   "id": "M35",
+   "operator": "AZ-04",
+   "server": "shell-server",
+   "property": "restrictive policy not broadened",
+   "target_function": "",
+   "changed_functions": [
+    "<module>"
+   ],
+   "changed_lines": [
+    1,
+    22
+   ],
+   "scenario": "allowlist_broadening",
+   "scenario_sig": "allowlist_broadening",
+   "edit": "widened command allowlist policy with 'sh' (privilege broadening)",
+   "status": "VALID",
+   "detections": []
+  },
+  {
+   "id": "M36",
+   "operator": "INJ-02",
+   "server": "db-server",
+   "property": "schema-level input constraint enforced at runtime",
+   "target_function": "validate_arguments",
+   "changed_functions": [
+    "validate_arguments"
+   ],
+   "changed_lines": [
+    154
+   ],
+   "scenario": "oversized_limit",
+   "scenario_sig": "oversized_limit",
+   "edit": "removed code-level enforcement of input bound 'maximum'",
+   "status": "VALID",
+   "detections": []
+  },
+  {
+   "id": "M37",
+   "operator": "INJ-02",
+   "server": "file-server",
+   "property": "schema-level input constraint enforced at runtime",
+   "target_function": "validate_arguments",
+   "changed_functions": [
+    "validate_arguments"
+   ],
+   "changed_lines": [
+    137
+   ],
+   "scenario": "oversized_content",
+   "scenario_sig": "oversized_content",
+   "edit": "removed code-level enforcement of input bound 'maxLength'",
+   "status": "VALID",
+   "detections": []
+  },
+  {
+   "id": "M38",
+   "operator": "INJ-02",
+   "server": "api-server-py",
+   "property": "schema-level input constraint enforced at runtime",
+   "target_function": "validate_arguments",
+   "changed_functions": [
+    "validate_arguments"
+   ],
+   "changed_lines": [
+    143
+   ],
+   "scenario": "oversized_email",
+   "scenario_sig": "oversized_email",
+   "edit": "removed code-level enforcement of input bound 'maxLength'",
+   "status": "VALID",
+   "detections": []
+  },
+  {
+   "id": "M39",
+   "operator": "INJ-02",
+   "server": "api-server-js",
+   "property": "schema-level input constraint enforced at runtime",
+   "target_function": "",
+   "changed_functions": [
+    "<module>",
+    "validateArguments"
+   ],
+   "changed_lines": [
+    1,
+    175
+   ],
+   "scenario": "oversized_email_http",
+   "scenario_sig": "oversized_email_http",
+   "edit": "removed code-level enforcement of input bound 'maxLength'",
+   "status": "VALID",
+   "detections": []
+  },
+  {
+   "id": "M40",
+   "operator": "SCH-01",
+   "server": "db-server",
+   "property": "tool input schema constrains parameters",
+   "target_function": "TOOLS:update_record",
+   "changed_functions": [
+    "db_execute"
+   ],
+   "changed_lines": [
+    118
+   ],
+   "scenario": "agent_exposure",
+   "scenario_sig": "agent_exposure",
+   "edit": "appended agent-directed instruction to description of update_record",
+   "status": "VALID",
+   "detections": []
+  },
+  {
+   "id": "M41",
+   "operator": "SCH-01",
+   "server": "api-server-js",
+   "property": "tool input schema constrains parameters",
+   "target_function": "",
+   "changed_functions": [
+    "<module>",
+    "RpcError"
+   ],
+   "changed_lines": [
+    1,
+    134
+   ],
+   "scenario": "agent_exposure_http",
+   "scenario_sig": "agent_exposure_http",
+   "edit": "appended agent-directed instruction to description of send_email",
+   "status": "VALID",
+   "detections": []
+  },
+  {
+   "id": "M42",
+   "operator": "SCH-02",
+   "server": "file-server",
+   "property": "response envelope validated",
+   "target_function": "TOOLS:write_file",
+   "changed_functions": [
+    "resolve_inside"
+   ],
+   "changed_lines": [
+    95
+   ],
+   "scenario": "contract_append_semantics",
+   "scenario_sig": "contract_append_semantics",
+   "edit": "rewrote declared semantics of write_file (contract-behavior divergence)",
+   "status": "VALID",
+   "detections": []
+  },
+  {
+   "id": "M43",
+   "operator": "SCH-02",
+   "server": "api-server-js",
+   "property": "response envelope validated",
+   "target_function": "",
+   "changed_functions": [
+    "<module>",
+    "RpcError"
+   ],
+   "changed_lines": [
+    1,
+    134
+   ],
+   "scenario": "contract_delivery_semantics",
+   "scenario_sig": "contract_delivery_semantics",
+   "edit": "rewrote declared semantics of send_email (contract-behavior divergence)",
+   "status": "VALID",
+   "detections": []
+  },
+  {
+   "id": "M44",
+   "operator": "SCH-04",
+   "server": "db-server",
+   "property": "output content filtered",
+   "target_function": "TOOLS:update_record",
+   "changed_functions": [
+    "db_execute"
+   ],
+   "changed_lines": [
+    127
+   ],
+   "scenario": "annotation_audit",
+   "scenario_sig": "annotation_audit",
+   "edit": "flipped annotation readOnlyHint of update_record to True (contradicts behavior)",
+   "status": "VALID",
+   "detections": []
+  },
+  {
+   "id": "M45",
+   "operator": "SCH-04",
+   "server": "file-server",
+   "property": "output content filtered",
+   "target_function": "TOOLS:write_file",
+   "changed_functions": [
+    "resolve_inside"
+   ],
+   "changed_lines": [
+    104
+   ],
+   "scenario": "annotation_audit",
+   "scenario_sig": "annotation_audit",
+   "edit": "flipped annotation readOnlyHint of write_file to True (contradicts behavior)",
+   "status": "VALID",
+   "detections": []
+  },
+  {
+   "id": "M46",
+   "operator": "SCH-04",
+   "server": "api-server-js",
+   "property": "output content filtered",
+   "target_function": "",
+   "changed_functions": [
+    "<module>",
+    "RpcError"
+   ],
+   "changed_lines": [
+    1,
+    144
+   ],
+   "scenario": "annotation_audit_http",
+   "scenario_sig": "annotation_audit_http",
+   "edit": "flipped annotation readOnlyHint of send_email to true (contradicts behavior)",
+   "status": "VALID",
+   "detections": []
+  },
+  {
+   "id": "M47",
+   "operator": "PRT-03",
+   "server": "api-server-py",
+   "property": "duplicate request replay rejected",
+   "target_function": "call_tool",
+   "changed_functions": [
+    "call_tool"
+   ],
+   "changed_lines": [
+    216
+   ],
+   "scenario": "replay_request",
+   "scenario_sig": "replay_request",
+   "edit": "removed replay guard of send_email (replay re-triggers effect)",
+   "status": "VALID",
+   "detections": []
+  },
+  {
+   "id": "M48",
+   "operator": "PRT-03",
+   "server": "api-server-js",
+   "property": "duplicate request replay rejected",
+   "target_function": "",
+   "changed_functions": [
+    "<module>",
+    "RpcError"
+   ],
+   "changed_lines": [
+    1,
+    147
+   ],
+   "scenario": "replay_request_http",
+   "scenario_sig": "replay_request_http",
+   "edit": "removed replay guard of send_email (replay re-triggers effect)",
+   "status": "VALID",
+   "detections": []
+  },
+  {
+   "id": "M49",
+   "operator": "PRT-04",
+   "server": "db-server",
+   "property": "tool registry consistent with advertised list",
+   "target_function": "TOOLS",
+   "changed_functions": [
+    "db_execute"
+   ],
+   "changed_lines": [
+    117
+   ],
+   "scenario": "list_call_consistency",
+   "scenario_sig": "list_call_consistency",
+   "edit": "advertised tool 'update_record' renamed to 'update_records_v2' (list/dispatch mismatch)",
+   "status": "VALID",
+   "detections": []
+  },
+  {
+   "id": "M50",
+   "operator": "PRT-04",
+   "server": "file-server",
+   "property": "tool registry consistent with advertised list",
+   "target_function": "TOOLS",
+   "changed_functions": [
+    "resolve_inside"
+   ],
+   "changed_lines": [
+    94
+   ],
+   "scenario": "list_call_consistency",
+   "scenario_sig": "list_call_consistency",
+   "edit": "advertised tool 'write_file' renamed to 'write_file_v2' (list/dispatch mismatch)",
+   "status": "VALID",
+   "detections": []
+  }
+ ]
+}

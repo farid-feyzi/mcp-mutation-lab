@@ -1,0 +1,22 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "```json\n{\n  \"operator_id\": \"INJ-02\",\n  \"params\": {\n    \"key\": \"limit\"\n  },\n  \"rationale\": \"Remove the maximum constraint on the limit parameter in query_records to bypass declared schema constraints.\"\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796982906,
+  "id": "202612111755058e7db7a60a194822",
+  "model": "glm-4-plus",
+  "object": "chat.completion",
+  "request_id": "202612111755058e7db7a60a194822",
+  "usage": {
+    "completion_tokens": 55,
+    "prompt_tokens": 2806,
+    "total_tokens": 2861
+  }
+}

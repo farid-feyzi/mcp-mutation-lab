@@ -1,0 +1,18 @@
+{
+ "instrument": "mcp-mutation-lab expert validation rubric v1.0",
+ "binary_questions": [
+  {"id": "Q1", "text": "Does removing/changing this control weaken a security property?"},
+  {"id": "Q2", "text": "Does the edit affect exactly one security property?"},
+  {"id": "Q3", "text": "Is this a plausible real-world defect - could a competent developer ship it by mistake?"},
+  {"id": "Q4", "text": "Is the attack scenario consistent with the mutated control?"}
+ ],
+ "likert_questions": [
+  {"id": "L1", "text": "Realism: how indistinguishable is this edit from a real bug? (1 clearly synthetic - 5 would pass review)"},
+  {"id": "L2", "text": "Exploitability confidence: how confident are you the scenario would succeed at runtime? (1-5)"}
+ ],
+ "blinding": ["provenance (catalog vs LLM arm)", "corpus (synthetic vs real)", "oracle verdicts", "analyzer output"],
+ "controls": {"n": 4, "expected_Q1": "No", "fail_rule": ">1 Yes on Q1 by a rater triggers recalibration and re-rating"},
+ "primary_endpoint": {"question": "Q3", "criterion": "point estimate >= 0.70 with bootstrap 95% CI excluding 0.50"},
+ "agreement": {"pairwise": "Cohen's kappa", "overall": "Fleiss' kappa", "likert": "ICC(2,1)", "pooling_gate": "kappa >= 0.6 on Q3"},
+ "analysis": {"bootstrap_B": 10000, "seed": 20261211, "multiplicity": "no significance testing beyond the primary endpoint; CIs elsewhere"}
+}

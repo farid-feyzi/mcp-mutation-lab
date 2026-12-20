@@ -1,0 +1,18 @@
+{
+ "environment": {
+  "python": "3.12.16",
+  "node": "v24.23.0",
+  "git": "git version 2.47.3",
+  "mcp_python_sdk": "1.27.0",
+  "fastmcp": "2.14.3",
+  "acorn_js": "8.19.0",
+  "mcp_security_linter": "1.6.1",
+  "os": "Linux 5.10.134-013.15.kangaroo.al8.x86_64",
+  "transports_in_corpus": [
+   "stdio (JSON-RPC, python+js servers)",
+   "HTTP route surface (express-like, api servers)"
+  ]
+ },
+ "protocol_profile": "2025-06-18",
+ "comparison": "download/results/version_matrix.json"
+}

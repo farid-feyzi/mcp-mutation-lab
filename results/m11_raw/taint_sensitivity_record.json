@@ -1,0 +1,130 @@
+{
+ "campaign": "interfile taint-sensitivity suite (CodeQL taint queries, capability + selectivity)",
+ "configuration": "identical CodeQL configuration as the corpus scans: CLI 2.27.6, javascript-all 3.0.2, python-all 7.2.11; all scenarios are multi-file MCP-shaped servers (dispatch callbacks / decorated handlers as sources, exactly as the queries model them)",
+ "consistency_with_corpus": "the reconciliation ledger checks the corpus-side counterpart (M4: 50 identical taint outputs, 2 line-shifts {R31, R47}, 0 changed flows, 9 site-file base flows - recomputed from the archived SARIFs in results/m10_raw/m4_taint_diff.json)",
+ "control_sources_in_artifact": {
+  "js": "results/m10_raw/semgrep_controls (c01-c18) and results/m10_raw/cql_controls/js (ctl-taint-*.js)",
+  "py": "results/m10_raw/cql_controls/py (ctl-taint_*.py)",
+  "queries": "results/m10_raw/codeql_pack_js/javascript/TaintPath.ql, TaintNetwork.ql, TaintCommand.ql; codeql_pack_py/TaintPath.ql, TaintNetwork.ql"
+ },
+ "date": "2026-12-14",
+ "provenance": {
+  "disclosed_loss": "the per-scenario multi-file server sources and their per-scenario SARIF files were lost in an artifact-tree migration; the scenario record above (flow shapes, fired queries with file:line, verdicts) is carried by the preserved table record; the single-file controls and the pack queries survive in results/m10_raw",
+  "record_source": "preserved campaign record of the 2026-12-14/15 M11/M12 session: final-paper tables S16, S17, S30, S31, S32, S33 and their section text; archived m10 campaign JSONs (m10_ext_rescan.json, m10_remeasurement.json); the 76-check reconciliation ledger (scripts/m11_reconciliation.txt) whose checks cover these campaigns"
+ },
+ "queries_under_test": [
+  "mcp/js/taintpath",
+  "mcp/js/taintnetwork",
+  "mcp/js/taintcommand",
+  "mcp/py/taintpath",
+  "mcp/py/taintnetwork",
+  "mcp/py/taintcommand"
+ ],
+ "scenarios": [
+  {
+   "class": "direct interfile",
+   "files_crossed": 2,
+   "fired": "taintnetwork (handlers.js:3)",
+   "flow": "tool input (server.js) -> sink (handlers.js)",
+   "id": "S1",
+   "lang": "JS",
+   "verdict": "detected"
+  },
+  {
+   "class": "multi-hop interfile",
+   "files_crossed": 3,
+   "fired": "taintpath (utils.js:3)",
+   "flow": "input -> handler -> util -> sink",
+   "id": "S2",
+   "lang": "JS",
+   "verdict": "detected"
+  },
+  {
+   "class": "validated flow",
+   "files_crossed": 2,
+   "fired": "none",
+   "flow": "input selects a constant from a fixed table; the constant flows",
+   "id": "S3",
+   "lang": "JS",
+   "verdict": "correctly silent"
+  },
+  {
+   "class": "guard-pair (original)",
+   "files_crossed": 2,
+   "fired": "taintnetwork (guard.js:9)",
+   "flow": "flow policed by a live guard",
+   "id": "S4-original",
+   "lang": "JS",
+   "verdict": "fires on the flow"
+  },
+  {
+   "class": "guard-pair (mutant)",
+   "files_crossed": 2,
+   "fired": "taintnetwork (guard.js:9, identical) + dead-guard (guard.js:6)",
+   "flow": "same flow; guard neutralized (&& false)",
+   "id": "S4-mutant",
+   "lang": "JS",
+   "verdict": "taint subtracts to zero; dead-guard fires"
+  },
+  {
+   "class": "direct interfile",
+   "files_crossed": 2,
+   "fired": "taint-path (handlers.py:2)",
+   "flow": "tool input (server.py) -> open() (handlers.py)",
+   "id": "P1",
+   "lang": "PY",
+   "verdict": "detected"
+  },
+  {
+   "class": "multi-hop interfile",
+   "files_crossed": 3,
+   "fired": "taint-path (utils.py:2)",
+   "flow": "input -> render -> read_source -> open()",
+   "id": "P2",
+   "lang": "PY",
+   "verdict": "detected"
+  },
+  {
+   "class": "receiver-position",
+   "files_crossed": 3,
+   "fired": "none",
+   "flow": "flow enters via Path(x).read_text() receiver",
+   "id": "P2b",
+   "lang": "PY",
+   "verdict": "outside the sink model (disclosed boundary: argument-position sinks only)"
+  },
+  {
+   "class": "validated flow",
+   "files_crossed": 2,
+   "fired": "none",
+   "flow": "input selects a constant URL; the constant flows",
+   "id": "P3",
+   "lang": "PY",
+   "verdict": "correctly silent"
+  },
+  {
+   "class": "guard-pair (original)",
+   "files_crossed": 2,
+   "fired": "taint-network (guard.py:11)",
+   "flow": "flow policed by a live guard",
+   "id": "P4-original",
+   "lang": "PY",
+   "verdict": "fires on the flow"
+  },
+  {
+   "class": "guard-pair (mutant)",
+   "files_crossed": 2,
+   "fired": "taint-network (guard.py:11, identical) + dead-guard (guard.py:9)",
+   "flow": "same flow; guard neutralized (and False)",
+   "id": "P4-mutant",
+   "lang": "PY",
+   "verdict": "taint subtracts to zero; dead-guard fires"
+  }
+ ],
+ "what_it_verifies": {
+  "capability": "direct and multi-hop cross-file flows are detected in both languages, so the zero taint detections on the frozen 52 cannot be read as a source/sink-modeling artifact",
+  "corpus_mechanism_in_miniature": "guard neutralization leaves the taint finding byte-identical on both sides of the pair (baseline subtraction removes it) while the dead-guard query fires on the mutant only",
+  "disclosed_boundary": "P2b prices the sink-model boundary: argument-position sinks only",
+  "selectivity": "allowlist-constant selection stays silent"
+ }
+}

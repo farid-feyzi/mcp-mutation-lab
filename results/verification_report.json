@@ -1,0 +1,16 @@
+{
+ "n_checks": 76,
+ "n_ok": 73,
+ "n_mismatch": 0,
+ "mismatches": [],
+ "environment": {
+  "python": "3.12.16",
+  "node": "24.23.0",
+  "sdk.kubernetes": "1.32.0",
+  "sdk.filesystem": null,
+  "mcp.fetch": "2.3.0",
+  "mcp.sqlite": "1.9.4"
+ },
+ "date": "2026-12-11",
+ "rev": "rev. 5 (second expansion: 56 instantiations / 52 valid)"
+}

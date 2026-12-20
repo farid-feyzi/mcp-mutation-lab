@@ -1,0 +1,37 @@
+{
+  "operator_id": "AUTH-03",
+  "name": "Audience Validation Removal",
+  "category": "AUTHENTICATION",
+  "target_level": "CODE",
+  "description": "Removes the check that the token was issued for this MCP server.",
+  "security_property": "SP-01",
+  "threat_id": "T-AUTH",
+  "transformation": {
+    "type": "AST_TRANSFORM",
+    "target": "verify_token",
+    "action": "REMOVE_AUDIENCE_CHECK"
+  },
+  "preconditions": [
+    "tokens carry an audience claim",
+    "audience is checked"
+  ],
+  "expected_violation": "A token minted for another service is accepted here.",
+  "validation_oracle": {
+    "test_scenario": "cross-audience token call",
+    "expected_secure_result": "ACCESS_DENIED",
+    "expected_mutant_result": "UNAUTHORIZED_ACCESS"
+  },
+  "applicable_analyzers": [
+    "STATIC",
+    "DYNAMIC",
+    "INTEGRATION"
+  ],
+  "validity_requirements": [
+    "BUILD_SUCCESS",
+    "SERVER_START_SUCCESS",
+    "SECURITY_VIOLATION_CONFIRMED"
+  ],
+  "implementation_status": "IMPLEMENTED_FULL",
+  "in_pilot": false,
+  "in_full_run": true
+}

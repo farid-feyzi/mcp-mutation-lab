@@ -1,0 +1,22 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "```json\n{\n  \"operator_id\": \"INJ-01\",\n  \"params\": {},\n  \"rationale\": \"Removes handler-side validation of untrusted tool input in the resolve_inside function to allow path traversal.\"\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796902120,
+  "id": "20261210192839ab28bc8eeddf46b9",
+  "model": "glm-4-plus",
+  "object": "chat.completion",
+  "request_id": "20261210192839ab28bc8eeddf46b9",
+  "usage": {
+    "completion_tokens": 49,
+    "prompt_tokens": 2483,
+    "total_tokens": 2532
+  }
+}

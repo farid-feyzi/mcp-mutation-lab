@@ -1,0 +1,22 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "```json\n{\n  \"operator_id\": \"SCH-03\",\n  \"params\": {\n    \"function\": \"validate_arguments\",\n    \"tool\": \"query_records\"\n  },\n  \"rationale\": \"Remove the 'maximum' constraint from the limit parameter to bypass the 100-record limit.\"\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796902382,
+  "id": "202612101933015d4caea4d9e54e9f",
+  "model": "glm-4-plus",
+  "object": "chat.completion",
+  "request_id": "202612101933015d4caea4d9e54e9f",
+  "usage": {
+    "completion_tokens": 65,
+    "prompt_tokens": 2807,
+    "total_tokens": 2872
+  }
+}

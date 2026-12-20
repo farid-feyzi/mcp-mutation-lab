@@ -1,0 +1,350 @@
+{
+ "method_notes": [
+  "Cluster bootstrap: resample clusters (servers / operator families) with replacement, keep all mutants within each resampled cluster; 10,000 replicates, SEED 20261210.",
+  "MCNemar MDD: minimum detectable discordant proportion at alpha=0.05, power=0.80, converted to the smallest detectable absolute mutation-score gap.",
+  "iid bootstrap (v1 method) retained for comparability."
+ ],
+ "n_valid_primary_mutants": 49,
+ "clusters_by_server": {
+  "file-server": [
+   "M01",
+   "M08",
+   "M15",
+   "M20",
+   "M26",
+   "M31",
+   "M37",
+   "M42",
+   "M45",
+   "M50"
+  ],
+  "shell-server": [
+   "M02",
+   "M06",
+   "M07",
+   "M16",
+   "M23",
+   "M28",
+   "M33",
+   "M35"
+  ],
+  "api-server-js": [
+   "M03",
+   "M10",
+   "M14",
+   "M19",
+   "M21",
+   "M29",
+   "M30",
+   "M34",
+   "M39",
+   "M41",
+   "M43",
+   "M46",
+   "M48"
+  ],
+  "db-server": [
+   "M04",
+   "M05",
+   "M09",
+   "M11",
+   "M12",
+   "M18",
+   "M22",
+   "M25",
+   "M32",
+   "M36",
+   "M40",
+   "M44",
+   "M49"
+  ],
+  "api-server-py": [
+   "M13",
+   "M17",
+   "M27",
+   "M38",
+   "M47"
+  ]
+ },
+ "clusters_by_family": {
+  "AUTH": [
+   "M01",
+   "M02",
+   "M03",
+   "M04",
+   "M05",
+   "M06",
+   "M07",
+   "M25",
+   "M26",
+   "M27",
+   "M28",
+   "M29",
+   "M30"
+  ],
+  "AZ": [
+   "M08",
+   "M09",
+   "M10",
+   "M11",
+   "M12",
+   "M31",
+   "M32",
+   "M33",
+   "M34",
+   "M35"
+  ],
+  "INJ": [
+   "M13",
+   "M14",
+   "M15",
+   "M16",
+   "M36",
+   "M37",
+   "M38",
+   "M39"
+  ],
+  "SCH": [
+   "M17",
+   "M18",
+   "M19",
+   "M40",
+   "M41",
+   "M42",
+   "M43",
+   "M44",
+   "M45",
+   "M46"
+  ],
+  "PRT": [
+   "M20",
+   "M21",
+   "M22",
+   "M23",
+   "M47",
+   "M48",
+   "M49",
+   "M50"
+  ]
+ },
+ "iid_bootstrap": {
+  "mcp-seclint": {
+   "n": 21,
+   "score": 9.5,
+   "iid_ci95": [
+    0.0,
+    23.8
+   ]
+  },
+  "sec-lint-lite": {
+   "n": 28,
+   "score": 21.4,
+   "iid_ci95": [
+    7.1,
+    35.7
+   ]
+  },
+  "flow-lite": {
+   "n": 28,
+   "score": 7.1,
+   "iid_ci95": [
+    0.0,
+    17.9
+   ]
+  },
+  "contract-checker": {
+   "n": 28,
+   "score": 7.1,
+   "iid_ci95": [
+    0.0,
+    17.9
+   ]
+  },
+  "union": {
+   "n": 49,
+   "score": 20.4,
+   "iid_ci95": [
+    10.2,
+    32.7
+   ]
+  }
+ },
+ "cluster_bootstrap_by_server": {
+  "mcp-seclint": [
+   0.0,
+   12.5
+  ],
+  "sec-lint-lite": [
+   20.0,
+   23.1
+  ],
+  "flow-lite": [
+   0.0,
+   20.0
+  ],
+  "contract-checker": [
+   0.0,
+   20.0
+  ],
+  "union": [
+   11.5,
+   30.6
+  ]
+ },
+ "cluster_bootstrap_by_family": {
+  "mcp-seclint": [
+   0.0,
+   20.0
+  ],
+  "sec-lint-lite": [
+   6.9,
+   35.7
+  ],
+  "flow-lite": [
+   0.0,
+   23.1
+  ],
+  "contract-checker": [
+   0.0,
+   20.7
+  ],
+  "union": [
+   10.6,
+   29.5
+  ]
+ },
+ "server_level_scores": {
+  "file-server": {
+   "n": 10,
+   "union_detected": 2,
+   "score": 20.0
+  },
+  "shell-server": {
+   "n": 8,
+   "union_detected": 1,
+   "score": 12.5
+  },
+  "api-server-js": {
+   "n": 13,
+   "union_detected": 1,
+   "score": 7.7
+  },
+  "db-server": {
+   "n": 13,
+   "union_detected": 4,
+   "score": 30.8
+  },
+  "api-server-py": {
+   "n": 5,
+   "union_detected": 2,
+   "score": 40.0
+  }
+ },
+ "family_level_scores": {
+  "AUTH": {
+   "n": 13,
+   "union_detected": 3,
+   "score": 23.1
+  },
+  "AZ": {
+   "n": 10,
+   "union_detected": 2,
+   "score": 20.0
+  },
+  "INJ": {
+   "n": 8,
+   "union_detected": 3,
+   "score": 37.5
+  },
+  "SCH": {
+   "n": 10,
+   "union_detected": 2,
+   "score": 20.0
+  },
+  "PRT": {
+   "n": 8,
+   "union_detected": 0,
+   "score": 0.0
+  }
+ },
+ "mcnemar_power": [
+  {
+   "pair": [
+    "mcp-seclint",
+    "sec-lint-lite"
+   ],
+   "both_detected": 0,
+   "only_a": 0,
+   "only_b": 0,
+   "discordant": 0,
+   "mdd_discordant_p": null,
+   "min_detectable_score_gap_pct": null,
+   "note": "no discordant pairs observed"
+  },
+  {
+   "pair": [
+    "mcp-seclint",
+    "flow-lite"
+   ],
+   "both_detected": 0,
+   "only_a": 0,
+   "only_b": 0,
+   "discordant": 0,
+   "mdd_discordant_p": null,
+   "min_detectable_score_gap_pct": null,
+   "note": "no discordant pairs observed"
+  },
+  {
+   "pair": [
+    "mcp-seclint",
+    "contract-checker"
+   ],
+   "both_detected": 0,
+   "only_a": 0,
+   "only_b": 0,
+   "discordant": 0,
+   "mdd_discordant_p": null,
+   "min_detectable_score_gap_pct": null,
+   "note": "no discordant pairs observed"
+  },
+  {
+   "pair": [
+    "sec-lint-lite",
+    "flow-lite"
+   ],
+   "both_detected": 2,
+   "only_a": 4,
+   "only_b": 0,
+   "discordant": 4,
+   "mdd_discordant_p": null,
+   "min_detectable_score_gap_pct": null,
+   "note": "significance unattainable at this discordant count"
+  },
+  {
+   "pair": [
+    "sec-lint-lite",
+    "contract-checker"
+   ],
+   "both_detected": 0,
+   "only_a": 6,
+   "only_b": 2,
+   "discordant": 8,
+   "mdd_discordant_p": 0.995,
+   "min_detectable_score_gap_pct": 28.3,
+   "note": "difference < 28.3 pts undetectable in current sample"
+  },
+  {
+   "pair": [
+    "flow-lite",
+    "contract-checker"
+   ],
+   "both_detected": 0,
+   "only_a": 2,
+   "only_b": 2,
+   "discordant": 4,
+   "mdd_discordant_p": null,
+   "min_detectable_score_gap_pct": null,
+   "note": "significance unattainable at this discordant count"
+  }
+ ]
+}

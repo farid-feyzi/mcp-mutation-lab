@@ -1,0 +1,132 @@
+{
+ "environment": {
+  "python": "3.12.16",
+  "node": "v24.23.0",
+  "git": "git version 2.47.3",
+  "mcp_python_sdk": "1.27.0",
+  "fastmcp": "2.14.3",
+  "acorn_js": "8.19.0",
+  "mcp_security_linter": "1.6.1",
+  "os": "Linux 5.10.134-013.15.kangaroo.al8.x86_64",
+  "transports_in_corpus": [
+   "stdio (JSON-RPC, python+js servers)",
+   "HTTP route surface (express-like, api servers)"
+  ]
+ },
+ "corpus_protocol_profile": "2025-06-18",
+ "profiles_compared": {
+  "2025-06-18": {
+   "handshake": "initialize + notifications/initialized; session state on Streamable HTTP (Mcp-Session-Id)",
+   "batching": "removed (single-request JSON-RPC)",
+   "notifications": "ping, notifications/* on shared channel; resources/subscribe over GET-stream",
+   "tool_list": "uncached per-connection tools/list",
+   "authz": "OAuth 2.1 with protected-resource metadata (RFC 9728)",
+   "errors": "implementation-defined server-error range"
+  },
+  "2026-07-28": {
+   "handshake": "stateless core: no initialize; per-request protocol version in _meta (io.modelcontextprotocol/protocolVersion); UnsupportedProtocolVersionError; mandatory server/discover",
+   "batching": "single-request JSON-RPC (unchanged)",
+   "notifications": "ping/logging removed; subscriptions/listen stream; request-scoped notifications on the request's response stream",
+   "tool_list": "cacheable CacheableResult with ttlMs and cacheScope (public|private)",
+   "authz": "RFC 9207 iss validation, application_type in DCR, credential binding by issuer; DCR deprecated for CIMD",
+   "errors": "-32020..-32099 reserved for MCP; renumbered error codes",
+   "new_surface": "Multi Round-Trip Requests (InputRequiredResult), x-mcp-header tool parameters"
+  }
+ },
+ "operator_dependence_matrix": {
+  "AUTH-01": {
+   "class": "independent",
+   "rationale": "AST-level removal of an auth guard; request authentication is required in both profiles."
+  },
+  "AUTH-02": {
+   "class": "independent",
+   "rationale": "Token signature/expiry checks are application logic, unchanged by spec revision."
+  },
+  "AUTH-03": {
+   "class": "independent",
+   "rationale": "Trust of client-supplied identity persists; 2026-07-28 moves identity to per-request _meta clientInfo, keeping the threat."
+  },
+  "AUTH-04": {
+   "class": "independent",
+   "rationale": "Fail-closed auth error handling is transport-independent."
+  },
+  "AZ-01": {
+   "class": "independent",
+   "rationale": "Authorization-before-execution is application logic."
+  },
+  "AZ-02": {
+   "class": "independent",
+   "rationale": "Per-record ownership checks are application logic."
+  },
+  "AZ-03": {
+   "class": "independent",
+   "rationale": "Condition-evaluation integrity is application logic."
+  },
+  "AZ-04": {
+   "class": "independent",
+   "rationale": "Policy broadening is application logic."
+  },
+  "INJ-01": {
+   "class": "independent",
+   "rationale": "Command injection controls are application logic."
+  },
+  "INJ-02": {
+   "class": "independent",
+   "rationale": "Runtime enforcement of schema constraints is application logic; inputSchema itself unchanged."
+  },
+  "INJ-03": {
+   "class": "independent",
+   "rationale": "SQL parameterization is application logic."
+  },
+  "INJ-04": {
+   "class": "independent",
+   "rationale": "Path traversal controls are application logic; Roots deprecation strengthens (paths arrive as tool arguments)."
+  },
+  "SCH-01": {
+   "class": "independent",
+   "rationale": "inputSchema constraints unchanged by revision."
+  },
+  "SCH-02": {
+   "class": "mechanism_relocated",
+   "rationale": "2026-07-28 requires resultType on every result (complete|input_required) and MRTR results; envelope validation control must track the new result shape."
+  },
+  "SCH-03": {
+   "class": "independent",
+   "rationale": "Unknown-tool rejection is dispatch logic in both profiles."
+  },
+  "SCH-04": {
+   "class": "independent",
+   "rationale": "Output filtering is application logic."
+  },
+  "PRT-01": {
+   "class": "mechanism_relocated",
+   "rationale": "Handshake state validation disappears in the stateless core; the control moves to per-request _meta protocolVersion checks + server/discover version negotiation."
+  },
+  "PRT-02": {
+   "class": "mechanism_relocated",
+   "rationale": "ping/logging removed, notifications restructured (subscriptions/listen; request-scoped notifications on response stream); the targeted control surface changes."
+  },
+  "PRT-03": {
+   "class": "preserved_heightened",
+   "rationale": "Replay guard remains server-side logic; with no session ids and no SSE resumability, clients re-issue new requests and duplicate replay becomes MORE realistic."
+  },
+  "PRT-04": {
+   "class": "preserved_heightened",
+   "rationale": "Registry consistency still required; cacheable tools/list (ttlMs, cacheScope=public) makes stale-manifest windows explicit and shared, heightening rug-pull risk."
+  },
+  "EXT-TOK-01": {
+   "class": "independent",
+   "rationale": "Token lifetime bounding is application/OAuth-library logic; 2026-07-28 authz hardening does not remove the threat."
+  }
+ },
+ "class_counts": {
+  "independent": 16,
+  "mechanism_relocated": 3,
+  "preserved_heightened": 2
+ },
+ "sources": [
+  "https://modelcontextprotocol.io/specification/2026-07-28/changelog",
+  "https://blog.modelcontextprotocol.io/posts/2026-07-28",
+  "https://github.com/modelcontextprotocol/modelcontextprotocol/releases (tag 2026-07-28)"
+ ]
+}

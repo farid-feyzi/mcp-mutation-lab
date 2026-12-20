@@ -1,0 +1,739 @@
+{
+ "n": 52,
+ "arms": {
+  "control": {
+   "k": 0,
+   "ids": [],
+   "rate": 0.0,
+   "exact_ci95": [
+    0.0,
+    6.8
+   ],
+   "clustered_ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "semgrep": {
+   "k": 10,
+   "ids": [
+    "R01",
+    "R06",
+    "R08",
+    "R10",
+    "R12",
+    "R16",
+    "R17",
+    "R18",
+    "R25",
+    "R42"
+   ],
+   "rate": 19.2,
+   "exact_ci95": [
+    9.6,
+    32.5
+   ],
+   "clustered_ci95": [
+    7.7,
+    36.4
+   ]
+  },
+  "codeql": {
+   "k": 5,
+   "ids": [
+    "R01",
+    "R04",
+    "R26",
+    "R29",
+    "R34"
+   ],
+   "rate": 9.6,
+   "exact_ci95": [
+    3.2,
+    21.0
+   ],
+   "clustered_ci95": [
+    2.5,
+    18.2
+   ]
+  },
+  "union": {
+   "k": 14,
+   "ids": [
+    "R01",
+    "R04",
+    "R06",
+    "R08",
+    "R10",
+    "R12",
+    "R16",
+    "R17",
+    "R18",
+    "R25",
+    "R26",
+    "R29",
+    "R34",
+    "R42"
+   ],
+   "rate": 26.9,
+   "exact_ci95": [
+    15.6,
+    41.0
+   ],
+   "clustered_ci95": [
+    14.3,
+    43.2
+   ]
+  },
+  "intersection": {
+   "k": 1,
+   "ids": [
+    "R01"
+   ]
+  }
+ },
+ "codeql_split": {
+  "CodeQL-Taint": {
+   "strict": 0,
+   "ids": []
+  },
+  "CodeQL-DeadGuard": {
+   "strict": 5,
+   "ids": [
+    "R01",
+    "R04",
+    "R26",
+    "R29",
+    "R34"
+   ]
+  },
+  "CodeQL-Full": {
+   "strict": 5,
+   "ids": [
+    "R01",
+    "R04",
+    "R26",
+    "R29",
+    "R34"
+   ]
+  }
+ },
+ "mcnemar": {
+  "union": 0.0001220703125,
+  "semgrep": 0.001953125,
+  "codeql": 0.0625
+ },
+ "fp": {
+  "total": 168,
+  "fp": 158,
+  "tp_tls": 3,
+  "demo": 7,
+  "fdp": 94.0,
+  "fdp_incl_demo": 98.2,
+  "precision": 1.8,
+  "per_rule": {
+   "MCP-006-manifest-pin-floated": {
+    "n": 124,
+    "tp": 0,
+    "demo": 0,
+    "fp": 124
+   },
+   "MCP-001-dead-security-guard": {
+    "n": 17,
+    "tp": 0,
+    "demo": 0,
+    "fp": 17
+   },
+   "MCP-012-secret-in-log": {
+    "n": 15,
+    "tp": 0,
+    "demo": 7,
+    "fp": 8
+   },
+   "MCP-009-tls-verify-disabled": {
+    "n": 3,
+    "tp": 3,
+    "demo": 0,
+    "fp": 0
+   },
+   "MCP-011-weak-token-comparison": {
+    "n": 9,
+    "tp": 0,
+    "demo": 0,
+    "fp": 9
+   }
+  }
+ },
+ "semgrep_per_rule": {
+  "MCP-001-dead-security-guard": [
+   "R01",
+   "R06",
+   "R10",
+   "R12",
+   "R16",
+   "R17",
+   "R42"
+  ],
+  "MCP-001-dead-security-guard-py": [
+   "R08",
+   "R18",
+   "R25"
+  ]
+ },
+ "codeql_per_rule": {
+  "mcp/js/dead-guard": [
+   "R01",
+   "R04",
+   "R26",
+   "R29"
+  ],
+  "mcp/py/dead-guard": [
+   "R34"
+  ]
+ },
+ "strict_window_sensitivity": {
+  "pm3_hybrid": {
+   "semgrep": [
+    "R06",
+    "R08",
+    "R10",
+    "R12",
+    "R16",
+    "R17",
+    "R18",
+    "R25",
+    "R42"
+   ],
+   "codeql": [
+    "R04",
+    "R29",
+    "R34"
+   ],
+   "union": [
+    "R04",
+    "R06",
+    "R08",
+    "R10",
+    "R12",
+    "R16",
+    "R17",
+    "R18",
+    "R25",
+    "R29",
+    "R34",
+    "R42"
+   ]
+  },
+  "pm3_lineonly": {
+   "semgrep": [
+    "R06",
+    "R08",
+    "R10",
+    "R12",
+    "R16",
+    "R17",
+    "R25",
+    "R42"
+   ],
+   "codeql": [
+    "R04",
+    "R29",
+    "R34"
+   ],
+   "union": [
+    "R04",
+    "R06",
+    "R08",
+    "R10",
+    "R12",
+    "R16",
+    "R17",
+    "R25",
+    "R29",
+    "R34",
+    "R42"
+   ]
+  },
+  "pm6": {
+   "semgrep": [
+    "R01",
+    "R06",
+    "R08",
+    "R10",
+    "R12",
+    "R16",
+    "R17",
+    "R18",
+    "R25",
+    "R42"
+   ],
+   "codeql": [
+    "R01",
+    "R04",
+    "R26",
+    "R29",
+    "R34"
+   ],
+   "union": [
+    "R01",
+    "R04",
+    "R06",
+    "R08",
+    "R10",
+    "R12",
+    "R16",
+    "R17",
+    "R18",
+    "R25",
+    "R26",
+    "R29",
+    "R34",
+    "R42"
+   ]
+  },
+  "pm12": {
+   "semgrep": [
+    "R01",
+    "R06",
+    "R08",
+    "R10",
+    "R12",
+    "R16",
+    "R17",
+    "R18",
+    "R25",
+    "R42"
+   ],
+   "codeql": [
+    "R01",
+    "R04",
+    "R26",
+    "R29",
+    "R34"
+   ],
+   "union": [
+    "R01",
+    "R04",
+    "R06",
+    "R08",
+    "R10",
+    "R12",
+    "R16",
+    "R17",
+    "R18",
+    "R25",
+    "R26",
+    "R29",
+    "R34",
+    "R42"
+   ]
+  },
+  "mcnemar_pm3_union": 0.00048828125,
+  "mcnemar_pm3line_union": 0.0009765625
+ },
+ "strict_window_sensitivity_counts": {
+  "pm3_hybrid": {
+   "semgrep": 9,
+   "codeql": 3,
+   "union": 12
+  },
+  "pm3_lineonly": {
+   "semgrep": 8,
+   "codeql": 3,
+   "union": 11
+  },
+  "pm6": {
+   "semgrep": 10,
+   "codeql": 5,
+   "union": 14
+  },
+  "pm12": {
+   "semgrep": 10,
+   "codeql": 5,
+   "union": 14
+  }
+ },
+ "family_union": {
+  "AUTH": {
+   "n": 1,
+   "det": 1,
+   "exact_ci95": [
+    2.5,
+    100.0
+   ]
+  },
+  "AZ": {
+   "n": 9,
+   "det": 7,
+   "exact_ci95": [
+    40.0,
+    97.2
+   ]
+  },
+  "EXT": {
+   "n": 7,
+   "det": 2,
+   "exact_ci95": [
+    3.7,
+    71.0
+   ]
+  },
+  "INJ": {
+   "n": 15,
+   "det": 4,
+   "exact_ci95": [
+    7.8,
+    55.1
+   ]
+  },
+  "PRT": {
+   "n": 1,
+   "det": 0,
+   "exact_ci95": [
+    0.0,
+    97.5
+   ]
+  },
+  "SCH": {
+   "n": 19,
+   "det": 0,
+   "exact_ci95": [
+    0.0,
+    17.6
+   ]
+  }
+ },
+ "family_semgrep": {
+  "AUTH": {
+   "n": 1,
+   "det": 1,
+   "exact_ci95": [
+    2.5,
+    100.0
+   ]
+  },
+  "AZ": {
+   "n": 9,
+   "det": 5,
+   "exact_ci95": [
+    21.2,
+    86.3
+   ]
+  },
+  "EXT": {
+   "n": 7,
+   "det": 1,
+   "exact_ci95": [
+    0.4,
+    57.9
+   ]
+  },
+  "INJ": {
+   "n": 15,
+   "det": 3,
+   "exact_ci95": [
+    4.3,
+    48.1
+   ]
+  },
+  "PRT": {
+   "n": 1,
+   "det": 0,
+   "exact_ci95": [
+    0.0,
+    97.5
+   ]
+  },
+  "SCH": {
+   "n": 19,
+   "det": 0,
+   "exact_ci95": [
+    0.0,
+    17.6
+   ]
+  }
+ },
+ "new_family": {
+  "NET-01_wave1": {
+   "k": 2,
+   "n": 2,
+   "exact_ci95": [
+    15.8,
+    100.0
+   ],
+   "rate": 100.0
+  },
+  "NET-02_ext": {
+   "k": 0,
+   "n": 1,
+   "exact_ci95": [
+    0.0,
+    97.5
+   ],
+   "rate": 0.0
+  },
+  "SEC-03_wave1": {
+   "k": 0,
+   "n": 1,
+   "exact_ci95": [
+    0.0,
+    97.5
+   ],
+   "rate": 0.0
+  },
+  "SEC-03_ext": {
+   "k": 2,
+   "n": 2,
+   "exact_ci95": [
+    15.8,
+    100.0
+   ],
+   "rate": 100.0
+  },
+  "NET_pooled": {
+   "k": 2,
+   "n": 3,
+   "exact_ci95": [
+    9.4,
+    99.2
+   ],
+   "rate": 66.7
+  },
+  "SEC-03_pooled": {
+   "k": 2,
+   "n": 3,
+   "exact_ci95": [
+    9.4,
+    99.2
+   ],
+   "rate": 66.7
+  }
+ },
+ "ext": {
+  "C2R1": {
+   "detected": true,
+   "lines": [
+    108
+   ]
+  },
+  "C2R2": {
+   "detected": true,
+   "lines": [
+    157
+   ]
+  },
+  "C2R6": {
+   "detected": false,
+   "lines": []
+  }
+ },
+ "corpus": {
+  "baseline_servers": [
+   "commands",
+   "db-server-ab",
+   "db-server-xa",
+   "desktop-commander",
+   "everything",
+   "fetch",
+   "filesystem",
+   "filesystem-py",
+   "git",
+   "kubernetes",
+   "sqlite"
+  ],
+  "baseline_repos": [
+   "DesktopCommanderMCP",
+   "ahmet-db",
+   "filesystem-py",
+   "mcp-database-server",
+   "mcp-server-commands",
+   "mcp-server-kubernetes",
+   "servers",
+   "servers-archived"
+  ],
+  "wave1_servers": [
+   "fetch-mcp",
+   "duckduckgo"
+  ],
+  "ext_trees": [
+   "serena",
+   "codegraphcontext",
+   "gemini-notebook-mcp-cli",
+   "davinci-resolve-mcp"
+  ],
+  "attempts": {
+   "baseline": 56,
+   "wave1_valid": 3,
+   "wave1_applicability": 3,
+   "ext": 4,
+   "sup_frozen": 4,
+   "sup_native_variant": 1
+  },
+  "baseline_repo_urls": [
+   "DesktopCommanderMCP",
+   "ahmet-db",
+   "filesystem-py",
+   "mcp-database-server",
+   "mcp-server-commands",
+   "mcp-server-kubernetes",
+   "servers",
+   "servers-archived"
+  ]
+ },
+ "status_table": [
+  {
+   "cohort": "Baseline (frozen 52)",
+   "attempts": 56,
+   "validated_history": 52,
+   "violate_frozen": 52,
+   "measured": 52,
+   "note": "oracle-VALID; raw re-measured (11 servers, 7 repos)"
+  },
+  {
+   "cohort": "Wave-1 valid (N01,N03,S01)",
+   "attempts": 3,
+   "validated_history": 3,
+   "violate_frozen": 3,
+   "measured": 3,
+   "note": "oracle-VALID; re-instantiated + raw re-measured (W1-R campaign)"
+  },
+  {
+   "cohort": "Wave-1 applicability-only",
+   "attempts": 3,
+   "validated_history": 0,
+   "violate_frozen": 0,
+   "measured": 0,
+   "note": "patches apply; no oracle scenario (N02,N04,S02)"
+  },
+  {
+   "cohort": "Extension measured",
+   "attempts": 3,
+   "validated_history": 3,
+   "violate_frozen": 3,
+   "measured": 3,
+   "note": "C2R1,C2R2,C2R6; re-instantiated + raw re-measured"
+  },
+  {
+   "cohort": "Extension blocked (C2R3)",
+   "attempts": 1,
+   "validated_history": 1,
+   "violate_frozen": 1,
+   "measured": 0,
+   "note": "archived oracle evidence; provenance blocked; measured nowhere"
+  },
+  {
+   "cohort": "SUP frozen violators (U01-U03)",
+   "attempts": 3,
+   "validated_history": 3,
+   "violate_frozen": 3,
+   "measured": 3,
+   "note": "U01 real-metadata, U02 labeled mirror simulation, U03 lifecycle; G5"
+  },
+  {
+   "cohort": "SUP frozen inert (U04)",
+   "attempts": 1,
+   "validated_history": 0,
+   "violate_frozen": 0,
+   "measured": 1,
+   "note": "frozen form measured inert under npm; operator validated in native form only"
+  },
+  {
+   "cohort": "SUP native variant (U04-native)",
+   "attempts": 1,
+   "validated_history": 1,
+   "violate_frozen": 0,
+   "measured": 1,
+   "note": "labeled supplementary instantiation of the operator semantics"
+  }
+ ],
+ "status_totals": {
+  "attempts_incl_native": 71,
+  "validated": 63,
+  "violate_frozen_form": 62,
+  "measured": 63
+ },
+ "g5": {
+  "status": "carried from M9 unchanged (3/3 clean-reinstall campaign, evidence preserved under results/g5_m9_evidence/)"
+ },
+ "battery_ladder": {
+  "strict": 0,
+  "file": 4,
+  "tree": 4,
+  "mutants": [
+   "R05",
+   "R31",
+   "R37",
+   "R43"
+  ]
+ },
+ "ladder_v21_raw": {
+  "semgrep": [
+   10,
+   10,
+   10
+  ],
+  "codeql": [
+   5,
+   5,
+   5
+  ],
+  "union": [
+   14,
+   14,
+   14
+  ],
+  "battery": [
+   0,
+   4,
+   4
+  ]
+ },
+ "mdr_nonzero_threshold_pct": 5.6,
+ "m4_taint_diff": {
+  "identical": 50,
+  "line_shift": 2,
+  "shift_ids": [
+   "R31",
+   "R47"
+  ]
+ },
+ "m6_codeql_fp": {
+  "false_positive": 77,
+  "fdp_pct": 96.2,
+  "raw_findings": 80,
+  "strict_false_attributions": 0,
+  "true_positive": 3
+ },
+ "m1_m3_ablation": {
+  "tier1": [
+   15,
+   14
+  ],
+  "tier3": [
+   37,
+   0
+  ],
+  "missed": [
+   "R15"
+  ],
+  "lopo_range": [
+   22.2,
+   28.9
+  ],
+  "mde_one_way": 6
+ },
+ "abc_residue": {
+  "semgrep": {
+   "A_violations_strict": 6,
+   "B_violations_strict": 0,
+   "C_benign_flagged_new": 6,
+   "C_benign_flagged_strict": 6
+  },
+  "codeql": {
+   "A_violations_strict": 6,
+   "B_violations_strict": 0,
+   "C_benign_flagged_new": 0,
+   "C_benign_flagged_strict": 0
+  }
+ }
+}

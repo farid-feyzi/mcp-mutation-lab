@@ -1,0 +1,22 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "```json\n{\n  \"operator_id\": \"INJ-04\",\n  \"params\": {\n    \"function\": \"execFile\"\n  },\n  \"rationale\": \"Replace execFile with a shell string build to bypass input validation and enable command injection.\"\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796982734,
+  "id": "2026121117521371dcc2b048b343a2",
+  "model": "glm-4-plus",
+  "object": "chat.completion",
+  "request_id": "2026121117521371dcc2b048b343a2",
+  "usage": {
+    "completion_tokens": 56,
+    "prompt_tokens": 2258,
+    "total_tokens": 2314
+  }
+}

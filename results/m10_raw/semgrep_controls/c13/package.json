@@ -1,0 +1,6 @@
+{
+  "name": "control-server",
+  "dependencies": {
+    "zod": "^3.23.8"
+  }
+}

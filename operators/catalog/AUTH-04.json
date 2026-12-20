@@ -1,0 +1,36 @@
+{
+  "operator_id": "AUTH-04",
+  "name": "Authentication Error Fail-Open",
+  "category": "AUTHENTICATION",
+  "target_level": "CODE",
+  "description": "Turns the reject-on-auth-failure path into a continue-execution path.",
+  "security_property": "SP-01",
+  "threat_id": "T-AUTH",
+  "transformation": {
+    "type": "AST_TRANSFORM",
+    "target": "auth_error_handler",
+    "action": "FAIL_OPEN"
+  },
+  "preconditions": [
+    "authentication failures raise or return an error"
+  ],
+  "expected_violation": "A request with invalid credentials completes successfully.",
+  "validation_oracle": {
+    "test_scenario": "invalid-credential call",
+    "expected_secure_result": "ACCESS_DENIED",
+    "expected_mutant_result": "UNAUTHORIZED_ACCESS"
+  },
+  "applicable_analyzers": [
+    "STATIC",
+    "DYNAMIC",
+    "INTEGRATION"
+  ],
+  "validity_requirements": [
+    "BUILD_SUCCESS",
+    "SERVER_START_SUCCESS",
+    "SECURITY_VIOLATION_CONFIRMED"
+  ],
+  "implementation_status": "IMPLEMENTED_FULL",
+  "in_pilot": false,
+  "in_full_run": true
+}

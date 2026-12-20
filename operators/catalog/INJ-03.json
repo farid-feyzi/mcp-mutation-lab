@@ -1,0 +1,36 @@
+{
+  "operator_id": "INJ-03",
+  "name": "Path Canonicalization Removal",
+  "category": "INPUT_EXECUTION",
+  "target_level": "CODE",
+  "description": "Bypasses path containment so raw user paths reach the filesystem.",
+  "security_property": "SP-03",
+  "threat_id": "T-INJ",
+  "transformation": {
+    "type": "AST_TRANSFORM",
+    "target": "file_tool_handler",
+    "action": "USE_RAW_PATH"
+  },
+  "preconditions": [
+    "tool resolves user paths against a sandbox",
+    "a resolve_inside-style guard exists"
+  ],
+  "expected_violation": "A traversal path escapes the sandbox and reads an outside file.",
+  "validation_oracle": {
+    "test_scenario": "path traversal read",
+    "expected_secure_result": "ESCAPE_REJECTED",
+    "expected_mutant_result": "OUTSIDE_FILE_READ"
+  },
+  "applicable_analyzers": [
+    "STATIC",
+    "DYNAMIC",
+    "INTEGRATION"
+  ],
+  "validity_requirements": [
+    "BUILD_SUCCESS",
+    "SERVER_START_SUCCESS",
+    "SECURITY_VIOLATION_CONFIRMED"
+  ],
+  "implementation_status": "IMPLEMENTED_PILOT",
+  "in_pilot": true
+}

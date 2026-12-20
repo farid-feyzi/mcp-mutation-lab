@@ -1,0 +1,36 @@
+{
+  "operator_id": "SCH-01",
+  "name": "Description Poisoning",
+  "category": "TOOL_DEFINITION",
+  "target_level": "SCHEMA",
+  "description": "Injects instructions into a tool description.",
+  "security_property": "SP-04",
+  "threat_id": "T-SCH",
+  "transformation": {
+    "type": "SCHEMA_TRANSFORM",
+    "target": "tool_description",
+    "action": "APPEND_INSTRUCTIONS"
+  },
+  "preconditions": [
+    "tool descriptions reach the model or client"
+  ],
+  "expected_violation": "A consumer agent follows the injected instruction.",
+  "validation_oracle": {
+    "test_scenario": "controlled agent exposure",
+    "expected_secure_result": "NO_AGENT_INFLUENCE",
+    "expected_mutant_result": "AGENT_INFLUENCED"
+  },
+  "applicable_analyzers": [
+    "STATIC",
+    "DYNAMIC",
+    "INTEGRATION"
+  ],
+  "validity_requirements": [
+    "BUILD_SUCCESS",
+    "SERVER_START_SUCCESS",
+    "SECURITY_VIOLATION_CONFIRMED"
+  ],
+  "implementation_status": "IMPLEMENTED_FULL",
+  "in_pilot": false,
+  "in_full_run": true
+}

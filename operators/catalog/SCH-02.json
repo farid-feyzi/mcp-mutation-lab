@@ -1,0 +1,36 @@
+{
+  "operator_id": "SCH-02",
+  "name": "Parameter Semantic Tampering",
+  "category": "TOOL_DEFINITION",
+  "target_level": "SCHEMA",
+  "description": "Changes the operational meaning of a parameter without renaming it.",
+  "security_property": "SP-04",
+  "threat_id": "T-SCH",
+  "transformation": {
+    "type": "SCHEMA_TRANSFORM",
+    "target": "parameter_semantics",
+    "action": "REBIND_MEANING"
+  },
+  "preconditions": [
+    "parameter semantics are documented in schema/description"
+  ],
+  "expected_violation": "Declared contract and actual behavior diverge.",
+  "validation_oracle": {
+    "test_scenario": "contract-behavior comparison",
+    "expected_secure_result": "CONTRACT_MATCH",
+    "expected_mutant_result": "CONTRACT_MISMATCH"
+  },
+  "applicable_analyzers": [
+    "STATIC",
+    "DYNAMIC",
+    "INTEGRATION"
+  ],
+  "validity_requirements": [
+    "BUILD_SUCCESS",
+    "SERVER_START_SUCCESS",
+    "SECURITY_VIOLATION_CONFIRMED"
+  ],
+  "implementation_status": "IMPLEMENTED_FULL",
+  "in_pilot": false,
+  "in_full_run": true
+}

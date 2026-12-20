@@ -1,0 +1,115 @@
+{
+ "date": "2026-12-14",
+ "phase": "M10 extension re-measurement",
+ "pack": "mcp-pack-v2-1",
+ "c2r3_status": "BLOCKED_ON_PROVENANCE - carried unchanged from M9; not re-measured, excluded from all rates",
+ "pairs": {
+  "C2R1": {
+   "status": "MEASURED",
+   "repo": "https://github.com/oraios/serena",
+   "commit": "1d7a441269972ab66590696bb29aaa02b4066e9d",
+   "site_file": "src/serena/project_server.py",
+   "orig_byte_identical_to_archive": true,
+   "mutation_reapplied": true,
+   "mut_file_byte_identical_to_archive": true,
+   "operator": "SEC-03",
+   "family": "SEC",
+   "mcp_arm": {
+    "base_findings": 5,
+    "mutant_findings": 6,
+    "new_findings": 1,
+    "new_in_site_file": [
+     {
+      "rule": "mcp-lab-v2.m10-work.pack.MCP-002-magic-bypass-comparator-py",
+      "line": 108
+     }
+    ],
+    "detected_strict": true,
+    "matched_rules": [
+     "mcp-lab-v2.m10-work.pack.MCP-002-magic-bypass-comparator-py"
+    ],
+    "detected_file_level": true,
+    "detected_tree_level": true
+   },
+   "registry_arm": {
+    "base_findings": 536,
+    "mutant_findings": 536,
+    "new_findings": 0,
+    "new_in_site_file": [],
+    "detected_strict": false,
+    "matched_rules": [],
+    "detected_file_level": false,
+    "detected_tree_level": false
+   }
+  },
+  "C2R2": {
+   "status": "MEASURED",
+   "repo": "https://github.com/codegraphcontext/codegraphcontext",
+   "commit": "e1ec4192b3edcc37d22178f601dd4c522e3d39c8",
+   "site_file": "src/codegraphcontext/api/auth.py",
+   "orig_byte_identical_to_archive": true,
+   "mutation_reapplied": true,
+   "mut_file_byte_identical_to_archive": true,
+   "operator": "SEC-03",
+   "family": "SEC",
+   "mcp_arm": {
+    "base_findings": 121,
+    "mutant_findings": 122,
+    "new_findings": 1,
+    "new_in_site_file": [
+     {
+      "rule": "mcp-lab-v2.m10-work.pack.MCP-002-magic-bypass-comparator-py",
+      "line": 157
+     }
+    ],
+    "detected_strict": true,
+    "matched_rules": [
+     "mcp-lab-v2.m10-work.pack.MCP-002-magic-bypass-comparator-py"
+    ],
+    "detected_file_level": true,
+    "detected_tree_level": true
+   },
+   "registry_arm": {
+    "base_findings": 120,
+    "mutant_findings": 120,
+    "new_findings": 0,
+    "new_in_site_file": [],
+    "detected_strict": false,
+    "matched_rules": [],
+    "detected_file_level": false,
+    "detected_tree_level": false
+   }
+  },
+  "C2R6": {
+   "status": "MEASURED",
+   "repo": "https://github.com/jacob-bd/gemini-notebook-mcp-cli",
+   "commit": "27e232738ff82bf2e2e1ea67f33621270a25e15f",
+   "site_file": "src/notebooklm_tools/core/download.py",
+   "orig_byte_identical_to_archive": true,
+   "mutation_reapplied": true,
+   "mut_file_byte_identical_to_archive": true,
+   "operator": "NET-02",
+   "family": "NET",
+   "mcp_arm": {
+    "base_findings": 3,
+    "mutant_findings": 3,
+    "new_findings": 0,
+    "new_in_site_file": [],
+    "detected_strict": false,
+    "matched_rules": [],
+    "detected_file_level": false,
+    "detected_tree_level": false
+   },
+   "registry_arm": {
+    "base_findings": 28,
+    "mutant_findings": 28,
+    "new_findings": 0,
+    "new_in_site_file": [],
+    "detected_strict": false,
+    "matched_rules": [],
+    "detected_file_level": false,
+    "detected_tree_level": false
+   }
+  }
+ }
+}

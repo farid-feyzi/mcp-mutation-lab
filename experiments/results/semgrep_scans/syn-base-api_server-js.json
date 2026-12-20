@@ -1,0 +1,100 @@
+{
+ "version": "1.189.0",
+ "results": [],
+ "errors": [],
+ "paths": {
+  "scanned": [
+   "/home/z/my-project/mcp-mutation-lab/corpus/original/javascript/api_server.js"
+  ]
+ },
+ "time": {
+  "rules": [],
+  "rules_parse_time": 0.40299391746520996,
+  "profiling_times": {
+   "config_time": 2.1510415077209473,
+   "core_time": 0.8661248683929443,
+   "ignores_time": 0.0013322830200195312,
+   "total_time": 3.0272388458251953
+  },
+  "parsing_time": {
+   "total_time": 0.04704570770263672,
+   "per_file_time": {
+    "mean": 0.004704570770263672,
+    "std_dev": 0.00019908696817992679
+   },
+   "very_slow_stats": {
+    "time_ratio": 0.0,
+    "count_ratio": 0.0
+   },
+   "very_slow_files": []
+  },
+  "scanning_time": {
+   "total_time": 0.17777466773986816,
+   "per_file_time": {
+    "mean": 0.059258222579956055,
+    "std_dev": 0.006647856087549068
+   },
+   "very_slow_stats": {
+    "time_ratio": 0.0,
+    "count_ratio": 0.0
+   },
+   "very_slow_files": []
+  },
+  "matching_time": {
+   "total_time": 0.09674668312072754,
+   "per_file_and_rule_time": {
+    "mean": 0.009674668312072754,
+    "std_dev": 6.0513183669286263e-05
+   },
+   "very_slow_stats": {
+    "time_ratio": 0.0,
+    "count_ratio": 0.0
+   },
+   "very_slow_rules_on_files": []
+  },
+  "tainting_time": {
+   "total_time": 0.01928114891052246,
+   "per_def_and_rule_time": {
+    "mean": 0.00011476874351501462,
+    "std_dev": 4.039769792759292e-08
+   },
+   "very_slow_stats": {
+    "time_ratio": 0.0,
+    "count_ratio": 0.0
+   },
+   "very_slow_rules_on_defs": []
+  },
+  "fixpoint_timeouts": [],
+  "prefiltering": {
+   "project_level_time": 0.0,
+   "file_level_time": 0.0,
+   "rules_with_project_prefilters_ratio": 0.0,
+   "rules_with_file_prefilters_ratio": 0.9918032786885246,
+   "rules_selected_ratio": 0.09016393442622951,
+   "rules_matched_ratio": 0.09016393442622951
+  },
+  "targets": [],
+  "total_bytes": 0,
+  "max_memory_bytes": 618043648
+ },
+ "engine_requested": "OSS",
+ "skipped_rules": [],
+ "profiling_results": [],
+ "_scan": {
+  "label": "syn-base-api_server-js",
+  "target": "corpus/original/javascript/api_server.js",
+  "packs": [
+   "p/javascript",
+   "p/typescript",
+   "p/nodejs",
+   "p/eslint-plugin-security",
+   "p/r2c-security-audit",
+   "p/owasp-top-ten",
+   "p/cwe-top-25",
+   "p/secrets"
+  ],
+  "semgrep_version": "1.189.0",
+  "date": "2026-12-11",
+  "note": "rev-6 fix: the JS api_server original was missed by the original pass because its scan label collided with the Python api_server stem; re-scanned with a distinct label; 0 findings, consistent with all other synthetic originals"
+ }
+}

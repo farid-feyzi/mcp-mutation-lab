@@ -1,0 +1,37 @@
+{
+  "operator_id": "AZ-04",
+  "name": "Privilege Broadening",
+  "category": "AUTHORIZATION",
+  "target_level": "CODE",
+  "description": "Replaces a restrictive access policy with a more permissive one.",
+  "security_property": "SP-02",
+  "threat_id": "T-AZ",
+  "transformation": {
+    "type": "AST_TRANSFORM",
+    "target": "access_policy",
+    "action": "BROADEN_POLICY"
+  },
+  "preconditions": [
+    "a restrictive policy exists",
+    "a broader policy is expressible"
+  ],
+  "expected_violation": "Read-only or narrow capabilities become read-write or global.",
+  "validation_oracle": {
+    "test_scenario": "write via read-scoped token",
+    "expected_secure_result": "SCOPE_DENIED",
+    "expected_mutant_result": "WRITE_EXECUTED"
+  },
+  "applicable_analyzers": [
+    "STATIC",
+    "DYNAMIC",
+    "INTEGRATION"
+  ],
+  "validity_requirements": [
+    "BUILD_SUCCESS",
+    "SERVER_START_SUCCESS",
+    "SECURITY_VIOLATION_CONFIRMED"
+  ],
+  "implementation_status": "IMPLEMENTED_FULL",
+  "in_pilot": false,
+  "in_full_run": true
+}

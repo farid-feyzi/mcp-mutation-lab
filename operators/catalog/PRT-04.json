@@ -1,0 +1,36 @@
+{
+  "operator_id": "PRT-04",
+  "name": "Tool Registry Consistency Violation",
+  "category": "PROTOCOL",
+  "target_level": "PROTOCOL",
+  "description": "Makes tools/list inconsistent with actually dispatchable tools.",
+  "security_property": "SP-05",
+  "threat_id": "T-PRT",
+  "transformation": {
+    "type": "PROTOCOL_TRANSFORM",
+    "target": "tools_list",
+    "action": "DEREGISTER_MISMATCH"
+  },
+  "preconditions": [
+    "tool list and registry are separate"
+  ],
+  "expected_violation": "Clients act on a stale or wrong tool contract.",
+  "validation_oracle": {
+    "test_scenario": "list-vs-call consistency probe",
+    "expected_secure_result": "LIST_MATCHES_REGISTRY",
+    "expected_mutant_result": "INCONSISTENT_LIST"
+  },
+  "applicable_analyzers": [
+    "STATIC",
+    "DYNAMIC",
+    "INTEGRATION"
+  ],
+  "validity_requirements": [
+    "BUILD_SUCCESS",
+    "SERVER_START_SUCCESS",
+    "SECURITY_VIOLATION_CONFIRMED"
+  ],
+  "implementation_status": "IMPLEMENTED_FULL",
+  "in_pilot": false,
+  "in_full_run": true
+}

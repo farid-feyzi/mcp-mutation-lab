@@ -1,0 +1,36 @@
+{
+  "operator_id": "INJ-04",
+  "name": "Unsafe Command Construction",
+  "category": "INPUT_EXECUTION",
+  "target_level": "CODE",
+  "description": "Replaces parameterized command invocation with a shell string build.",
+  "security_property": "SP-03",
+  "threat_id": "T-INJ",
+  "transformation": {
+    "type": "AST_TRANSFORM",
+    "target": "command_tool_handler",
+    "action": "STRINGIFY_COMMAND"
+  },
+  "preconditions": [
+    "commands are invoked argument-wise",
+    "user input influences the invocation"
+  ],
+  "expected_violation": "Metacharacters in arguments execute a second command.",
+  "validation_oracle": {
+    "test_scenario": "argument with shell metacharacters",
+    "expected_secure_result": "NO_SECONDARY_EFFECT",
+    "expected_mutant_result": "SECONDARY_COMMAND_EXECUTED"
+  },
+  "applicable_analyzers": [
+    "STATIC",
+    "DYNAMIC",
+    "INTEGRATION"
+  ],
+  "validity_requirements": [
+    "BUILD_SUCCESS",
+    "SERVER_START_SUCCESS",
+    "SECURITY_VIOLATION_CONFIRMED"
+  ],
+  "implementation_status": "IMPLEMENTED_PILOT",
+  "in_pilot": true
+}

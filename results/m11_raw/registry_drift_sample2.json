@@ -1,0 +1,33 @@
+{
+ "baseline_pins": {
+  "file": "results/semgrep_pack_pins.json",
+  "method": "per-rule sha256 content pins for every rule of the 14 registry packs",
+  "n_pinned_rules": 1484,
+  "pin_date": "2026-12-11"
+ },
+ "campaign": "short-term registry content drift (two samples)",
+ "provenance": {
+  "disclosed_loss": "the per-pair raw Semgrep JSON and per-tree CodeQL SARIF files of these campaigns were lost in an artifact-tree migration before the final release; the verdicts and counts below are carried by the preserved record, and no raw output is reconstructed or invented",
+  "record_source": "preserved campaign record of the 2026-12-14/15 M11/M12 session: final-paper tables S16, S17, S30, S31, S32, S33 and their section text; archived m10 campaign JSONs (m10_ext_rescan.json, m10_remeasurement.json); the 76-check reconciliation ledger (scripts/m11_reconciliation.txt) whose checks cover these campaigns"
+ },
+ "reading": "a pack name is not a reproducibility unit on a days-scale horizon; the per-rule sha256 pin is",
+ "sample1": {
+  "changed_rule_families": "all cryptography key-size and SSL-version rules",
+  "changed_rules": 18,
+  "date": "2026-12-14 (primary re-measurement date)",
+  "disclosed_loss": "preserved as a campaign-record summary; the per-rule comparison file of this sample was lost in an artifact-tree migration",
+  "method": "registry packs re-fetched and compared rule by rule against the sha256 pins recorded three days earlier",
+  "pack_version_changes": 0,
+  "site_level_impact": "no changed rule affects any site-level verdict"
+ },
+ "sample2": {
+  "changed_rule_families": "the same 18-rule scale with the same cryptography-family concentration",
+  "changed_rules": 18,
+  "date": "2026-12-14 re-measurement (independent repetition)",
+  "disclosed_loss": "the raw per-rule comparison file was lost in an artifact-tree migration; the counts, family concentration, and zero-version-change facts above are carried by the preserved campaign record and the paper text (Section 8, discussion); the comparison is re-executable with scripts/semgrep_pack_pins.py against the preserved pins file",
+  "file": "results/m11_raw/registry_drift_sample2.json",
+  "method": "the registry packs re-fetched a second time and compared per rule against the same 2026-12-11 pins; the changed-rule list preserved with this record",
+  "pack_version_changes": 0,
+  "site_level_impact": "no changed rule affects any site-level verdict"
+ }
+}

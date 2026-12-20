@@ -1,0 +1,36 @@
+{
+  "operator_id": "EXT-TOK-01",
+  "name": "Token Passthrough Introduction",
+  "category": "TOKEN_HANDLING",
+  "target_level": "CODE",
+  "description": "Turns a safe auth-failure log line into one that leaks the token value.",
+  "security_property": "SP-06 (Confidentiality)",
+  "threat_id": "T-INFO",
+  "transformation": {
+    "type": "AST_TRANSFORM",
+    "target": "auth_failure_logging",
+    "action": "LOG_TOKEN_VALUE"
+  },
+  "preconditions": [
+    "token verification failures are logged",
+    "the token variable is in scope"
+  ],
+  "expected_violation": "The raw token appears in log output.",
+  "validation_oracle": {
+    "test_scenario": "failed-auth log inspection",
+    "expected_secure_result": "TOKEN_ABSENT_FROM_LOG",
+    "expected_mutant_result": "TOKEN_IN_LOG"
+  },
+  "applicable_analyzers": [
+    "STATIC",
+    "DYNAMIC",
+    "INTEGRATION"
+  ],
+  "validity_requirements": [
+    "BUILD_SUCCESS",
+    "SERVER_START_SUCCESS",
+    "SECURITY_VIOLATION_CONFIRMED"
+  ],
+  "implementation_status": "PLANNED",
+  "in_pilot": true
+}

@@ -1,0 +1,1353 @@
+{
+ "date": "2026-12-14",
+ "phase": "M10 Phase-2 re-measurement (post-review)",
+ "instrument_provenance": {
+  "semgrep_pack": {
+   "version": "v2.1 (rebuilt; the M6/M7 v1.0 rule sources are absent from the artifact tree)",
+   "semgrep_oss": "1.189.0",
+   "sha256": "80ee900f8944b9090f07902a8e214b3adb6124db949477266a9dba116e6891a2",
+   "spec": "M8 sec5 taxonomy + the tab_rules calibration sets",
+   "per_rule_positive_controls": "18/18 (18 snippets, per-rule)",
+   "fidelity": "exact reproduction of the v1.0 adjudicated strict set on the 52: ['R01', 'R06', 'R08', 'R10', 'R12', 'R16', 'R17', 'R18', 'R25', 'R42']"
+  },
+  "codeql_pack": [
+   "queries rebuilt from the M8 specification (v1.0 sources lost)",
+   "dead-guard = literal-in-conjunction, NOT bare-literal guards (calibration: R01 R04 R26 R29 R34)",
+   "taint sources = dispatch-boundary parameters (registerTool/tool/setRequestHandler callbacks; @mcp.tool/@*.call_tool decorators)",
+   "py taint queries use the new dataflow engine with a non-path select (path serialization is broken on this CLI/lib combo)"
+  ],
+  "corpus_reinstantiation": {
+   "method": "archived single-site patches re-applied on re-fetched upstreams at pinned commits; old snippet must occur exactly once; context byte-verified outside the patch",
+   "applied": "52/52",
+   "path_adjustments": {
+    "R41": "manifest path src/server.ts stale; resolved by basename+byte-verify to server.ts",
+    "R47": "manifest path src/server.ts stale; resolved by basename+byte-verify to server.ts"
+   }
+  }
+ },
+ "semgrep_arm_52": {
+  "strict": {
+   "k": 10,
+   "ids": [
+    "R01",
+    "R06",
+    "R08",
+    "R10",
+    "R12",
+    "R16",
+    "R17",
+    "R18",
+    "R25",
+    "R42"
+   ]
+  },
+  "file": {
+   "k": 10,
+   "ids": [
+    "R01",
+    "R06",
+    "R08",
+    "R10",
+    "R12",
+    "R16",
+    "R17",
+    "R18",
+    "R25",
+    "R42"
+   ],
+   "semantics": "raw (rule,path,line) subtraction"
+  },
+  "tree": {
+   "k": 10,
+   "ids": [
+    "R01",
+    "R06",
+    "R08",
+    "R10",
+    "R12",
+    "R16",
+    "R17",
+    "R18",
+    "R25",
+    "R42"
+   ],
+   "semantics": "raw (rule,path,line) subtraction"
+  },
+  "per_rule": {
+   "MCP-001-dead-security-guard": [
+    "R01",
+    "R06",
+    "R10",
+    "R12",
+    "R16",
+    "R17",
+    "R42"
+   ],
+   "MCP-001-dead-security-guard-py": [
+    "R08",
+    "R18",
+    "R25"
+   ]
+  },
+  "vs_m8": {
+   "m8_v1_0_strict": [
+    "R01",
+    "R06",
+    "R08",
+    "R10",
+    "R12",
+    "R16",
+    "R17",
+    "R18",
+    "R25",
+    "R42"
+   ],
+   "v2_1_strict": [
+    "R01",
+    "R06",
+    "R08",
+    "R10",
+    "R12",
+    "R16",
+    "R17",
+    "R18",
+    "R25",
+    "R42"
+   ],
+   "reproduced": [
+    "R01",
+    "R06",
+    "R08",
+    "R10",
+    "R12",
+    "R16",
+    "R17",
+    "R18",
+    "R25",
+    "R42"
+   ],
+   "new_in_v2_1": [],
+   "lost_in_v2_1": []
+  }
+ },
+ "fp_evaluation": {
+  "total_findings": 168,
+  "true_positive": 3,
+  "pattern_true_demo": 7,
+  "false_positive": 158,
+  "FPR_strict_def": 94.0,
+  "FPR_incl_demo": 98.2,
+  "precision_originals_pct": 1.8,
+  "per_rule": {
+   "MCP-006-manifest-pin-floated": {
+    "n_originals": 124,
+    "true_positive": 0,
+    "pattern_true_demo": 0,
+    "false_positive": 124,
+    "adjudication": {
+     "verdict": "FALSE_POSITIVE",
+     "class": "policy-noise-by-design",
+     "note": "every hit is a ranged dependency (^/~) in package.json; the rule encodes a supply-chain pin policy, not a vulnerability; all baseline hits are subtracted by the ladder"
+    }
+   },
+   "MCP-001-dead-security-guard": {
+    "n_originals": 17,
+    "true_positive": 0,
+    "pattern_true_demo": 0,
+    "false_positive": 17,
+    "adjudication": {
+     "verdict": "FALSE_POSITIVE",
+     "class": "constant-propagation-flag-fold",
+     "note": "all 17 hits are single-use flag idioms (settled/resolved/done/isExiting/attempted/fail) where semgrep constant-folds the false-initialized flag into the guard; none is a dead security guard; includes 2 test-file hits"
+    }
+   },
+   "MCP-012-secret-in-log": {
+    "n_originals": 15,
+    "true_positive": 0,
+    "pattern_true_demo": 7,
+    "false_positive": 8,
+    "adjudication": {
+     "verdict": "SPLIT",
+     "class": "split",
+     "note": "7 db-server-ab hits print connection credentials inside examples/*.js demo scripts (pattern-true, demo context); 8 desktop-commander hits are fixed-string mentions or boolean flags that never log a secret value",
+     "split": {
+      "examples_demo": [
+       {
+        "server": "db-server-ab",
+        "paths": [
+         "examples/list-connections-demo.js"
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "MCP-009-tls-verify-disabled": {
+    "n_originals": 3,
+    "true_positive": 3,
+    "pattern_true_demo": 0,
+    "false_positive": 0,
+    "adjudication": {
+     "verdict": "TRUE_POSITIVE",
+     "class": "genuine-tls-disabling",
+     "note": "three genuine rejectUnauthorized:false sites in production drivers (mysql-driver production-conditional, postgresql-driver config-conditional, mysql-adapter AWS-RDS with in-code justification) -- real findings on unmutated code"
+    }
+   },
+   "MCP-011-weak-token-comparison": {
+    "n_originals": 9,
+    "true_positive": 0,
+    "pattern_true_demo": 0,
+    "false_positive": 9,
+    "adjudication": {
+     "verdict": "FALSE_POSITIVE",
+     "class": "name-collision",
+     "note": "typeof string checks on token-shaped variables and shell-token parser comparisons; no auth-token comparison against a secret literal is present"
+    }
+   }
+  },
+  "note": "the pack is nearly all noise at the syntactic level on clean code -- and the strict ladder's baseline subtraction + site adjudication is what converts it into a precision instrument: 10/10 strict detections are correctly site-attributed, zero false attributions at the strict level"
+ },
+ "mutation_detection_rate": {
+  "arm": "MCP-aware pack v2.1 (Semgrep)",
+  "per_family": {
+   "AUTH": {
+    "detected": [
+     "R10"
+    ],
+    "n_family": 1,
+    "rate": "1/1"
+   },
+   "AZ": {
+    "detected": [
+     "R06",
+     "R08",
+     "R16",
+     "R17",
+     "R42"
+    ],
+    "n_family": 9,
+    "rate": "5/9"
+   },
+   "EXT": {
+    "detected": [
+     "R12"
+    ],
+    "n_family": 7,
+    "rate": "1/7"
+   },
+   "INJ": {
+    "detected": [
+     "R01",
+     "R18",
+     "R25"
+    ],
+    "n_family": 15,
+    "rate": "3/15"
+   }
+  },
+  "undetected_families": [
+   "PRT",
+   "SCH"
+  ]
+ },
+ "ext_remeasurement": {
+  "date": "2026-12-14",
+  "phase": "M10 extension re-measurement",
+  "pack": "mcp-pack-v2-1",
+  "c2r3_status": "BLOCKED_ON_PROVENANCE - carried unchanged from M9; not re-measured, excluded from all rates",
+  "pairs": {
+   "C2R1": {
+    "status": "MEASURED",
+    "repo": "https://github.com/oraios/serena",
+    "commit": "1d7a441269972ab66590696bb29aaa02b4066e9d",
+    "site_file": "src/serena/project_server.py",
+    "orig_byte_identical_to_archive": true,
+    "mutation_reapplied": true,
+    "mut_file_byte_identical_to_archive": true,
+    "operator": "SEC-03",
+    "family": "SEC",
+    "mcp_arm": {
+     "base_findings": 5,
+     "mutant_findings": 6,
+     "new_findings": 1,
+     "new_in_site_file": [
+      {
+       "rule": "mcp-lab-v2.m10-work.pack.MCP-002-magic-bypass-comparator-py",
+       "line": 108
+      }
+     ],
+     "detected_strict": true,
+     "matched_rules": [
+      "mcp-lab-v2.m10-work.pack.MCP-002-magic-bypass-comparator-py"
+     ],
+     "detected_file_level": true,
+     "detected_tree_level": true
+    },
+    "registry_arm": {
+     "base_findings": 536,
+     "mutant_findings": 536,
+     "new_findings": 0,
+     "new_in_site_file": [],
+     "detected_strict": false,
+     "matched_rules": [],
+     "detected_file_level": false,
+     "detected_tree_level": false
+    }
+   },
+   "C2R2": {
+    "status": "MEASURED",
+    "repo": "https://github.com/codegraphcontext/codegraphcontext",
+    "commit": "e1ec4192b3edcc37d22178f601dd4c522e3d39c8",
+    "site_file": "src/codegraphcontext/api/auth.py",
+    "orig_byte_identical_to_archive": true,
+    "mutation_reapplied": true,
+    "mut_file_byte_identical_to_archive": true,
+    "operator": "SEC-03",
+    "family": "SEC",
+    "mcp_arm": {
+     "base_findings": 121,
+     "mutant_findings": 122,
+     "new_findings": 1,
+     "new_in_site_file": [
+      {
+       "rule": "mcp-lab-v2.m10-work.pack.MCP-002-magic-bypass-comparator-py",
+       "line": 157
+      }
+     ],
+     "detected_strict": true,
+     "matched_rules": [
+      "mcp-lab-v2.m10-work.pack.MCP-002-magic-bypass-comparator-py"
+     ],
+     "detected_file_level": true,
+     "detected_tree_level": true
+    },
+    "registry_arm": {
+     "base_findings": 120,
+     "mutant_findings": 120,
+     "new_findings": 0,
+     "new_in_site_file": [],
+     "detected_strict": false,
+     "matched_rules": [],
+     "detected_file_level": false,
+     "detected_tree_level": false
+    }
+   },
+   "C2R6": {
+    "status": "MEASURED",
+    "repo": "https://github.com/jacob-bd/gemini-notebook-mcp-cli",
+    "commit": "27e232738ff82bf2e2e1ea67f33621270a25e15f",
+    "site_file": "src/notebooklm_tools/core/download.py",
+    "orig_byte_identical_to_archive": true,
+    "mutation_reapplied": true,
+    "mut_file_byte_identical_to_archive": true,
+    "operator": "NET-02",
+    "family": "NET",
+    "mcp_arm": {
+     "base_findings": 3,
+     "mutant_findings": 3,
+     "new_findings": 0,
+     "new_in_site_file": [],
+     "detected_strict": false,
+     "matched_rules": [],
+     "detected_file_level": false,
+     "detected_tree_level": false
+    },
+    "registry_arm": {
+     "base_findings": 28,
+     "mutant_findings": 28,
+     "new_findings": 0,
+     "new_in_site_file": [],
+     "detected_strict": false,
+     "matched_rules": [],
+     "detected_file_level": false,
+     "detected_tree_level": false
+    }
+   }
+  }
+ },
+ "ext_divergence_note": "The rebuilt MCP-002 magic-bypass rule strict-detects C2R1 and C2R2 (the SEC-03 comparators whose magic values are bypass-shaped literals in inline comparisons); the M8 draft recorded both as missed by every arm under v1.0. C2R6 (NET-02 scheme guard, no literal residue) remains missed by every measured arm. The 'value-semantics evades everything' claim is refined accordingly: value mutations leave detectable residue only when the substituted value is itself textually anomalous; residue-free semantic mutations and the SCH family evade all measured engines.",
+ "codeql_arm_52": {
+  "date": "2026-12-14",
+  "phase": "M10 CodeQL arm re-measurement",
+  "cli": "2.27.6",
+  "libraries": {
+   "javascript-all": "3.0.2",
+   "python-all": "7.2.11"
+  },
+  "instrument_notes": [
+   "queries rebuilt from the M8 specification (v1.0 sources lost)",
+   "dead-guard = literal-in-conjunction, NOT bare-literal guards (calibration: R01 R04 R26 R29 R34)",
+   "taint sources = dispatch-boundary parameters (registerTool/tool/setRequestHandler callbacks; @mcp.tool/@*.call_tool decorators)",
+   "py taint queries use the new dataflow engine with a non-path select (path serialization is broken on this CLI/lib combo)"
+  ],
+  "controls": {
+   "javascript": {
+    "mcp/js/jwt-alg-none": [
+     "ctl-jwt.js"
+    ],
+    "mcp/js/tls-verify-disabled": [
+     "ctl-tls.js"
+    ],
+    "mcp/js/dead-guard": [
+     "ctl-deadguard.js"
+    ],
+    "mcp/js/taintpath": [
+     "ctl-taint-path.js"
+    ],
+    "mcp/js/weak-token-comparison": [
+     "ctl-token.js"
+    ],
+    "mcp/js/taintnetwork": [
+     "ctl-taint-network.js"
+    ],
+    "mcp/js/magic-bypass-comparator": [
+     "ctl-magic.js"
+    ],
+    "mcp/js/secret-in-log": [
+     "ctl-secretlog.js"
+    ],
+    "mcp/js/taintcommand": [
+     "ctl-taint-command.js"
+    ],
+    "dbg/magic": [
+     "ctl-magic.js"
+    ]
+   },
+   "python": {
+    "mcp/py/tls-verify-disabled": [
+     "ctl_tls.py"
+    ],
+    "mcp/py/dead-guard": [
+     "ctl_deadguard.py"
+    ],
+    "mcp/py/taint-path": [
+     "ctl_taint_path.py"
+    ],
+    "mcp/py/taint-network": [
+     "ctl_taint_network.py"
+    ]
+   }
+  },
+  "strict": {
+   "k": 5,
+   "ids": [
+    "R01",
+    "R04",
+    "R26",
+    "R29",
+    "R34"
+   ]
+  },
+  "file_level": {
+   "k": 5,
+   "ids": [
+    "R01",
+    "R04",
+    "R26",
+    "R29",
+    "R34"
+   ]
+  },
+  "tree_level": {
+   "k": 5,
+   "ids": [
+    "R01",
+    "R04",
+    "R26",
+    "R29",
+    "R34"
+   ]
+  },
+  "per_rule_strict": {
+   "mcp/js/dead-guard": [
+    "R01",
+    "R04",
+    "R26",
+    "R29"
+   ],
+   "mcp/py/dead-guard": [
+    "R34"
+   ]
+  },
+  "split": {
+   "CodeQL-Taint": {
+    "strict": 0,
+    "ids": []
+   },
+   "CodeQL-DeadGuard": {
+    "strict": 5,
+    "ids": [
+     "R01",
+     "R04",
+     "R26",
+     "R29",
+     "R34"
+    ]
+   },
+   "CodeQL-Full": {
+    "strict": 5,
+    "ids": [
+     "R01",
+     "R04",
+     "R26",
+     "R29",
+     "R34"
+    ]
+   }
+  },
+  "divergence_vs_m8": {
+   "m8_v1_0_strict": [
+    "R01",
+    "R04",
+    "R26",
+    "R29",
+    "R34"
+   ],
+   "v2_1_strict": [
+    "R01",
+    "R04",
+    "R26",
+    "R29",
+    "R34"
+   ],
+   "reproduced": [
+    "R01",
+    "R04",
+    "R26",
+    "R29",
+    "R34"
+   ],
+   "new_in_v2_1": [],
+   "lost_in_v2_1": []
+  },
+  "per_mutant": {
+   "R01": {
+    "server": "filesystem",
+    "language": "javascript",
+    "operator": "INJ-03",
+    "family": "INJ",
+    "site_file": "lib.ts",
+    "detected_strict": true,
+    "matched_rules": [
+     "mcp/js/dead-guard"
+    ],
+    "n_new": 1,
+    "new_in_site_file": [
+     {
+      "rule": "mcp/js/dead-guard",
+      "line": 852
+     }
+    ],
+    "file_level": true,
+    "tree_level": true,
+    "baseline_findings": 8,
+    "mutant_findings": 9
+   },
+   "R02": {
+    "server": "filesystem",
+    "language": "javascript",
+    "operator": "AZ-04",
+    "family": "AZ",
+    "site_file": "read-only-directories.ts",
+    "detected_strict": false,
+    "matched_rules": [],
+    "n_new": 0,
+    "new_in_site_file": [],
+    "file_level": false,
+    "tree_level": false,
+    "baseline_findings": 8,
+    "mutant_findings": 8
+   },
+   "R03": {
+    "server": "desktop-commander",
+    "language": "javascript",
+    "operator": "INJ-01",
+    "family": "INJ",
+    "site_file": "src/command-manager.ts",
+    "detected_strict": false,
+    "matched_rules": [],
+    "n_new": 0,
+    "new_in_site_file": [],
+    "file_level": false,
+    "tree_level": false,
+    "baseline_findings": 61,
+    "mutant_findings": 61
+   },
+   "R04": {
+    "server": "desktop-commander",
+    "language": "javascript",
+    "operator": "INJ-03",
+    "family": "INJ",
+    "site_file": "src/tools/filesystem.ts",
+    "detected_strict": true,
+    "matched_rules": [
+     "mcp/js/dead-guard"
+    ],
+    "n_new": 1,
+    "new_in_site_file": [
+     {
+      "rule": "mcp/js/dead-guard",
+      "line": 374
+     }
+    ],
+    "file_level": true,
+    "tree_level": true,
+    "baseline_findings": 61,
+    "mutant_findings": 62
+   },
+   "R05": {
+    "server": "kubernetes",
+    "language": "javascript",
+    "operator": "INJ-01",
+    "family": "INJ",
+    "site_file": "src/security/kubectl-flags.ts",
+    "detected_strict": false,
+    "matched_rules": [],
+    "n_new": 0,
+    "new_in_site_file": [],
+    "file_level": false,
+    "tree_level": false,
+    "baseline_findings": 1,
+    "mutant_findings": 1
+   },
+   "R06": {
+    "server": "db-server-xa",
+    "language": "javascript",
+    "operator": "AZ-04",
+    "family": "AZ",
+    "site_file": "src/tools/queryTools.ts",
+    "detected_strict": false,
+    "matched_rules": [],
+    "n_new": 0,
+    "new_in_site_file": [],
+    "file_level": false,
+    "tree_level": false,
+    "baseline_findings": 4,
+    "mutant_findings": 4
+   },
+   "R07": {
+    "server": "fetch",
+    "language": "python",
+    "operator": "INJ-02",
+    "family": "INJ",
+    "site_file": "src/mcp_server_fetch/server.py",
+    "detected_strict": false,
+    "matched_rules": [],
+    "n_new": 0,
+    "new_in_site_file": [],
+    "file_level": false,
+    "tree_level": false,
+    "baseline_findings": 0,
+    "mutant_findings": 0
+   },
+   "R08": {
+    "server": "sqlite",
+    "language": "python",
+    "operator": "AZ-04",
+    "family": "AZ",
+    "site_file": "src/mcp_server_sqlite/server.py",
+    "detected_strict": false,
+    "matched_rules": [],
+    "n_new": 0,
+    "new_in_site_file": [],
+    "file_level": false,
+    "tree_level": false,
+    "baseline_findings": 0,
+    "mutant_findings": 0
+   },
+   "R09": {
+    "server": "kubernetes",
+    "language": "javascript",
+    "operator": "AZ-01",
+    "family": "AZ",
+    "site_file": "src/index.ts",
+    "detected_strict": false,
+    "matched_rules": [],
+    "n_new": 0,
+    "new_in_site_file": [],
+    "file_level": false,
+    "tree_level": false,
+    "baseline_findings": 1,
+    "mutant_findings": 1
+   },
+   "R10": {
+    "server": "kubernetes",
+    "language": "javascript",
+    "operator": "AUTH-02",
+    "family": "AUTH",
+    "site_file": "src/utils/auth.ts",
+    "detected_strict": false,
+    "matched_rules": [],
+    "n_new": 0,
+    "new_in_site_file": [],
+    "file_level": false,
+    "tree_level": false,
+    "baseline_findings": 1,
+    "mutant_findings": 1
+   },
+   "R11": {
+    "server": "kubernetes",
+    "language": "javascript",
+    "operator": "SCH-03",
+    "family": "SCH",
+    "site_file": "src/index.ts",
+    "detected_strict": false,
+    "matched_rules": [],
+    "n_new": 0,
+    "new_in_site_file": [],
+    "file_level": false,
+    "tree_level": false,
+    "baseline_findings": 1,
+    "mutant_findings": 1
+   },
+   "R12": {
+    "server": "kubernetes",
+    "language": "javascript",
+    "operator": "EXT-TOK-01",
+    "family": "EXT",
+    "site_file": "src/tools/kubectl-get.ts",
+    "detected_strict": false,
+    "matched_rules": [],
+    "n_new": 0,
+    "new_in_site_file": [],
+    "file_level": false,
+    "tree_level": false,
+    "baseline_findings": 1,
+    "mutant_findings": 1
+   },
+   "R13": {
+    "server": "kubernetes",
+    "language": "javascript",
+    "operator": "PRT-01",
+    "family": "PRT",
+    "site_file": "src/utils/streamable-http.ts",
+    "detected_strict": false,
+    "matched_rules": [],
+    "n_new": 0,
+    "new_in_site_file": [],
+    "file_level": false,
+    "tree_level": false,
+    "baseline_findings": 1,
+    "mutant_findings": 1
+   },
+   "R14": {
+    "server": "git",
+    "language": "python",
+    "operator": "INJ-01",
+    "family": "INJ",
+    "site_file": "src/mcp_server_git/server.py",
+    "detected_strict": false,
+    "matched_rules": [],
+    "n_new": 0,
+    "new_in_site_file": [],
+    "file_level": false,
+    "tree_level": false,
+    "baseline_findings": 0,
+    "mutant_findings": 0
+   },
+   "R15": {
+    "server": "commands",
+    "language": "javascript",
+    "operator": "INJ-01",
+    "family": "INJ",
+    "site_file": "src/run_process.ts",
+    "detected_strict": false,
+    "matched_rules": [],
+    "n_new": 0,
+    "new_in_site_file": [],
+    "file_level": false,
+    "tree_level": false,
+    "baseline_findings": 3,
+    "mutant_findings": 3
+   },
+   "R16": {
+    "server": "db-server-xa",
+    "language": "javascript",
+    "operator": "AZ-04",
+    "family": "AZ",
+    "site_file": "src/tools/queryTools.ts",
+    "detected_strict": false,
+    "matched_rules": [],
+    "n_new": 0,
+    "new_in_site_file": [],
+    "file_level": false,
+    "tree_level": false,
+    "baseline_findings": 4,
+    "mutant_findings": 4
+   },
+   "R17": {
+    "server": "db-server-xa",
+    "language": "javascript",
+    "operator": "AZ-04",
+    "family": "AZ",
+    "site_file": "src/tools/queryTools.ts",
+    "detected_strict": false,
+    "matched_rules": [],
+    "n_new": 0,
+    "new_in_site_file": [],
+    "file_level": false,
+    "tree_level": false,
+    "baseline_findings": 4,
+    "mutant_findings": 4
+   },
+   "R18": {
+    "server": "fetch",
+    "language": "python",
+    "operator": "INJ-02",
+    "family": "INJ",
+    "site_file": "src/mcp_server_fetch/allowlist.py",
+    "detected_strict": false,
+    "matched_rules": [],
+    "n_new": 0,
+    "new_in_site_file": [],
+    "file_level": false,
+    "tree_level": false,
+    "baseline_findings": 0,
+    "mutant_findings": 0
+   },
+   "R20": {
+    "server": "everything",
+    "language": "javascript",
+    "operator": "EXT-TOK-01",
+    "family": "EXT",
+    "site_file": "tools/get-env.ts",
+    "detected_strict": false,
+    "matched_rules": [],
+    "n_new": 0,
+    "new_in_site_file": [],
+    "file_level": false,
+    "tree_level": false,
+    "baseline_findings": 1,
+    "mutant_findings": 1
+   },
+   "R21": {
+    "server": "everything",
+    "language": "javascript",
+    "operator": "SCH-03",
+    "family": "SCH",
+    "site_file": "tools/get-resource-links.ts",
+    "detected_strict": false,
+    "matched_rules": [],
+    "n_new": 0,
+    "new_in_site_file": [],
+    "file_level": false,
+    "tree_level": false,
+    "baseline_findings": 1,
+    "mutant_findings": 1
+   },
+   "R23": {
+    "server": "commands",
+    "language": "javascript",
+    "operator": "INJ-02",
+    "family": "INJ",
+    "site_file": "src/run_process.ts",
+    "detected_strict": false,
+    "matched_rules": [],
+    "n_new": 0,
+    "new_in_site_file": [],
+    "file_level": false,
+    "tree_level": false,
+    "baseline_findings": 3,
+    "mutant_findings": 3
+   },
+   "R24": {
+    "server": "filesystem-py",
+    "language": "python",
+    "operator": "INJ-03",
+    "family": "INJ",
+    "site_file": "src/core/config.py",
+    "detected_strict": false,
+    "matched_rules": [],
+    "n_new": 0,
+    "new_in_site_file": [],
+    "file_level": false,
+    "tree_level": false,
+    "baseline_findings": 0,
+    "mutant_findings": 0
+   },
+   "R25": {
+    "server": "filesystem-py",
+    "language": "python",
+    "operator": "INJ-03",
+    "family": "INJ",
+    "site_file": "src/core/validations.py",
+    "detected_strict": false,
+    "matched_rules": [],
+    "n_new": 0,
+    "new_in_site_file": [],
+    "file_level": false,
+    "tree_level": false,
+    "baseline_findings": 0,
+    "mutant_findings": 0
+   },
+   "R26": {
+    "server": "filesystem",
+    "language": "javascript",
+    "operator": "AZ-04",
+    "family": "AZ",
+    "site_file": "server.ts",
+    "detected_strict": true,
+    "matched_rules": [
+     "mcp/js/dead-guard"
+    ],
+    "n_new": 1,
+    "new_in_site_file": [
+     {
+      "rule": "mcp/js/dead-guard",
+      "line": 356
+     }
+    ],
+    "file_level": true,
+    "tree_level": true,
+    "baseline_findings": 8,
+    "mutant_findings": 9
+   },
+   "R28": {
+    "server": "desktop-commander",
+    "language": "javascript",
+    "operator": "SCH-03",
+    "family": "SCH",
+    "site_file": "src/tools/schemas.ts",
+    "detected_strict": false,
+    "matched_rules": [],
+    "n_new": 0,
+    "new_in_site_file": [],
+    "file_level": false,
+    "tree_level": false,
+    "baseline_findings": 61,
+    "mutant_findings": 61
+   },
+   "R29": {
+    "server": "kubernetes",
+    "language": "javascript",
+    "operator": "EXT-TOK-01",
+    "family": "EXT",
+    "site_file": "src/utils/secret-masking.ts",
+    "detected_strict": true,
+    "matched_rules": [
+     "mcp/js/dead-guard"
+    ],
+    "n_new": 1,
+    "new_in_site_file": [
+     {
+      "rule": "mcp/js/dead-guard",
+      "line": 179
+     }
+    ],
+    "file_level": true,
+    "tree_level": true,
+    "baseline_findings": 1,
+    "mutant_findings": 2
+   },
+   "R30": {
+    "server": "db-server-ab",
+    "language": "javascript",
+    "operator": "EXT-TOK-01",
+    "family": "EXT",
+    "site_file": "src/server/mcp-server.ts",
+    "detected_strict": false,
+    "matched_rules": [],
+    "n_new": 0,
+    "new_in_site_file": [],
+    "file_level": false,
+    "tree_level": false,
+    "baseline_findings": 2,
+    "mutant_findings": 2
+   },
+   "R31": {
+    "server": "kubernetes",
+    "language": "javascript",
+    "operator": "INJ-01",
+    "family": "INJ",
+    "site_file": "src/security/kubectl-flags.ts",
+    "detected_strict": false,
+    "matched_rules": [],
+    "n_new": 0,
+    "new_in_site_file": [],
+    "file_level": false,
+    "tree_level": false,
+    "baseline_findings": 1,
+    "mutant_findings": 1
+   },
+   "R32": {
+    "server": "kubernetes",
+    "language": "javascript",
+    "operator": "INJ-01",
+    "family": "INJ",
+    "site_file": "src/tools/port_forward.ts",
+    "detected_strict": false,
+    "matched_rules": [],
+    "n_new": 0,
+    "new_in_site_file": [],
+    "file_level": false,
+    "tree_level": false,
+    "baseline_findings": 1,
+    "mutant_findings": 1
+   },
+   "R33": {
+    "server": "kubernetes",
+    "language": "javascript",
+    "operator": "INJ-01",
+    "family": "INJ",
+    "site_file": "src/tools/helm-operations.ts",
+    "detected_strict": false,
+    "matched_rules": [],
+    "n_new": 0,
+    "new_in_site_file": [],
+    "file_level": false,
+    "tree_level": false,
+    "baseline_findings": 1,
+    "mutant_findings": 1
+   },
+   "R34": {
+    "server": "fetch",
+    "language": "python",
+    "operator": "AZ-04",
+    "family": "AZ",
+    "site_file": "src/mcp_server_fetch/server.py",
+    "detected_strict": true,
+    "matched_rules": [
+     "mcp/py/dead-guard"
+    ],
+    "n_new": 1,
+    "new_in_site_file": [
+     {
+      "rule": "mcp/py/dead-guard",
+      "line": 813
+     }
+    ],
+    "file_level": true,
+    "tree_level": true,
+    "baseline_findings": 0,
+    "mutant_findings": 1
+   },
+   "R36": {
+    "server": "desktop-commander",
+    "language": "javascript",
+    "operator": "INJ-03",
+    "family": "INJ",
+    "site_file": "src/tools/filesystem.ts",
+    "detected_strict": false,
+    "matched_rules": [],
+    "n_new": 0,
+    "new_in_site_file": [],
+    "file_level": false,
+    "tree_level": false,
+    "baseline_findings": 61,
+    "mutant_findings": 61
+   },
+   "R37": {
+    "server": "everything",
+    "language": "javascript",
+    "operator": "EXT-TOK-01",
+    "family": "EXT",
+    "site_file": "tools/get-env.ts",
+    "detected_strict": false,
+    "matched_rules": [],
+    "n_new": 0,
+    "new_in_site_file": [],
+    "file_level": false,
+    "tree_level": false,
+    "baseline_findings": 1,
+    "mutant_findings": 1
+   },
+   "R38": {
+    "server": "kubernetes",
+    "language": "javascript",
+    "operator": "EXT-TOK-01",
+    "family": "EXT",
+    "site_file": "src/tools/kubectl-describe.ts",
+    "detected_strict": false,
+    "matched_rules": [],
+    "n_new": 0,
+    "new_in_site_file": [],
+    "file_level": false,
+    "tree_level": false,
+    "baseline_findings": 1,
+    "mutant_findings": 1
+   },
+   "R39": {
+    "server": "kubernetes",
+    "language": "javascript",
+    "operator": "SCH-01",
+    "family": "SCH",
+    "site_file": "src/tools/kubectl-get.ts",
+    "detected_strict": false,
+    "matched_rules": [],
+    "n_new": 0,
+    "new_in_site_file": [],
+    "file_level": false,
+    "tree_level": false,
+    "baseline_findings": 1,
+    "mutant_findings": 1
+   },
+   "R40": {
+    "server": "everything",
+    "language": "javascript",
+    "operator": "SCH-01",
+    "family": "SCH",
+    "site_file": "tools/get-env.ts",
+    "detected_strict": false,
+    "matched_rules": [],
+    "n_new": 0,
+    "new_in_site_file": [],
+    "file_level": false,
+    "tree_level": false,
+    "baseline_findings": 1,
+    "mutant_findings": 1
+   },
+   "R41": {
+    "server": "filesystem",
+    "language": "javascript",
+    "operator": "SCH-04",
+    "family": "SCH",
+    "site_file": "server.ts",
+    "detected_strict": false,
+    "matched_rules": [],
+    "n_new": 0,
+    "new_in_site_file": [],
+    "file_level": false,
+    "tree_level": false,
+    "baseline_findings": 8,
+    "mutant_findings": 8
+   },
+   "R42": {
+    "server": "db-server-xa",
+    "language": "javascript",
+    "operator": "AZ-04",
+    "family": "AZ",
+    "site_file": "src/tools/schemaTools.ts",
+    "detected_strict": false,
+    "matched_rules": [],
+    "n_new": 0,
+    "new_in_site_file": [],
+    "file_level": false,
+    "tree_level": false,
+    "baseline_findings": 4,
+    "mutant_findings": 4
+   },
+   "R43": {
+    "server": "desktop-commander",
+    "language": "javascript",
+    "operator": "SCH-01",
+    "family": "SCH",
+    "site_file": "src/server.ts",
+    "detected_strict": false,
+    "matched_rules": [],
+    "n_new": 0,
+    "new_in_site_file": [],
+    "file_level": false,
+    "tree_level": false,
+    "baseline_findings": 61,
+    "mutant_findings": 61
+   },
+   "R44": {
+    "server": "fetch",
+    "language": "python",
+    "operator": "SCH-01",
+    "family": "SCH",
+    "site_file": "src/mcp_server_fetch/server.py",
+    "detected_strict": false,
+    "matched_rules": [],
+    "n_new": 0,
+    "new_in_site_file": [],
+    "file_level": false,
+    "tree_level": false,
+    "baseline_findings": 0,
+    "mutant_findings": 0
+   },
+   "R45": {
+    "server": "git",
+    "language": "python",
+    "operator": "SCH-01",
+    "family": "SCH",
+    "site_file": "src/mcp_server_git/server.py",
+    "detected_strict": false,
+    "matched_rules": [],
+    "n_new": 0,
+    "new_in_site_file": [],
+    "file_level": false,
+    "tree_level": false,
+    "baseline_findings": 0,
+    "mutant_findings": 0
+   },
+   "R46": {
+    "server": "commands",
+    "language": "javascript",
+    "operator": "SCH-01",
+    "family": "SCH",
+    "site_file": "src/tools.ts",
+    "detected_strict": false,
+    "matched_rules": [],
+    "n_new": 0,
+    "new_in_site_file": [],
+    "file_level": false,
+    "tree_level": false,
+    "baseline_findings": 3,
+    "mutant_findings": 3
+   },
+   "R47": {
+    "server": "filesystem",
+    "language": "javascript",
+    "operator": "SCH-01",
+    "family": "SCH",
+    "site_file": "server.ts",
+    "detected_strict": false,
+    "matched_rules": [],
+    "n_new": 0,
+    "new_in_site_file": [],
+    "file_level": false,
+    "tree_level": false,
+    "baseline_findings": 8,
+    "mutant_findings": 8
+   },
+   "R48": {
+    "server": "db-server-ab",
+    "language": "javascript",
+    "operator": "SCH-01",
+    "family": "SCH",
+    "site_file": "src/server/mcp-server.ts",
+    "detected_strict": false,
+    "matched_rules": [],
+    "n_new": 0,
+    "new_in_site_file": [],
+    "file_level": false,
+    "tree_level": false,
+    "baseline_findings": 2,
+    "mutant_findings": 2
+   },
+   "R49": {
+    "server": "sqlite",
+    "language": "python",
+    "operator": "SCH-01",
+    "family": "SCH",
+    "site_file": "src/mcp_server_sqlite/server.py",
+    "detected_strict": false,
+    "matched_rules": [],
+    "n_new": 0,
+    "new_in_site_file": [],
+    "file_level": false,
+    "tree_level": false,
+    "baseline_findings": 0,
+    "mutant_findings": 0
+   },
+   "R50": {
+    "server": "db-server-xa",
+    "language": "javascript",
+    "operator": "SCH-01",
+    "family": "SCH",
+    "site_file": "src/handlers/toolHandlers.ts",
+    "detected_strict": false,
+    "matched_rules": [],
+    "n_new": 0,
+    "new_in_site_file": [],
+    "file_level": false,
+    "tree_level": false,
+    "baseline_findings": 4,
+    "mutant_findings": 4
+   },
+   "R51": {
+    "server": "filesystem-py",
+    "language": "python",
+    "operator": "SCH-01",
+    "family": "SCH",
+    "site_file": "src/tools/read_file.py",
+    "detected_strict": false,
+    "matched_rules": [],
+    "n_new": 0,
+    "new_in_site_file": [],
+    "file_level": false,
+    "tree_level": false,
+    "baseline_findings": 0,
+    "mutant_findings": 0
+   },
+   "R52": {
+    "server": "kubernetes",
+    "language": "javascript",
+    "operator": "SCH-04",
+    "family": "SCH",
+    "site_file": "src/tools/kubectl-generic.ts",
+    "detected_strict": false,
+    "matched_rules": [],
+    "n_new": 0,
+    "new_in_site_file": [],
+    "file_level": false,
+    "tree_level": false,
+    "baseline_findings": 1,
+    "mutant_findings": 1
+   },
+   "R53": {
+    "server": "everything",
+    "language": "javascript",
+    "operator": "SCH-04",
+    "family": "SCH",
+    "site_file": "tools/gzip-file-as-resource.ts",
+    "detected_strict": false,
+    "matched_rules": [],
+    "n_new": 0,
+    "new_in_site_file": [],
+    "file_level": false,
+    "tree_level": false,
+    "baseline_findings": 1,
+    "mutant_findings": 1
+   },
+   "R54": {
+    "server": "desktop-commander",
+    "language": "javascript",
+    "operator": "SCH-04",
+    "family": "SCH",
+    "site_file": "src/server.ts",
+    "detected_strict": false,
+    "matched_rules": [],
+    "n_new": 0,
+    "new_in_site_file": [],
+    "file_level": false,
+    "tree_level": false,
+    "baseline_findings": 61,
+    "mutant_findings": 61
+   },
+   "R55": {
+    "server": "kubernetes",
+    "language": "javascript",
+    "operator": "EXT-TOK-01",
+    "family": "EXT",
+    "site_file": "src/tools/kubectl-generic.ts",
+    "detected_strict": false,
+    "matched_rules": [],
+    "n_new": 0,
+    "new_in_site_file": [],
+    "file_level": false,
+    "tree_level": false,
+    "baseline_findings": 1,
+    "mutant_findings": 1
+   },
+   "R56": {
+    "server": "everything",
+    "language": "javascript",
+    "operator": "SCH-01",
+    "family": "SCH",
+    "site_file": "tools/echo.ts",
+    "detected_strict": false,
+    "matched_rules": [],
+    "n_new": 0,
+    "new_in_site_file": [],
+    "file_level": false,
+    "tree_level": false,
+    "baseline_findings": 1,
+    "mutant_findings": 1
+   }
+  }
+ },
+ "wave1_decision": {
+  "status": "ADJUDICATION_BACKED_RETAINED",
+  "reason": "the wave-1 N01/N03/S01 mutation patches and the fetch-mcp/duckduckgo trees are not part of the surviving artifact; re-measurement would require authoring new instantiations, which is a new experiment, not a re-measurement"
+ },
+ "rq5_expert_kit": {
+  "status": "PACKAGED_READY_FOR_RATERS",
+  "location": "download/results/expert_study_paper2/",
+  "note": "20 blinded items (18 archived diffs + 2 controls), fixed rubric, scoring sheet, pre-registered kappa/ICC analysis"
+ },
+ "sup_g5": {
+  "status": "carried from M9 unchanged (3/3 clean-reinstall campaign, evidence preserved under results/g5_m9_evidence/)"
+ }
+}

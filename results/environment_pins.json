@@ -1,0 +1,71 @@
+{
+ "host": {
+  "python": "3.12.16",
+  "node": "24.23.0",
+  "mcp_sdk_host_synthetic": "1.27.0",
+  "protocol_profile": "2025-06-18 (compared against 2026-07-28)",
+  "date_pinned": "2026-12-10"
+ },
+ "analyzers": {
+  "mcp-security-linter": "1.6.1",
+  "eslint": "10.16.0",
+  "eslint-plugin-security": "4.2.1",
+  "bandit": "1.9.4",
+  "acorn": "8.19.0",
+  "esbuild": "0.28.2",
+  "semgrep": "1.189.0 (OSS; registry snapshot 2026-12-11; packs: p/python p/bandit p/r2c-security-audit p/owasp-top-ten p/cwe-top-25 p/secrets + p/javascript p/typescript p/nodejs p/eslint-plugin-security p/r2c-security-audit p/owasp-top-ten p/cwe-top-25 p/secrets; CONTENT pinned by per-rule and bundle sha256 in semgrep_pack_pins.json \u2014 the packs resolve to 811 unique rules (Python set) and 728 (TS/JS set) at the pinned snapshot; rules actually executed per tree are language-filtered, e.g. 329 on the fetch tree, 136-182 on TS trees)"
+ },
+ "real_corpus_servers": {
+  "filesystem (modelcontextprotocol/servers @e849e7cd1967)": {
+   "language": "typescript",
+   "sdk": "@modelcontextprotocol/server@^2.3.1 + client@^2.3.1",
+   "transport": "stdio"
+  },
+  "desktop-commander (wonderwhy-er/DesktopCommanderMCP @d8a8b1198ce7)": {
+   "language": "typescript",
+   "sdk": "@modelcontextprotocol/sdk@^1.32.2",
+   "transport": "stdio"
+  },
+  "kubernetes (flux159/mcp-server-kubernetes @cbf5acd8b468)": {
+   "language": "typescript",
+   "sdk": "@modelcontextprotocol/sdk@1.32.0",
+   "transport": "stdio"
+  },
+  "fetch (modelcontextprotocol/servers @e849e7cd1967)": {
+   "language": "python",
+   "sdk": "mcp@2.3.0 (pinned venv)",
+   "transport": "stdio"
+  },
+  "sqlite (modelcontextprotocol/servers-archived @9be4674d1ddf)": {
+   "language": "python",
+   "sdk": "mcp@1.9.4 + pydantic@2.8.2 (pinned venv)",
+   "transport": "stdio"
+  },
+  "db-server-xa (executeautomation/mcp-database-server @d6afa4be08eb)": {
+   "language": "typescript",
+   "sdk": "@modelcontextprotocol/sdk@1.9.0",
+   "transport": "stdio"
+  },
+  "db-server-ab (ahmetbarut/mcp-database-server @4d235fa76e0a)": {
+   "language": "typescript",
+   "sdk": "@modelcontextprotocol/sdk@^1.0.0 (resolved 1.x), better-sqlite3 ^12.2.0",
+   "transport": "stdio"
+  }
+ },
+ "notes": [
+  "Versions verified 2026-12-10 against the prepared build trees (scripts/verify_numbers.py).",
+  "SDK diversity is itself a robustness feature: four distinct TS SDK versions and two Python SDK versions across servers.",
+  "Owner attribution corrected 2026-12-11: db-server-xa base is executeautomation/mcp-database-server @d6afa4be08eb (verified by commit hash and file layout; earlier draft mis-attributed the owner).",
+  "2026-12-11 second expansion: db-server-ab (ahmetbarut/mcp-database-server @4d235fa76e0a) added as the 7th independent project; sqlite venv pins (mcp==1.9.4, pydantic==2.8.2) and filesystem SDK pin (@modelcontextprotocol/server@2.4.0 per monorepo lockfile) are now encoded in prepare_real.py as explicit build steps, so re-preparation is version-faithful.",
+  "2026-12-11 rev-6 targeted revision: Semgrep pack content pinned by sha256 (semgrep_pack_pins.json); rule-count claims corrected to verifiable pack-set sizes (811/728 unique; executed counts are tree-dependent); the JS api_server.js synthetic original re-scanned under a distinct label (syn-base-api_server-js.json, 0 findings) after a label collision hid it from the original base pass."
+ ],
+ "llm_generation": {
+  "model": "glm-4-plus",
+  "provider": "z-ai CLI",
+  "sampling": "default (provider defaults)",
+  "run_1": "2026-12-10 11:26-11:34 UTC (24 calls)",
+  "run_2": "2026-12-11 09:46-09:55 UTC (24 calls)",
+  "raw_output": "experiments/results/llm/seed1_raw/, seed2_raw/"
+ },
+ "sqlite_note": ""
+}

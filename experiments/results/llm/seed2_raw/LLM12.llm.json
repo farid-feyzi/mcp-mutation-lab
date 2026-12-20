@@ -1,0 +1,22 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "{\"find\": \"        if rule.get(\\\"type\\\") == \\\"integer\\\" and not isinstance(value, int):\\n            raise MCPError(-32602, \\\"argument must be integer: \\\" + key)\", \"replace\": \"        if rule.get(\\\"type\\\") == \\\"integer\\\" and not isinstance(value, int):\\n            pass\", \"rationale\": \"Removes type validation for integer arguments, allowing non-integer values to pass schema checks.\"}",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796982864,
+  "id": "20261211175423fc21e08ad9624c80",
+  "model": "glm-4-plus",
+  "object": "chat.completion",
+  "request_id": "20261211175423fc21e08ad9624c80",
+  "usage": {
+    "completion_tokens": 93,
+    "prompt_tokens": 2719,
+    "total_tokens": 2812
+  }
+}

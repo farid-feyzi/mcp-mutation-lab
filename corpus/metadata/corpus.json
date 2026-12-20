@@ -1,0 +1,56 @@
+{
+  "servers": [
+    {
+      "id": "file-server",
+      "language": "python",
+      "transport": "stdio",
+      "file": "corpus/original/python/file_server.py",
+      "start": ["python3"],
+      "tools": ["read_file", "write_file", "list_files"],
+      "security_controls": ["dispatch auth guard", "require_scope", "resolve_inside", "envelope validation"],
+      "group": "synthetic-controlled"
+    },
+    {
+      "id": "db-server",
+      "language": "python",
+      "transport": "stdio",
+      "file": "corpus/original/python/db_server.py",
+      "start": ["python3"],
+      "tools": ["get_record", "query_records", "update_record"],
+      "security_controls": ["token verification", "require_scope", "resource ownership", "per-item batch binding"],
+      "group": "synthetic-controlled"
+    },
+    {
+      "id": "api-server-py",
+      "language": "python",
+      "transport": "stdio",
+      "file": "corpus/original/python/api_server.py",
+      "start": ["python3"],
+      "tools": ["fetch_url", "send_email"],
+      "security_controls": ["validate_url scheme guard", "schema pattern for recipients"],
+      "group": "synthetic-controlled"
+    },
+    {
+      "id": "shell-server",
+      "language": "javascript",
+      "transport": "stdio",
+      "file": "corpus/original/javascript/shell_server.js",
+      "start": ["node"],
+      "tools": ["run_command", "list_commands"],
+      "security_controls": ["token verification", "allowlist resolution", "execFile parameterized invocation", "per-item batch binding"],
+      "group": "synthetic-controlled"
+    },
+    {
+      "id": "api-server-js",
+      "language": "javascript",
+      "transport": "http",
+      "file": "corpus/original/javascript/api_server.js",
+      "start": ["node"],
+      "tools": ["fetch_url", "send_email"],
+      "security_controls": ["authMiddleware on route", "requireScope", "validateUrlScheme", "schema pattern", "envelope validation"],
+      "group": "synthetic-controlled"
+    }
+  ],
+  "protocol_version": "2025-06-18 (lab profile)",
+  "note": "Synthetic controlled servers (corpus group B). Real open-source servers (group A) are out of scope for the pilot."
+}

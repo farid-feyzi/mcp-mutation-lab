@@ -1,0 +1,36 @@
+{
+ "date": "2026-12-15",
+ "note": "net-arm tree sources recovered verbatim from the CodeQL database src.zip archives after the tree working directory was lost in the 2026-12-15 sandbox recycle; only abc_trees/<tag>/ entries kept; auth/path arm sources were re-instantiated separately (scripts/m12_abc_residue.py).",
+ "trees": {
+  "net-js-b": [
+   "oracle_check.js",
+   "scenario.js",
+   "stub.js"
+  ],
+  "net-js-c": [
+   "oracle_check.js",
+   "scenario.js",
+   "stub.js"
+  ],
+  "net-py-a": [
+   "module_stub.py",
+   "oracle_check.py",
+   "scenario.py"
+  ],
+  "net-py-b": [
+   "module_stub.py",
+   "oracle_check.py",
+   "scenario.py"
+  ],
+  "net-py-c": [
+   "module_stub.py",
+   "oracle_check.py",
+   "scenario.py"
+  ],
+  "net-py-orig": [
+   "module_stub.py",
+   "oracle_check.py",
+   "scenario.py"
+  ]
+ }
+}

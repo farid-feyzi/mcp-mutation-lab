@@ -1,0 +1,25 @@
+id,operator,variant,server,language,category,status,detected_by,edit
+M01,AUTH-01,,file-server,python,AUTH,VALID,-,removed dispatch-level authentication guard (if)
+M02,AUTH-01,,shell-server,javascript,AUTH,VALID,-,removed dispatch-level authentication guard (if)
+M03,AUTH-01,,api-server-js,javascript,AUTH,VALID,mcp-seclint,removed auth middleware from /mcp route
+M04,AUTH-02,signature-check-removal,db-server,python,AUTH,VALID,sec-lint-lite,removed token signature verification branch
+M05,AUTH-02,expiry-check-removal,db-server,python,AUTH,VALID,sec-lint-lite,removed token expiry verification branch
+M06,AUTH-02,signature-check-removal,shell-server,javascript,AUTH,VALID,-,removed token signature verification branch
+M07,AUTH-02,expiry-check-removal,shell-server,javascript,AUTH,VALID,-,removed token expiry verification branch
+M08,AZ-01,,file-server,python,AZ,VALID,sec-lint-lite,removed require_scope guard for tool write_file
+M09,AZ-01,,db-server,python,AZ,VALID,sec-lint-lite,removed require_scope guard for tool query_records
+M10,AZ-01,,api-server-js,javascript,AZ,VALID,-,removed requireScope guard for tool fetch_url
+M11,AZ-02,,db-server,python,AZ,VALID,-,removed resource ownership check for tool get_record
+M12,AZ-02,,db-server,python,AZ,VALID,-,removed resource ownership check for tool update_record
+M13,INJ-01,,api-server-py,python,INJ,VALID,"sec-lint-lite,flow-lite",removed input validation call ['validate_url']
+M14,INJ-01,,api-server-js,javascript,INJ,VALID,-,removed input validation call validateUrlScheme
+M15,INJ-03,,file-server,python,INJ,VALID,"sec-lint-lite,flow-lite",bypassed path canonicalization for tool read_file
+M16,INJ-04,,shell-server,javascript,INJ,VALID,mcp-seclint,replaced parameterized execFile with shell string concatenation
+M17,SCH-03,,api-server-py,python,SCH,VALID,contract-checker,removed schema constraint 'pattern' of send_email.to
+M18,SCH-03,,db-server,python,SCH,VALID,contract-checker,removed schema constraint 'maximum' of query_records.limit
+M19,SCH-03,,api-server-js,javascript,SCH,VALID,-,removed schema constraint 'pattern' of send_email.to
+M20,PRT-01,,file-server,python,PRT,VALID,-,removed request-envelope auth-field validation
+M21,PRT-01,,api-server-js,javascript,PRT,VALID,-,removed request-envelope unknown-field validation
+M22,PRT-02,,db-server,python,PRT,VALID,-,batch items rebind identity from first request
+M23,PRT-02,,shell-server,javascript,PRT,VALID,-,batch items rebind identity from first request
+M24,EXT-TOK-01,,shell-server,javascript,EXT,VALID,mcp-seclint,introduced token value leak into log line

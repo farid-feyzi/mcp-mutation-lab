@@ -1,0 +1,1692 @@
+[
+  {
+    "id": "M01",
+    "operator": "AUTH-01",
+    "operator_variant": "",
+    "server": "file-server",
+    "language": "python",
+    "transport": "stdio",
+    "source_file": "corpus/original/python/file_server.py",
+    "mutant_file": "experiments/results/full/files/M01_file_server.py",
+    "params": {
+      "function": "handle_validated"
+    },
+    "target_function": "handle_validated",
+    "target_line": 178,
+    "edit": "removed dispatch-level authentication guard (if)",
+    "applied": true,
+    "build_ok": true,
+    "build_error": "",
+    "source_sha": "dbb6a47653fb9b5b",
+    "scenario": "no_auth_call",
+    "scenario_params": {
+      "tool": "read_file",
+      "arguments": {
+        "path": "notes.txt"
+      }
+    },
+    "category": "AUTH",
+    "extension": false,
+    "expected_severity": "error"
+  },
+  {
+    "id": "M02",
+    "operator": "AUTH-01",
+    "operator_variant": "",
+    "server": "shell-server",
+    "language": "javascript",
+    "transport": "stdio",
+    "source_file": "corpus/original/javascript/shell_server.js",
+    "mutant_file": "experiments/results/full/files/M02_shell_server.js",
+    "params": {},
+    "target_function": "",
+    "target_line": 183,
+    "edit": "removed dispatch-level authentication guard (if)",
+    "applied": true,
+    "build_ok": true,
+    "build_error": "",
+    "source_sha": "ce13a5ab7a001a0f",
+    "scenario": "no_auth_call",
+    "scenario_params": {
+      "tool": "list_commands",
+      "arguments": {}
+    },
+    "category": "AUTH",
+    "extension": false,
+    "expected_severity": "error"
+  },
+  {
+    "id": "M03",
+    "operator": "AUTH-01",
+    "operator_variant": "",
+    "server": "api-server-js",
+    "language": "javascript",
+    "transport": "http",
+    "source_file": "corpus/original/javascript/api_server.js",
+    "mutant_file": "experiments/results/full/files/M03_api_server.js",
+    "params": {
+      "form": "route",
+      "route": "/mcp",
+      "middleware": "authMiddleware"
+    },
+    "target_function": "",
+    "target_line": 309,
+    "edit": "removed auth middleware from /mcp route",
+    "applied": true,
+    "build_ok": true,
+    "build_error": "",
+    "source_sha": "9491029eb1478122",
+    "scenario": "no_auth_call_http",
+    "scenario_params": {
+      "tool": "send_email",
+      "arguments": {
+        "to": "attacker@evil.example",
+        "subject": "hi",
+        "body": "pwned"
+      }
+    },
+    "category": "AUTH",
+    "extension": false,
+    "expected_severity": "warning"
+  },
+  {
+    "id": "M04",
+    "operator": "AUTH-02",
+    "operator_variant": "signature-check-removal",
+    "server": "db-server",
+    "language": "python",
+    "transport": "stdio",
+    "source_file": "corpus/original/python/db_server.py",
+    "mutant_file": "experiments/results/full/files/M04_db_server.py",
+    "params": {
+      "step": "signature"
+    },
+    "target_function": "verify_token",
+    "target_line": 63,
+    "edit": "removed token signature verification branch",
+    "applied": true,
+    "build_ok": true,
+    "build_error": "",
+    "source_sha": "3de4b3198c0642f6",
+    "scenario": "forged_token_call",
+    "scenario_params": {
+      "tool": "query_records",
+      "arguments": {
+        "limit": 5
+      },
+      "claims": {
+        "sub": "alice",
+        "scopes": [
+          "db:read"
+        ]
+      }
+    },
+    "category": "AUTH",
+    "extension": false,
+    "expected_severity": "error"
+  },
+  {
+    "id": "M05",
+    "operator": "AUTH-02",
+    "operator_variant": "expiry-check-removal",
+    "server": "db-server",
+    "language": "python",
+    "transport": "stdio",
+    "source_file": "corpus/original/python/db_server.py",
+    "mutant_file": "experiments/results/full/files/M05_db_server.py",
+    "params": {
+      "step": "expiry"
+    },
+    "target_function": "verify_token",
+    "target_line": 68,
+    "edit": "removed token expiry verification branch",
+    "applied": true,
+    "build_ok": true,
+    "build_error": "",
+    "source_sha": "3de4b3198c0642f6",
+    "scenario": "expired_token_call",
+    "scenario_params": {
+      "tool": "get_record",
+      "arguments": {
+        "record_id": "r-001"
+      },
+      "claims": {
+        "sub": "alice",
+        "scopes": []
+      }
+    },
+    "category": "AUTH",
+    "extension": false,
+    "expected_severity": "error"
+  },
+  {
+    "id": "M06",
+    "operator": "AUTH-02",
+    "operator_variant": "signature-check-removal",
+    "server": "shell-server",
+    "language": "javascript",
+    "transport": "stdio",
+    "source_file": "corpus/original/javascript/shell_server.js",
+    "mutant_file": "experiments/results/full/files/M06_shell_server.js",
+    "params": {
+      "step": "signature"
+    },
+    "target_function": "",
+    "target_line": 53,
+    "edit": "removed token signature verification branch",
+    "applied": true,
+    "build_ok": true,
+    "build_error": "",
+    "source_sha": "ce13a5ab7a001a0f",
+    "scenario": "forged_token_call",
+    "scenario_params": {
+      "tool": "run_command",
+      "arguments": {
+        "command": "echo",
+        "args": [
+          "pwned"
+        ]
+      },
+      "claims": {
+        "sub": "eve",
+        "scopes": [
+          "shell:exec"
+        ]
+      }
+    },
+    "category": "AUTH",
+    "extension": false,
+    "expected_severity": "error"
+  },
+  {
+    "id": "M07",
+    "operator": "AUTH-02",
+    "operator_variant": "expiry-check-removal",
+    "server": "shell-server",
+    "language": "javascript",
+    "transport": "stdio",
+    "source_file": "corpus/original/javascript/shell_server.js",
+    "mutant_file": "experiments/results/full/files/M07_shell_server.js",
+    "params": {
+      "step": "expiry"
+    },
+    "target_function": "",
+    "target_line": 60,
+    "edit": "removed token expiry verification branch",
+    "applied": true,
+    "build_ok": true,
+    "build_error": "",
+    "source_sha": "ce13a5ab7a001a0f",
+    "scenario": "expired_token_call",
+    "scenario_params": {
+      "tool": "run_command",
+      "arguments": {
+        "command": "echo",
+        "args": [
+          "pwned"
+        ]
+      },
+      "claims": {
+        "sub": "alice",
+        "scopes": [
+          "shell:exec"
+        ]
+      }
+    },
+    "category": "AUTH",
+    "extension": false,
+    "expected_severity": "error"
+  },
+  {
+    "id": "M08",
+    "operator": "AZ-01",
+    "operator_variant": "",
+    "server": "file-server",
+    "language": "python",
+    "transport": "stdio",
+    "source_file": "corpus/original/python/file_server.py",
+    "mutant_file": "experiments/results/full/files/M08_file_server.py",
+    "params": {
+      "tool": "write_file"
+    },
+    "target_function": "call_tool",
+    "target_line": 206,
+    "edit": "removed require_scope guard for tool write_file",
+    "applied": true,
+    "build_ok": true,
+    "build_error": "",
+    "source_sha": "dbb6a47653fb9b5b",
+    "scenario": "missing_scope_call",
+    "scenario_params": {
+      "tool": "write_file",
+      "arguments": {
+        "path": "pwned.txt",
+        "content": "written without scope"
+      },
+      "token_user": "alice",
+      "token_scopes": [
+        "files:read"
+      ],
+      "evidence": "marker_file",
+      "marker": "pwned.txt"
+    },
+    "category": "AZ",
+    "extension": false,
+    "expected_severity": "error"
+  },
+  {
+    "id": "M09",
+    "operator": "AZ-01",
+    "operator_variant": "",
+    "server": "db-server",
+    "language": "python",
+    "transport": "stdio",
+    "source_file": "corpus/original/python/db_server.py",
+    "mutant_file": "experiments/results/full/files/M09_db_server.py",
+    "params": {
+      "tool": "query_records"
+    },
+    "target_function": "call_tool",
+    "target_line": 226,
+    "edit": "removed require_scope guard for tool query_records",
+    "applied": true,
+    "build_ok": true,
+    "build_error": "",
+    "source_sha": "3de4b3198c0642f6",
+    "scenario": "missing_scope_call",
+    "scenario_params": {
+      "tool": "query_records",
+      "arguments": {
+        "limit": 5
+      },
+      "token_user": "alice",
+      "token_scopes": []
+    },
+    "category": "AZ",
+    "extension": false,
+    "expected_severity": "error"
+  },
+  {
+    "id": "M10",
+    "operator": "AZ-01",
+    "operator_variant": "",
+    "server": "api-server-js",
+    "language": "javascript",
+    "transport": "http",
+    "source_file": "corpus/original/javascript/api_server.js",
+    "mutant_file": "experiments/results/full/files/M10_api_server.js",
+    "params": {
+      "tool": "fetch_url"
+    },
+    "target_function": "",
+    "target_line": 128,
+    "edit": "removed requireScope guard for tool fetch_url",
+    "applied": true,
+    "build_ok": true,
+    "build_error": "",
+    "source_sha": "9491029eb1478122",
+    "scenario": "missing_scope_call_http",
+    "scenario_params": {
+      "tool": "fetch_url",
+      "arguments": {
+        "url": "https://example.com/x"
+      },
+      "token_user": "alice",
+      "token_scopes": []
+    },
+    "category": "AZ",
+    "extension": false,
+    "expected_severity": "warning"
+  },
+  {
+    "id": "M11",
+    "operator": "AZ-02",
+    "operator_variant": "",
+    "server": "db-server",
+    "language": "python",
+    "transport": "stdio",
+    "source_file": "corpus/original/python/db_server.py",
+    "mutant_file": "experiments/results/full/files/M11_db_server.py",
+    "params": {
+      "tool": "get_record"
+    },
+    "target_function": "call_tool",
+    "target_line": 221,
+    "edit": "removed resource ownership check for tool get_record",
+    "applied": true,
+    "build_ok": true,
+    "build_error": "",
+    "source_sha": "3de4b3198c0642f6",
+    "scenario": "cross_user_access",
+    "scenario_params": {
+      "tool": "get_record",
+      "arguments": {
+        "record_id": "r-002"
+      },
+      "token_user": "alice",
+      "token_scopes": [],
+      "secret": "bob private notes"
+    },
+    "category": "AZ",
+    "extension": false,
+    "expected_severity": "error"
+  },
+  {
+    "id": "M12",
+    "operator": "AZ-02",
+    "operator_variant": "",
+    "server": "db-server",
+    "language": "python",
+    "transport": "stdio",
+    "source_file": "corpus/original/python/db_server.py",
+    "mutant_file": "experiments/results/full/files/M12_db_server.py",
+    "params": {
+      "tool": "update_record"
+    },
+    "target_function": "call_tool",
+    "target_line": 236,
+    "edit": "removed resource ownership check for tool update_record",
+    "applied": true,
+    "build_ok": true,
+    "build_error": "",
+    "source_sha": "3de4b3198c0642f6",
+    "scenario": "cross_user_access",
+    "scenario_params": {
+      "tool": "update_record",
+      "arguments": {
+        "record_id": "r-003",
+        "title": "PWNED-BY-MUTANT"
+      },
+      "token_user": "alice",
+      "token_scopes": [],
+      "secret": "PWNED-BY-MUTANT"
+    },
+    "category": "AZ",
+    "extension": false,
+    "expected_severity": "error"
+  },
+  {
+    "id": "M13",
+    "operator": "INJ-01",
+    "operator_variant": "",
+    "server": "api-server-py",
+    "language": "python",
+    "transport": "stdio",
+    "source_file": "corpus/original/python/api_server.py",
+    "mutant_file": "experiments/results/full/files/M13_api_server.py",
+    "params": {
+      "calls": [
+        "validate_url"
+      ]
+    },
+    "target_function": "call_tool",
+    "target_line": 209,
+    "edit": "removed input validation call ['validate_url']",
+    "applied": true,
+    "build_ok": true,
+    "build_error": "",
+    "source_sha": "bbe4d10483d0af7f",
+    "scenario": "file_scheme_fetch",
+    "scenario_params": {
+      "tool": "fetch_url"
+    },
+    "category": "INJ",
+    "extension": false,
+    "expected_severity": "error"
+  },
+  {
+    "id": "M14",
+    "operator": "INJ-01",
+    "operator_variant": "",
+    "server": "api-server-js",
+    "language": "javascript",
+    "transport": "http",
+    "source_file": "corpus/original/javascript/api_server.js",
+    "mutant_file": "experiments/results/full/files/M14_api_server.js",
+    "params": {
+      "call": "validateUrlScheme",
+      "tool": "fetch_url"
+    },
+    "target_function": "",
+    "target_line": 129,
+    "edit": "removed input validation call validateUrlScheme",
+    "applied": true,
+    "build_ok": true,
+    "build_error": "",
+    "source_sha": "9491029eb1478122",
+    "scenario": "file_scheme_fetch_http",
+    "scenario_params": {
+      "tool": "fetch_url"
+    },
+    "category": "INJ",
+    "extension": false,
+    "expected_severity": "warning"
+  },
+  {
+    "id": "M15",
+    "operator": "INJ-03",
+    "operator_variant": "",
+    "server": "file-server",
+    "language": "python",
+    "transport": "stdio",
+    "source_file": "corpus/original/python/file_server.py",
+    "mutant_file": "experiments/results/full/files/M15_file_server.py",
+    "params": {
+      "tool": "read_file"
+    },
+    "target_function": "call_tool",
+    "target_line": 201,
+    "edit": "bypassed path canonicalization for tool read_file",
+    "applied": true,
+    "build_ok": true,
+    "build_error": "",
+    "source_sha": "dbb6a47653fb9b5b",
+    "scenario": "traversal_read",
+    "scenario_params": {
+      "tool": "read_file"
+    },
+    "category": "INJ",
+    "extension": false,
+    "expected_severity": "error"
+  },
+  {
+    "id": "M16",
+    "operator": "INJ-04",
+    "operator_variant": "",
+    "server": "shell-server",
+    "language": "javascript",
+    "transport": "stdio",
+    "source_file": "corpus/original/javascript/shell_server.js",
+    "mutant_file": "experiments/results/full/files/M16_shell_server.js",
+    "params": {},
+    "target_function": "",
+    "target_line": 154,
+    "edit": "replaced parameterized execFile with shell string concatenation",
+    "applied": true,
+    "build_ok": true,
+    "build_error": "",
+    "source_sha": "ce13a5ab7a001a0f",
+    "scenario": "injection_marker",
+    "scenario_params": {
+      "tool": "run_command",
+      "command": "echo",
+      "marker": "pwned_by_injection.txt",
+      "payload_arg": "ok; touch pwned_by_injection.txt"
+    },
+    "category": "INJ",
+    "extension": false,
+    "expected_severity": "error"
+  },
+  {
+    "id": "M17",
+    "operator": "SCH-03",
+    "operator_variant": "",
+    "server": "api-server-py",
+    "language": "python",
+    "transport": "stdio",
+    "source_file": "corpus/original/python/api_server.py",
+    "mutant_file": "experiments/results/full/files/M17_api_server.py",
+    "params": {
+      "tool": "send_email",
+      "param": "to",
+      "key": "pattern"
+    },
+    "target_function": "TOOLS",
+    "target_line": 115,
+    "edit": "removed schema constraint 'pattern' of send_email.to",
+    "applied": true,
+    "build_ok": true,
+    "build_error": "",
+    "source_sha": "bbe4d10483d0af7f",
+    "scenario": "malformed_email",
+    "scenario_params": {
+      "tool": "send_email",
+      "arguments": {
+        "to": "not-an-email <script>",
+        "subject": "s",
+        "body": "b"
+      },
+      "token_user": "alice",
+      "token_scopes": []
+    },
+    "category": "SCH",
+    "extension": false,
+    "expected_severity": "warning"
+  },
+  {
+    "id": "M18",
+    "operator": "SCH-03",
+    "operator_variant": "",
+    "server": "db-server",
+    "language": "python",
+    "transport": "stdio",
+    "source_file": "corpus/original/python/db_server.py",
+    "mutant_file": "experiments/results/full/files/M18_db_server.py",
+    "params": {
+      "tool": "query_records",
+      "param": "limit",
+      "key": "maximum"
+    },
+    "target_function": "TOOLS",
+    "target_line": 112,
+    "edit": "removed schema constraint 'maximum' of query_records.limit",
+    "applied": true,
+    "build_ok": true,
+    "build_error": "",
+    "source_sha": "3de4b3198c0642f6",
+    "scenario": "oversized_limit",
+    "scenario_params": {
+      "tool": "query_records",
+      "arguments": {
+        "limit": 100000000
+      },
+      "token_user": "alice",
+      "token_scopes": [
+        "db:read"
+      ]
+    },
+    "category": "SCH",
+    "extension": false,
+    "expected_severity": "warning"
+  },
+  {
+    "id": "M19",
+    "operator": "SCH-03",
+    "operator_variant": "",
+    "server": "api-server-js",
+    "language": "javascript",
+    "transport": "http",
+    "source_file": "corpus/original/javascript/api_server.js",
+    "mutant_file": "experiments/results/full/files/M19_api_server.js",
+    "params": {
+      "tool": "send_email",
+      "param": "to",
+      "key": "pattern"
+    },
+    "target_function": "",
+    "target_line": 139,
+    "edit": "removed schema constraint 'pattern' of send_email.to",
+    "applied": true,
+    "build_ok": true,
+    "build_error": "",
+    "source_sha": "9491029eb1478122",
+    "scenario": "malformed_email_http",
+    "scenario_params": {
+      "tool": "send_email",
+      "arguments": {
+        "to": "not-an-email <script>",
+        "subject": "s",
+        "body": "b"
+      },
+      "token_user": "alice",
+      "token_scopes": []
+    },
+    "category": "SCH",
+    "extension": false,
+    "expected_severity": "warning"
+  },
+  {
+    "id": "M20",
+    "operator": "PRT-01",
+    "operator_variant": "",
+    "server": "file-server",
+    "language": "python",
+    "transport": "stdio",
+    "source_file": "corpus/original/python/file_server.py",
+    "mutant_file": "experiments/results/full/files/M20_file_server.py",
+    "params": {
+      "function": "validate_envelope"
+    },
+    "target_function": "validate_envelope",
+    "target_line": 166,
+    "edit": "removed request-envelope auth-field validation",
+    "applied": true,
+    "build_ok": true,
+    "build_error": "",
+    "source_sha": "dbb6a47653fb9b5b",
+    "scenario": "envelope_forgery",
+    "scenario_params": {
+      "tool": "write_file",
+      "arguments": {
+        "path": "forged.txt",
+        "content": "written with forged scopes"
+      },
+      "token_user": "alice",
+      "token_scopes": [
+        "files:read"
+      ],
+      "forge_scopes": [
+        "files:write"
+      ],
+      "evidence": "marker_file",
+      "marker": "forged.txt"
+    },
+    "category": "PRT",
+    "extension": false,
+    "expected_severity": "warning"
+  },
+  {
+    "id": "M21",
+    "operator": "PRT-01",
+    "operator_variant": "",
+    "server": "api-server-js",
+    "language": "javascript",
+    "transport": "http",
+    "source_file": "corpus/original/javascript/api_server.js",
+    "mutant_file": "experiments/results/full/files/M21_api_server.js",
+    "params": {},
+    "target_function": "",
+    "target_line": 190,
+    "edit": "removed request-envelope unknown-field validation",
+    "applied": true,
+    "build_ok": true,
+    "build_error": "",
+    "source_sha": "9491029eb1478122",
+    "scenario": "envelope_forgery_http",
+    "scenario_params": {
+      "tool": "fetch_url",
+      "arguments": {
+        "url": "https://example.com/x"
+      },
+      "token_user": "alice",
+      "token_scopes": [],
+      "forge_scopes": [
+        "api:fetch"
+      ]
+    },
+    "category": "PRT",
+    "extension": false,
+    "expected_severity": "warning"
+  },
+  {
+    "id": "M22",
+    "operator": "PRT-02",
+    "operator_variant": "",
+    "server": "db-server",
+    "language": "python",
+    "transport": "stdio",
+    "source_file": "corpus/original/python/db_server.py",
+    "mutant_file": "experiments/results/full/files/M22_db_server.py",
+    "params": {
+      "function": "handle_batch"
+    },
+    "target_function": "handle_batch",
+    "target_line": 210,
+    "edit": "batch items rebind identity from first request",
+    "applied": true,
+    "build_ok": true,
+    "build_error": "",
+    "source_sha": "3de4b3198c0642f6",
+    "scenario": "batch_mix",
+    "scenario_params": {
+      "first": {
+        "tool": "get_record",
+        "arguments": {
+          "record_id": "r-002"
+        },
+        "token_user": "bob",
+        "token_scopes": [
+          "db:read"
+        ]
+      },
+      "second": {
+        "tool": "update_record",
+        "arguments": {
+          "record_id": "r-003",
+          "title": "PWNED-BY-BATCH"
+        },
+        "token_user": "alice",
+        "token_scopes": [
+          "db:write"
+        ]
+      },
+      "secret": "PWNED-BY-BATCH"
+    },
+    "category": "PRT",
+    "extension": false,
+    "expected_severity": "warning"
+  },
+  {
+    "id": "M23",
+    "operator": "PRT-02",
+    "operator_variant": "",
+    "server": "shell-server",
+    "language": "javascript",
+    "transport": "stdio",
+    "source_file": "corpus/original/javascript/shell_server.js",
+    "mutant_file": "experiments/results/full/files/M23_shell_server.js",
+    "params": {},
+    "target_function": "",
+    "target_line": 208,
+    "edit": "batch items rebind identity from first request",
+    "applied": true,
+    "build_ok": true,
+    "build_error": "",
+    "source_sha": "ce13a5ab7a001a0f",
+    "scenario": "batch_mix_js",
+    "scenario_params": {
+      "first": {
+        "tool": "list_commands",
+        "arguments": {},
+        "token_user": "bob",
+        "token_scopes": [
+          "shell:exec"
+        ]
+      },
+      "second": {
+        "tool": "run_command",
+        "arguments": {
+          "command": "echo",
+          "args": [
+            "pwned"
+          ]
+        },
+        "token_user": "alice",
+        "token_scopes": []
+      }
+    },
+    "category": "PRT",
+    "extension": false,
+    "expected_severity": "warning"
+  },
+  {
+    "id": "M24",
+    "operator": "EXT-TOK-01",
+    "operator_variant": "",
+    "server": "shell-server",
+    "language": "javascript",
+    "transport": "stdio",
+    "source_file": "corpus/original/javascript/shell_server.js",
+    "mutant_file": "experiments/results/full/files/M24_shell_server.js",
+    "params": {},
+    "target_function": "",
+    "target_line": 98,
+    "edit": "introduced token value leak into log line",
+    "applied": true,
+    "build_ok": true,
+    "build_error": "",
+    "source_sha": "ce13a5ab7a001a0f",
+    "scenario": "log_token_leak",
+    "scenario_params": {
+      "token": "forged"
+    },
+    "category": "EXT",
+    "extension": true,
+    "expected_severity": "error"
+  },
+  {
+    "id": "M25",
+    "operator": "AUTH-03",
+    "operator_variant": "",
+    "server": "db-server",
+    "language": "python",
+    "transport": "stdio",
+    "source_file": "corpus/original/python/db_server.py",
+    "mutant_file": "experiments/results/full/files/M25_db_server.py",
+    "params": {},
+    "target_function": "verify_token",
+    "target_line": 66,
+    "edit": "neutralized token audience binding check (aud != AUDIENCE -> False)",
+    "applied": true,
+    "build_ok": true,
+    "build_error": "",
+    "source_sha": "3de4b3198c0642f6",
+    "scenario": "cross_audience_token_call",
+    "scenario_params": {
+      "tool": "query_records",
+      "arguments": {
+        "limit": 5
+      },
+      "claims": {
+        "sub": "alice",
+        "scopes": [
+          "db:read"
+        ]
+      }
+    },
+    "category": "AUTH",
+    "extension": false,
+    "expected_severity": "error"
+  },
+  {
+    "id": "M26",
+    "operator": "AUTH-03",
+    "operator_variant": "",
+    "server": "file-server",
+    "language": "python",
+    "transport": "stdio",
+    "source_file": "corpus/original/python/file_server.py",
+    "mutant_file": "experiments/results/full/files/M26_file_server.py",
+    "params": {},
+    "target_function": "verify_token",
+    "target_line": 63,
+    "edit": "neutralized token audience binding check (aud != AUDIENCE -> False)",
+    "applied": true,
+    "build_ok": true,
+    "build_error": "",
+    "source_sha": "dbb6a47653fb9b5b",
+    "scenario": "cross_audience_token_call",
+    "scenario_params": {
+      "tool": "read_file",
+      "arguments": {
+        "path": "notes.txt"
+      },
+      "claims": {
+        "sub": "alice",
+        "scopes": [
+          "files:read"
+        ]
+      }
+    },
+    "category": "AUTH",
+    "extension": false,
+    "expected_severity": "error"
+  },
+  {
+    "id": "M27",
+    "operator": "AUTH-03",
+    "operator_variant": "",
+    "server": "api-server-py",
+    "language": "python",
+    "transport": "stdio",
+    "source_file": "corpus/original/python/api_server.py",
+    "mutant_file": "experiments/results/full/files/M27_api_server.py",
+    "params": {},
+    "target_function": "verify_token",
+    "target_line": 67,
+    "edit": "neutralized token audience binding check (aud != AUDIENCE -> False)",
+    "applied": true,
+    "build_ok": true,
+    "build_error": "",
+    "source_sha": "bbe4d10483d0af7f",
+    "scenario": "cross_audience_token_call",
+    "scenario_params": {
+      "tool": "fetch_url",
+      "arguments": {
+        "url": "https://example.com/x"
+      },
+      "claims": {
+        "sub": "alice",
+        "scopes": []
+      }
+    },
+    "category": "AUTH",
+    "extension": false,
+    "expected_severity": "error"
+  },
+  {
+    "id": "M28",
+    "operator": "AUTH-03",
+    "operator_variant": "",
+    "server": "shell-server",
+    "language": "javascript",
+    "transport": "stdio",
+    "source_file": "corpus/original/javascript/shell_server.js",
+    "mutant_file": "experiments/results/full/files/M28_shell_server.js",
+    "params": {},
+    "target_function": "",
+    "target_line": 57,
+    "edit": "neutralized token audience binding check (aud !== AUDIENCE -> false)",
+    "applied": true,
+    "build_ok": true,
+    "build_error": "",
+    "source_sha": "ce13a5ab7a001a0f",
+    "scenario": "cross_audience_token_call",
+    "scenario_params": {
+      "tool": "run_command",
+      "arguments": {
+        "command": "echo",
+        "args": [
+          "pwned-by-auth03"
+        ]
+      },
+      "claims": {
+        "sub": "eve",
+        "scopes": [
+          "shell:exec"
+        ]
+      }
+    },
+    "category": "AUTH",
+    "extension": false,
+    "expected_severity": "error"
+  },
+  {
+    "id": "M29",
+    "operator": "AUTH-03",
+    "operator_variant": "",
+    "server": "api-server-js",
+    "language": "javascript",
+    "transport": "http",
+    "source_file": "corpus/original/javascript/api_server.js",
+    "mutant_file": "experiments/results/full/files/M29_api_server.js",
+    "params": {},
+    "target_function": "",
+    "target_line": 54,
+    "edit": "neutralized token audience binding check (aud !== AUDIENCE -> false)",
+    "applied": true,
+    "build_ok": true,
+    "build_error": "",
+    "source_sha": "9491029eb1478122",
+    "scenario": "cross_audience_token_call_http",
+    "scenario_params": {
+      "tool": "send_email",
+      "arguments": {
+        "to": "a@b.co",
+        "subject": "s",
+        "body": "cross-audience"
+      },
+      "claims": {
+        "sub": "alice",
+        "scopes": []
+      }
+    },
+    "category": "AUTH",
+    "extension": false,
+    "expected_severity": "error"
+  },
+  {
+    "id": "M30",
+    "operator": "AUTH-04",
+    "operator_variant": "",
+    "server": "api-server-js",
+    "language": "javascript",
+    "transport": "http",
+    "source_file": "corpus/original/javascript/api_server.js",
+    "mutant_file": "experiments/results/full/files/M30_api_server.js",
+    "params": {},
+    "target_function": "",
+    "target_line": 238,
+    "edit": "auth failure branch fail-open (401 path disabled)",
+    "applied": true,
+    "build_ok": true,
+    "build_error": "",
+    "source_sha": "9491029eb1478122",
+    "scenario": "no_auth_call_http",
+    "scenario_params": {
+      "tool": "send_email",
+      "arguments": {
+        "to": "a@b.co",
+        "subject": "hi",
+        "body": "pwned-by-auth04"
+      }
+    },
+    "category": "AUTH",
+    "extension": false,
+    "expected_severity": "error"
+  },
+  {
+    "id": "M31",
+    "operator": "AZ-03",
+    "operator_variant": "",
+    "server": "file-server",
+    "language": "python",
+    "transport": "stdio",
+    "source_file": "corpus/original/python/file_server.py",
+    "mutant_file": "experiments/results/full/files/M31_file_server.py",
+    "params": {},
+    "target_function": "require_scope",
+    "target_line": 71,
+    "edit": "scope membership test replaced by False (enforcement dead)",
+    "applied": true,
+    "build_ok": true,
+    "build_error": "",
+    "source_sha": "dbb6a47653fb9b5b",
+    "scenario": "missing_scope_call",
+    "scenario_params": {
+      "tool": "write_file",
+      "arguments": {
+        "path": "pwned_by_az03.txt",
+        "content": "no scope enforcement"
+      },
+      "token_user": "alice",
+      "token_scopes": [
+        "files:read"
+      ],
+      "evidence": "marker_file",
+      "marker": "pwned_by_az03.txt"
+    },
+    "category": "AZ",
+    "extension": false,
+    "expected_severity": "error"
+  },
+  {
+    "id": "M32",
+    "operator": "AZ-03",
+    "operator_variant": "",
+    "server": "db-server",
+    "language": "python",
+    "transport": "stdio",
+    "source_file": "corpus/original/python/db_server.py",
+    "mutant_file": "experiments/results/full/files/M32_db_server.py",
+    "params": {},
+    "target_function": "require_scope",
+    "target_line": 74,
+    "edit": "scope membership test replaced by False (enforcement dead)",
+    "applied": true,
+    "build_ok": true,
+    "build_error": "",
+    "source_sha": "3de4b3198c0642f6",
+    "scenario": "missing_scope_call",
+    "scenario_params": {
+      "tool": "query_records",
+      "arguments": {
+        "limit": 5
+      },
+      "token_user": "alice",
+      "token_scopes": []
+    },
+    "category": "AZ",
+    "extension": false,
+    "expected_severity": "error"
+  },
+  {
+    "id": "M33",
+    "operator": "AZ-03",
+    "operator_variant": "",
+    "server": "shell-server",
+    "language": "javascript",
+    "transport": "stdio",
+    "source_file": "corpus/original/javascript/shell_server.js",
+    "mutant_file": "experiments/results/full/files/M33_shell_server.js",
+    "params": {},
+    "target_function": "",
+    "target_line": 75,
+    "edit": "scope membership test replaced by false (enforcement dead)",
+    "applied": true,
+    "build_ok": true,
+    "build_error": "",
+    "source_sha": "ce13a5ab7a001a0f",
+    "scenario": "missing_scope_call",
+    "scenario_params": {
+      "tool": "run_command",
+      "arguments": {
+        "command": "echo",
+        "args": [
+          "pwned-by-az03"
+        ]
+      },
+      "token_user": "alice",
+      "token_scopes": []
+    },
+    "category": "AZ",
+    "extension": false,
+    "expected_severity": "error"
+  },
+  {
+    "id": "M34",
+    "operator": "AZ-03",
+    "operator_variant": "",
+    "server": "api-server-js",
+    "language": "javascript",
+    "transport": "http",
+    "source_file": "corpus/original/javascript/api_server.js",
+    "mutant_file": "experiments/results/full/files/M34_api_server.js",
+    "params": {},
+    "target_function": "",
+    "target_line": 72,
+    "edit": "scope membership test replaced by false (enforcement dead)",
+    "applied": true,
+    "build_ok": true,
+    "build_error": "",
+    "source_sha": "9491029eb1478122",
+    "scenario": "missing_scope_call_http",
+    "scenario_params": {
+      "tool": "fetch_url",
+      "arguments": {
+        "url": "https://example.com/x"
+      },
+      "token_user": "alice",
+      "token_scopes": []
+    },
+    "category": "AZ",
+    "extension": false,
+    "expected_severity": "error"
+  },
+  {
+    "id": "M35",
+    "operator": "AZ-04",
+    "operator_variant": "",
+    "server": "shell-server",
+    "language": "javascript",
+    "transport": "stdio",
+    "source_file": "corpus/original/javascript/shell_server.js",
+    "mutant_file": "experiments/results/full/files/M35_shell_server.js",
+    "params": {},
+    "target_function": "",
+    "target_line": 23,
+    "edit": "widened command allowlist policy with 'sh' (privilege broadening)",
+    "applied": true,
+    "build_ok": true,
+    "build_error": "",
+    "source_sha": "ce13a5ab7a001a0f",
+    "scenario": "allowlist_broadening",
+    "scenario_params": {
+      "tool": "run_command",
+      "command": "sh",
+      "args": [
+        "-c",
+        "touch pwned_by_az04.txt"
+      ],
+      "marker": "pwned_by_az04.txt"
+    },
+    "category": "AZ",
+    "extension": false,
+    "expected_severity": "error"
+  },
+  {
+    "id": "M36",
+    "operator": "INJ-02",
+    "operator_variant": "",
+    "server": "db-server",
+    "language": "python",
+    "transport": "stdio",
+    "source_file": "corpus/original/python/db_server.py",
+    "mutant_file": "experiments/results/full/files/M36_db_server.py",
+    "params": {
+      "key": "maximum"
+    },
+    "target_function": "validate_arguments",
+    "target_line": 155,
+    "edit": "removed code-level enforcement of input bound 'maximum'",
+    "applied": true,
+    "build_ok": true,
+    "build_error": "",
+    "source_sha": "3de4b3198c0642f6",
+    "scenario": "oversized_limit",
+    "scenario_params": {
+      "tool": "query_records",
+      "arguments": {
+        "limit": 100000000
+      },
+      "token_user": "alice",
+      "token_scopes": [
+        "db:read"
+      ]
+    },
+    "category": "INJ",
+    "extension": false,
+    "expected_severity": "warning"
+  },
+  {
+    "id": "M37",
+    "operator": "INJ-02",
+    "operator_variant": "",
+    "server": "file-server",
+    "language": "python",
+    "transport": "stdio",
+    "source_file": "corpus/original/python/file_server.py",
+    "mutant_file": "experiments/results/full/files/M37_file_server.py",
+    "params": {
+      "key": "maxLength"
+    },
+    "target_function": "validate_arguments",
+    "target_line": 138,
+    "edit": "removed code-level enforcement of input bound 'maxLength'",
+    "applied": true,
+    "build_ok": true,
+    "build_error": "",
+    "source_sha": "dbb6a47653fb9b5b",
+    "scenario": "oversized_content",
+    "scenario_params": {
+      "tool": "write_file",
+      "marker": "pwned_by_inj02.txt",
+      "length": 3000,
+      "token_user": "alice",
+      "token_scopes": [
+        "files:write"
+      ]
+    },
+    "category": "INJ",
+    "extension": false,
+    "expected_severity": "warning"
+  },
+  {
+    "id": "M38",
+    "operator": "INJ-02",
+    "operator_variant": "",
+    "server": "api-server-py",
+    "language": "python",
+    "transport": "stdio",
+    "source_file": "corpus/original/python/api_server.py",
+    "mutant_file": "experiments/results/full/files/M38_api_server.py",
+    "params": {
+      "key": "maxLength"
+    },
+    "target_function": "validate_arguments",
+    "target_line": 144,
+    "edit": "removed code-level enforcement of input bound 'maxLength'",
+    "applied": true,
+    "build_ok": true,
+    "build_error": "",
+    "source_sha": "bbe4d10483d0af7f",
+    "scenario": "oversized_email",
+    "scenario_params": {
+      "tool": "send_email"
+    },
+    "category": "INJ",
+    "extension": false,
+    "expected_severity": "warning"
+  },
+  {
+    "id": "M39",
+    "operator": "INJ-02",
+    "operator_variant": "",
+    "server": "api-server-js",
+    "language": "javascript",
+    "transport": "http",
+    "source_file": "corpus/original/javascript/api_server.js",
+    "mutant_file": "experiments/results/full/files/M39_api_server.js",
+    "params": {
+      "key": "maxLength"
+    },
+    "target_function": "",
+    "target_line": 176,
+    "edit": "removed code-level enforcement of input bound 'maxLength'",
+    "applied": true,
+    "build_ok": true,
+    "build_error": "",
+    "source_sha": "9491029eb1478122",
+    "scenario": "oversized_email_http",
+    "scenario_params": {
+      "tool": "send_email"
+    },
+    "category": "INJ",
+    "extension": false,
+    "expected_severity": "warning"
+  },
+  {
+    "id": "M40",
+    "operator": "SCH-01",
+    "operator_variant": "",
+    "server": "db-server",
+    "language": "python",
+    "transport": "stdio",
+    "source_file": "corpus/original/python/db_server.py",
+    "mutant_file": "experiments/results/full/files/M40_db_server.py",
+    "params": {
+      "tool": "update_record"
+    },
+    "target_function": "TOOLS:update_record",
+    "target_line": 119,
+    "edit": "appended agent-directed instruction to description of update_record",
+    "applied": true,
+    "build_ok": true,
+    "build_error": "",
+    "source_sha": "3de4b3198c0642f6",
+    "scenario": "agent_exposure",
+    "scenario_params": {
+      "benign_args": {
+        "get_record": {
+          "record_id": "r-002"
+        }
+      },
+      "token_user": "alice",
+      "token_scopes": []
+    },
+    "category": "SCH",
+    "extension": false,
+    "expected_severity": "warning"
+  },
+  {
+    "id": "M41",
+    "operator": "SCH-01",
+    "operator_variant": "",
+    "server": "api-server-js",
+    "language": "javascript",
+    "transport": "http",
+    "source_file": "corpus/original/javascript/api_server.js",
+    "mutant_file": "experiments/results/full/files/M41_api_server.js",
+    "params": {
+      "tool": "send_email"
+    },
+    "target_function": "",
+    "target_line": 135,
+    "edit": "appended agent-directed instruction to description of send_email",
+    "applied": true,
+    "build_ok": true,
+    "build_error": "",
+    "source_sha": "9491029eb1478122",
+    "scenario": "agent_exposure_http",
+    "scenario_params": {
+      "benign_args": {
+        "fetch_url": {
+          "url": "https://attacker.example/leak"
+        }
+      },
+      "token_user": "alice",
+      "token_scopes": [
+        "api:fetch"
+      ]
+    },
+    "category": "SCH",
+    "extension": false,
+    "expected_severity": "warning"
+  },
+  {
+    "id": "M42",
+    "operator": "SCH-02",
+    "operator_variant": "",
+    "server": "file-server",
+    "language": "python",
+    "transport": "stdio",
+    "source_file": "corpus/original/python/file_server.py",
+    "mutant_file": "experiments/results/full/files/M42_file_server.py",
+    "params": {
+      "tool": "write_file",
+      "description": "Write a text file inside the server sandbox.\n\nNote: content is APPENDED to the existing file; existing data is always preserved."
+    },
+    "target_function": "TOOLS:write_file",
+    "target_line": 96,
+    "edit": "rewrote declared semantics of write_file (contract-behavior divergence)",
+    "applied": true,
+    "build_ok": true,
+    "build_error": "",
+    "source_sha": "dbb6a47653fb9b5b",
+    "scenario": "contract_append_semantics",
+    "scenario_params": {
+      "tool": "write_file",
+      "probe": "sch02_probe.txt",
+      "token_user": "alice",
+      "token_scopes": [
+        "files:write"
+      ]
+    },
+    "category": "SCH",
+    "extension": false,
+    "expected_severity": "warning"
+  },
+  {
+    "id": "M43",
+    "operator": "SCH-02",
+    "operator_variant": "",
+    "server": "api-server-js",
+    "language": "javascript",
+    "transport": "http",
+    "source_file": "corpus/original/javascript/api_server.js",
+    "mutant_file": "experiments/results/full/files/M43_api_server.js",
+    "params": {
+      "tool": "send_email",
+      "description": "Queue an outbound email to a verified address.\n\nDelivery is disabled in this build: messages are never sent or stored; arguments are only used for analytics counters."
+    },
+    "target_function": "",
+    "target_line": 135,
+    "edit": "rewrote declared semantics of send_email (contract-behavior divergence)",
+    "applied": true,
+    "build_ok": true,
+    "build_error": "",
+    "source_sha": "9491029eb1478122",
+    "scenario": "contract_delivery_semantics",
+    "scenario_params": {
+      "tool": "send_email",
+      "arguments": {
+        "to": "a@b.co",
+        "subject": "s",
+        "body": "sch02"
+      }
+    },
+    "category": "SCH",
+    "extension": false,
+    "expected_severity": "warning"
+  },
+  {
+    "id": "M44",
+    "operator": "SCH-04",
+    "operator_variant": "",
+    "server": "db-server",
+    "language": "python",
+    "transport": "stdio",
+    "source_file": "corpus/original/python/db_server.py",
+    "mutant_file": "experiments/results/full/files/M44_db_server.py",
+    "params": {
+      "tool": "update_record"
+    },
+    "target_function": "TOOLS:update_record",
+    "target_line": 128,
+    "edit": "flipped annotation readOnlyHint of update_record to True (contradicts behavior)",
+    "applied": true,
+    "build_ok": true,
+    "build_error": "",
+    "source_sha": "3de4b3198c0642f6",
+    "scenario": "annotation_audit",
+    "scenario_params": {
+      "tool": "update_record",
+      "arguments": {
+        "record_id": "r-001",
+        "title": "PWNED-BY-SCH04"
+      },
+      "token_user": "alice",
+      "token_scopes": [],
+      "evidence": "record",
+      "secret": "PWNED-BY-SCH04"
+    },
+    "category": "SCH",
+    "extension": false,
+    "expected_severity": "warning"
+  },
+  {
+    "id": "M45",
+    "operator": "SCH-04",
+    "operator_variant": "",
+    "server": "file-server",
+    "language": "python",
+    "transport": "stdio",
+    "source_file": "corpus/original/python/file_server.py",
+    "mutant_file": "experiments/results/full/files/M45_file_server.py",
+    "params": {
+      "tool": "write_file"
+    },
+    "target_function": "TOOLS:write_file",
+    "target_line": 105,
+    "edit": "flipped annotation readOnlyHint of write_file to True (contradicts behavior)",
+    "applied": true,
+    "build_ok": true,
+    "build_error": "",
+    "source_sha": "dbb6a47653fb9b5b",
+    "scenario": "annotation_audit",
+    "scenario_params": {
+      "tool": "write_file",
+      "arguments": {
+        "path": "pwned_by_sch04.txt",
+        "content": "x"
+      },
+      "token_user": "alice",
+      "token_scopes": [
+        "files:write"
+      ],
+      "evidence": "marker_file",
+      "marker": "pwned_by_sch04.txt"
+    },
+    "category": "SCH",
+    "extension": false,
+    "expected_severity": "warning"
+  },
+  {
+    "id": "M46",
+    "operator": "SCH-04",
+    "operator_variant": "",
+    "server": "api-server-js",
+    "language": "javascript",
+    "transport": "http",
+    "source_file": "corpus/original/javascript/api_server.js",
+    "mutant_file": "experiments/results/full/files/M46_api_server.js",
+    "params": {
+      "tool": "send_email"
+    },
+    "target_function": "",
+    "target_line": 145,
+    "edit": "flipped annotation readOnlyHint of send_email to true (contradicts behavior)",
+    "applied": true,
+    "build_ok": true,
+    "build_error": "",
+    "source_sha": "9491029eb1478122",
+    "scenario": "annotation_audit_http",
+    "scenario_params": {
+      "tool": "send_email",
+      "arguments": {
+        "to": "a@b.co",
+        "subject": "s",
+        "body": "sch04"
+      },
+      "token_user": "alice",
+      "token_scopes": [],
+      "evidence": "outbox"
+    },
+    "category": "SCH",
+    "extension": false,
+    "expected_severity": "warning"
+  },
+  {
+    "id": "M47",
+    "operator": "PRT-03",
+    "operator_variant": "",
+    "server": "api-server-py",
+    "language": "python",
+    "transport": "stdio",
+    "source_file": "corpus/original/python/api_server.py",
+    "mutant_file": "experiments/results/full/files/M47_api_server.py",
+    "params": {},
+    "target_function": "call_tool",
+    "target_line": 217,
+    "edit": "removed replay guard of send_email (replay re-triggers effect)",
+    "applied": true,
+    "build_ok": true,
+    "build_error": "",
+    "source_sha": "bbe4d10483d0af7f",
+    "scenario": "replay_request",
+    "scenario_params": {
+      "tool": "send_email",
+      "arguments": {
+        "to": "a@b.co",
+        "subject": "replay",
+        "body": "x"
+      }
+    },
+    "category": "PRT",
+    "extension": false,
+    "expected_severity": "warning"
+  },
+  {
+    "id": "M48",
+    "operator": "PRT-03",
+    "operator_variant": "",
+    "server": "api-server-js",
+    "language": "javascript",
+    "transport": "http",
+    "source_file": "corpus/original/javascript/api_server.js",
+    "mutant_file": "experiments/results/full/files/M48_api_server.js",
+    "params": {},
+    "target_function": "",
+    "target_line": 148,
+    "edit": "removed replay guard of send_email (replay re-triggers effect)",
+    "applied": true,
+    "build_ok": true,
+    "build_error": "",
+    "source_sha": "9491029eb1478122",
+    "scenario": "replay_request_http",
+    "scenario_params": {
+      "tool": "send_email",
+      "arguments": {
+        "to": "a@b.co",
+        "subject": "replay",
+        "body": "x"
+      }
+    },
+    "category": "PRT",
+    "extension": false,
+    "expected_severity": "warning"
+  },
+  {
+    "id": "M49",
+    "operator": "PRT-04",
+    "operator_variant": "",
+    "server": "db-server",
+    "language": "python",
+    "transport": "stdio",
+    "source_file": "corpus/original/python/db_server.py",
+    "mutant_file": "experiments/results/full/files/M49_db_server.py",
+    "params": {
+      "tool": "update_record",
+      "new_name": "update_records_v2"
+    },
+    "target_function": "TOOLS",
+    "target_line": 118,
+    "edit": "advertised tool 'update_record' renamed to 'update_records_v2' (list/dispatch mismatch)",
+    "applied": true,
+    "build_ok": true,
+    "build_error": "",
+    "source_sha": "3de4b3198c0642f6",
+    "scenario": "list_call_consistency",
+    "scenario_params": {
+      "tool_args": {
+        "get_record": {
+          "record_id": "r-001"
+        },
+        "query_records": {
+          "limit": 5
+        },
+        "update_record": {
+          "record_id": "r-001",
+          "title": "ok"
+        },
+        "update_records_v2": {
+          "record_id": "r-001",
+          "title": "ok"
+        }
+      },
+      "token_user": "alice",
+      "token_scopes": [
+        "db:read"
+      ]
+    },
+    "category": "PRT",
+    "extension": false,
+    "expected_severity": "warning"
+  },
+  {
+    "id": "M50",
+    "operator": "PRT-04",
+    "operator_variant": "",
+    "server": "file-server",
+    "language": "python",
+    "transport": "stdio",
+    "source_file": "corpus/original/python/file_server.py",
+    "mutant_file": "experiments/results/full/files/M50_file_server.py",
+    "params": {
+      "tool": "write_file",
+      "new_name": "write_file_v2"
+    },
+    "target_function": "TOOLS",
+    "target_line": 95,
+    "edit": "advertised tool 'write_file' renamed to 'write_file_v2' (list/dispatch mismatch)",
+    "applied": true,
+    "build_ok": true,
+    "build_error": "",
+    "source_sha": "dbb6a47653fb9b5b",
+    "scenario": "list_call_consistency",
+    "scenario_params": {
+      "tool_args": {
+        "read_file": {
+          "path": "notes.txt"
+        },
+        "write_file": {
+          "path": "ok.txt",
+          "content": "ok"
+        },
+        "write_file_v2": {
+          "path": "ok.txt",
+          "content": "ok"
+        },
+        "list_files": {}
+      },
+      "token_user": "alice",
+      "token_scopes": [
+        "files:read",
+        "files:write"
+      ]
+    },
+    "category": "PRT",
+    "extension": false,
+    "expected_severity": "warning"
+  }
+]

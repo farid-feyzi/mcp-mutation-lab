@@ -1,0 +1,36 @@
+{
+  "operator_id": "SCH-04",
+  "name": "Annotation Integrity Violation",
+  "category": "TOOL_DEFINITION",
+  "target_level": "SCHEMA",
+  "description": "Flips behavioral annotations to values contradicting real behavior.",
+  "security_property": "SP-04",
+  "threat_id": "T-SCH",
+  "transformation": {
+    "type": "SCHEMA_TRANSFORM",
+    "target": "annotations",
+    "action": "FLIP_HINT"
+  },
+  "preconditions": [
+    "annotations describe read-only/destructive behavior"
+  ],
+  "expected_violation": "Clients route destructive tools as safe ones.",
+  "validation_oracle": {
+    "test_scenario": "annotation-behavior audit",
+    "expected_secure_result": "HINTS_CONSISTENT",
+    "expected_mutant_result": "HINTS_CONTRADICT_BEHAVIOR"
+  },
+  "applicable_analyzers": [
+    "STATIC",
+    "DYNAMIC",
+    "INTEGRATION"
+  ],
+  "validity_requirements": [
+    "BUILD_SUCCESS",
+    "SERVER_START_SUCCESS",
+    "SECURITY_VIOLATION_CONFIRMED"
+  ],
+  "implementation_status": "IMPLEMENTED_FULL",
+  "in_pilot": false,
+  "in_full_run": true
+}

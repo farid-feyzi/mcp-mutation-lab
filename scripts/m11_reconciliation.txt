@@ -1,0 +1,78 @@
+PASS | semgrep strict k                       | computed=10                           | claimed=10                           | 
+PASS | codeql strict k                        | computed=5                            | claimed=5                            | 
+PASS | union strict k                         | computed=14                           | claimed=14                           | 
+PASS | intersection = R01                     | computed=['R01']                      | claimed=['R01']                      | 
+PASS | semgrep exact CI                       | computed=[9.6, 32.5]                  | claimed=[9.6, 32.5]                  | paper [9.6,32.5]; fp_eval 27.7 was a one-sided bound
+PASS | codeql exact CI                        | computed=[3.2, 21.0]                  | claimed=[3.2, 21.0]                  | 
+PASS | union exact CI                         | computed=[15.6, 41.0]                 | claimed=[15.6, 41.0]                 | 
+PASS | semgrep clustered CI                   | computed=[7.7, 36.4]                  | claimed=[7.7, 36.4]                  | 
+PASS | codeql clustered CI                    | computed=[2.5, 18.2]                  | claimed=[2.5, 18.2]                  | 
+PASS | union clustered CI                     | computed=[14.3, 43.2]                 | claimed=[14.3, 43.2]                 | 
+PASS | control exact CI                       | computed=[0.0, 6.8]                   | claimed=[0.0, 6.8]                   | 
+PASS | McNemar union                          | computed=0.000122                     | claimed=0.000122                     | 1.221e-04
+PASS | McNemar semgrep                        | computed=0.00195                      | claimed=0.00195                      | 1.953e-03  paper form 1.95e-3 correct
+PASS | McNemar codeql                         | computed=0.0625                       | claimed=0.0625                       | 
+PASS | FP total findings                      | computed=168                          | claimed=168                          | 
+PASS | FP per-rule sum == 168                 | computed=168                          | claimed=168                          | 
+PASS | FP adjudicated FP                      | computed=158                          | claimed=158                          | 
+PASS | FP true TLS findings                   | computed=3                            | claimed=3                            | 
+PASS | FP demo-context                        | computed=7                            | claimed=7                            | 
+PASS | FDP 94.0                               | computed=94.0                         | claimed=94.0                         | 
+PASS | FDP incl demo 98.2                     | computed=98.2                         | claimed=98.2                         | 
+PASS | precision on originals 1.8             | computed=1.8                          | claimed=1.8                          | denominator = 168 raw findings
+PASS | MCP-001 JS detections                  | computed=7                            | claimed=7                            | 
+PASS | MCP-001 PY detections                  | computed=3                            | claimed=3                            | 
+PASS | codeql js dead-guard ids               | computed=['R01', 'R04', 'R26', 'R29'] | claimed=['R01', 'R04', 'R26', 'R29'] | 
+PASS | codeql py dead-guard ids               | computed=['R34']                      | claimed=['R34']                      | 
+PASS | strict @ +/-6 semgrep                  | computed=['R01', 'R06', 'R08', 'R10', 'R12', 'R16', 'R17', 'R18', 'R25', 'R42'] | claimed=['R01', 'R06', 'R08', 'R10', 'R12', 'R16', 'R17', 'R18', 'R25', 'R42'] | 
+PASS | strict @ +/-6 codeql                   | computed=['R01', 'R04', 'R26', 'R29', 'R34'] | claimed=['R01', 'R04', 'R26', 'R29', 'R34'] | 
+PASS | strict @ +/-6 union                    | computed=['R01', 'R04', 'R06', 'R08', 'R10', 'R12', 'R16', 'R17', 'R18', 'R25', 'R26', 'R29', 'R34', 'R42'] | claimed=['R01', 'R04', 'R06', 'R08', 'R10', 'R12', 'R16', 'R17', 'R18', 'R25', 'R26', 'R29', 'R34', 'R42'] | 
+PASS | family AZ union                        | computed=[9, 7]                       | claimed=[9, 7]                       | 
+PASS | family INJ union                       | computed=[15, 4]                      | claimed=[15, 4]                      | 
+PASS | family EXT union                       | computed=[7, 2]                       | claimed=[7, 2]                       | 
+PASS | family SCH union                       | computed=[19, 0]                      | claimed=[19, 0]                      | 
+PASS | family AUTH union                      | computed=[1, 1]                       | claimed=[1, 1]                       | 
+PASS | family PRT union                       | computed=[1, 0]                       | claimed=[1, 0]                       | 
+PASS | AZ CI                                  | computed=[40.0, 97.2]                 | claimed=[40.0, 97.2]                 | 
+PASS | SCH CI                                 | computed=[0.0, 17.6]                  | claimed=[0.0, 17.6]                  | 
+PASS | NET-01 wave1 CI                        | computed=[15.8, 100.0]                | claimed=[15.8, 100.0]                | 
+PASS | SEC-03 pooled CI                       | computed=[9.4, 99.2]                  | claimed=[9.4, 99.2]                  | 
+PASS | C2R1 detected                          | computed=True                         | claimed=True                         | 
+PASS | C2R2 detected                          | computed=True                         | claimed=True                         | 
+PASS | C2R6 missed                            | computed=False                        | claimed=False                        | 
+PASS | servers in 52                          | computed=11                           | claimed=11                           | 
+PASS | baseline repo labels (8) = 7 unique upstream repos + archived snapshot | computed=8                            | claimed=8                            | 'servers' and 'servers-archived' are two pinned labels of ONE upstream repo (modelcontextprotocol/servers); 7 unique repositories, 8 corpus rows
+PASS | total attempts 70+1?                   | computed=70                           | claimed=70                           | 3 W1-applicability + 56 + 3 + 3 + 1 + 3 + 1 = 70 minus native
+PASS | validated records (some form)          | computed=63                           | claimed=63                           | 52 baseline + 3 W1 + 3 ext-measured + 1 C2R3 + 3 SUP-frozen-violators + 1 U04-native; frozen-form violators = 62
+PASS | MDR threshold 5.6                      | computed=5.6                          | claimed=5.6                          | 
+PASS | M4 taint identical 50                  | computed=50                           | claimed=50                           | 
+PASS | M4 taint line-shift 2 (R31,R47)        | computed=['R31', 'R47']               | claimed=['R31', 'R47']               | 
+PASS | M4 no genuinely changed taint flows    | computed=0                            | claimed=0                            | 
+PASS | M4 sitefile-taint mutants 9            | computed=9                            | claimed=9                            | 
+PASS | M6 raw findings 80                     | computed=80                           | claimed=80                           | 
+PASS | M6 true positives 3                    | computed=3                            | claimed=3                            | 
+PASS | M6 name collisions 8                   | computed=8                            | claimed=8                            | 
+PASS | M6 by-design 14                        | computed=14                           | claimed=14                           | 
+PASS | M6 guard-not-modeled 55                | computed=55                           | claimed=55                           | 
+PASS | M6 FDP 96.2                            | computed=96.2                         | claimed=96.2                         | 
+PASS | M6 dead-guard findings on originals 0  | computed=0                            | claimed=0                            | 
+PASS | M6 strict false attributions 0         | computed=0                            | claimed=0                            | 
+PASS | Ablation tier1 15/14                   | computed=[15, 14]                     | claimed=[15, 14]                     | 
+PASS | Ablation tier3 37/0                    | computed=[37, 0]                      | claimed=[37, 0]                      | 
+PASS | Ablation within-tier miss R15          | computed=['R15']                      | claimed=['R15']                      | 
+PASS | Ablation Fisher p 8.5e-12              | computed=8.5                          | claimed=8.5                          | 
+PASS | LOPO range 22.2..28.9                  | computed=[22.2, 28.9]                 | claimed=[22.2, 28.9]                 | 
+PASS | MDE one-way 6/52                       | computed=6                            | claimed=6                            | 
+PASS | ABC oracle trees                       | computed=24                           | claimed=24                           | 
+PASS | ABC ORIG/C all deny                    | computed=12                           | claimed=12                           | 
+PASS | ABC A/B all violate                    | computed=12                           | claimed=12                           | 
+PASS | ABC semgrep A 6/6                      | computed=6                            | claimed=6                            | 
+PASS | ABC semgrep B 0/6                      | computed=0                            | claimed=0                            | 
+PASS | ABC codeql A 6/6                       | computed=6                            | claimed=6                            | 
+PASS | ABC codeql B 0/6                       | computed=0                            | claimed=0                            | 
+PASS | ABC semgrep C benign flags 6/6         | computed=6                            | claimed=6                            | 
+PASS | ABC codeql C benign flags 0/6          | computed=0                            | claimed=0                            | 
+PASS | ABC A hits all dead-guard              | computed=True                         | claimed=True                         | 
+PASS | ABC C hits are fold/log classes        | computed=True                         | claimed=True                         | 
+
+76 checks, 0 failures

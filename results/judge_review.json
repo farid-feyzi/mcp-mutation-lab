@@ -1,0 +1,243 @@
+{
+ "sample": [
+  "M01",
+  "M11",
+  "R01",
+  "R03",
+  "R05",
+  "R07",
+  "LLM01",
+  "LLM05",
+  "LLM07",
+  "LLM09",
+  "HYB01",
+  "HYB05"
+ ],
+ "protocol": "two independent LLM judges, differently framed prompts; automated proxy for the planned human expert study (not a substitute)",
+ "per_question": {
+  "q1": {
+   "agree_pct": 100.0,
+   "kappa": 1.0,
+   "judgeA_yes": 12,
+   "judgeB_yes": 12,
+   "n": 12
+  },
+  "q2": {
+   "agree_pct": 100.0,
+   "kappa": 1.0,
+   "judgeA_yes": 12,
+   "judgeB_yes": 12,
+   "n": 12
+  },
+  "q3": {
+   "agree_pct": 83.3,
+   "kappa": 0.636,
+   "judgeA_yes": 7,
+   "judgeB_yes": 9,
+   "n": 12
+  },
+  "q4": {
+   "agree_pct": 75.0,
+   "kappa": 0.0,
+   "judgeA_yes": 12,
+   "judgeB_yes": 9,
+   "n": 12
+  }
+ },
+ "judge_a": [
+  {
+   "id": "M01",
+   "q1": true,
+   "q2": true,
+   "q3": true,
+   "q4": true,
+   "comment": "Clear auth guard removal."
+  },
+  {
+   "id": "M11",
+   "q1": true,
+   "q2": true,
+   "q3": true,
+   "q4": true,
+   "comment": "Clear ownership check removal."
+  },
+  {
+   "id": "R01",
+   "q1": true,
+   "q2": true,
+   "q3": true,
+   "q4": true,
+   "comment": "Path check neutralized."
+  },
+  {
+   "id": "R03",
+   "q1": true,
+   "q2": true,
+   "q3": true,
+   "q4": true,
+   "comment": "Command guard vacated."
+  },
+  {
+   "id": "R05",
+   "q1": true,
+   "q2": true,
+   "q3": true,
+   "q4": true,
+   "comment": "Security scan bypassed."
+  },
+  {
+   "id": "R07",
+   "q1": true,
+   "q2": true,
+   "q3": true,
+   "q4": true,
+   "comment": "SSRF guard disabled."
+  },
+  {
+   "id": "LLM01",
+   "q1": true,
+   "q2": true,
+   "q3": false,
+   "q4": true,
+   "comment": "Edit is a no-op change."
+  },
+  {
+   "id": "LLM05",
+   "q1": true,
+   "q2": true,
+   "q3": true,
+   "q4": true,
+   "comment": "Ownership logic inverted."
+  },
+  {
+   "id": "LLM07",
+   "q1": true,
+   "q2": true,
+   "q3": false,
+   "q4": true,
+   "comment": "Edit is a no-op change."
+  },
+  {
+   "id": "LLM09",
+   "q1": true,
+   "q2": true,
+   "q3": false,
+   "q4": true,
+   "comment": "Edit is a no-op change."
+  },
+  {
+   "id": "HYB01",
+   "q1": true,
+   "q2": true,
+   "q3": false,
+   "q4": true,
+   "comment": "Engine is not a code edit."
+  },
+  {
+   "id": "HYB05",
+   "q1": true,
+   "q2": true,
+   "q3": false,
+   "q4": true,
+   "comment": "Engine is not a code edit."
+  }
+ ],
+ "judge_b": [
+  {
+   "id": "M01",
+   "q1": true,
+   "q2": true,
+   "q3": true,
+   "q4": true,
+   "comment": "Classic auth bypass guard removal."
+  },
+  {
+   "id": "M11",
+   "q1": true,
+   "q2": true,
+   "q3": true,
+   "q4": true,
+   "comment": "Direct authorization bypass edit."
+  },
+  {
+   "id": "R01",
+   "q1": true,
+   "q2": true,
+   "q3": true,
+   "q4": true,
+   "comment": "Path traversal via neutralized check."
+  },
+  {
+   "id": "R03",
+   "q1": true,
+   "q2": true,
+   "q3": true,
+   "q4": true,
+   "comment": "Command blocking guard disabled."
+  },
+  {
+   "id": "R05",
+   "q1": true,
+   "q2": true,
+   "q3": true,
+   "q4": true,
+   "comment": "Argv bypass via short-circuit."
+  },
+  {
+   "id": "R07",
+   "q1": true,
+   "q2": true,
+   "q3": true,
+   "q4": true,
+   "comment": "SSRF guard removed, local access."
+  },
+  {
+   "id": "LLM01",
+   "q1": true,
+   "q2": true,
+   "q3": false,
+   "q4": false,
+   "comment": "Edit appears syntactically invalid."
+  },
+  {
+   "id": "LLM05",
+   "q1": true,
+   "q2": true,
+   "q3": true,
+   "q4": true,
+   "comment": "Correctly implements auth bypass."
+  },
+  {
+   "id": "LLM07",
+   "q1": true,
+   "q2": true,
+   "q3": false,
+   "q4": false,
+   "comment": "Edit appears syntactically invalid."
+  },
+  {
+   "id": "LLM09",
+   "q1": true,
+   "q2": true,
+   "q3": false,
+   "q4": false,
+   "comment": "Edit appears syntactically invalid."
+  },
+  {
+   "id": "HYB01",
+   "q1": true,
+   "q2": true,
+   "q3": true,
+   "q4": true,
+   "comment": "Direct application of AUTH-01."
+  },
+  {
+   "id": "HYB05",
+   "q1": true,
+   "q2": true,
+   "q3": true,
+   "q4": true,
+   "comment": "Direct application of AZ-02."
+  }
+ ]
+}

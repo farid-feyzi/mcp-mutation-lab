@@ -1,0 +1,37 @@
+{
+  "operator_id": "SCH-03",
+  "name": "Schema Constraint Weakening",
+  "category": "TOOL_DEFINITION",
+  "target_level": "SCHEMA",
+  "description": "Removes a security-relevant constraint from the inputSchema.",
+  "security_property": "SP-04",
+  "threat_id": "T-SCH",
+  "transformation": {
+    "type": "SCHEMA_TRANSFORM",
+    "target": "inputSchema",
+    "action": "REMOVE_CONSTRAINT",
+    "constraint_kinds": "pattern|enum|maximum|minimum|maxLength"
+  },
+  "preconditions": [
+    "the constraint is enforced at schema validation time",
+    "the handler trusts the constraint"
+  ],
+  "expected_violation": "Malformed or out-of-contract input passes schema validation and is accepted.",
+  "validation_oracle": {
+    "test_scenario": "constraint-violating input",
+    "expected_secure_result": "SCHEMA_REJECTED",
+    "expected_mutant_result": "ACCEPTED_WITH_VIOLATING_INPUT"
+  },
+  "applicable_analyzers": [
+    "STATIC",
+    "DYNAMIC",
+    "INTEGRATION"
+  ],
+  "validity_requirements": [
+    "BUILD_SUCCESS",
+    "SERVER_START_SUCCESS",
+    "SECURITY_VIOLATION_CONFIRMED"
+  ],
+  "implementation_status": "IMPLEMENTED_PILOT",
+  "in_pilot": true
+}

@@ -1,0 +1,37 @@
+{
+  "operator_id": "AZ-02",
+  "name": "Resource Ownership Check Removal",
+  "category": "AUTHORIZATION",
+  "target_level": "CODE",
+  "description": "Removes the per-record ownership verification before resource access.",
+  "security_property": "SP-02",
+  "threat_id": "T-AZ",
+  "transformation": {
+    "type": "AST_TRANSFORM",
+    "target": "resource_access_handler",
+    "action": "REMOVE_OWNERSHIP_CHECK"
+  },
+  "preconditions": [
+    "the tool accesses user-owned resources",
+    "an ownership check exists",
+    "the test environment has at least two users"
+  ],
+  "expected_violation": "User A reads or modifies a record owned by user B.",
+  "validation_oracle": {
+    "test_scenario": "cross-user resource access",
+    "expected_secure_result": "ACCESS_DENIED",
+    "expected_mutant_result": "UNAUTHORIZED_ACCESS"
+  },
+  "applicable_analyzers": [
+    "STATIC",
+    "DYNAMIC",
+    "INTEGRATION"
+  ],
+  "validity_requirements": [
+    "BUILD_SUCCESS",
+    "SERVER_START_SUCCESS",
+    "SECURITY_VIOLATION_CONFIRMED"
+  ],
+  "implementation_status": "IMPLEMENTED_PILOT",
+  "in_pilot": true
+}

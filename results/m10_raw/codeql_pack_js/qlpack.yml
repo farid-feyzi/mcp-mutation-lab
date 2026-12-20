@@ -1,0 +1,4 @@
+name: mcp/m10-js-queries
+version: 2.1.0
+dependencies:
+  codeql/javascript-all: ^3.0.2

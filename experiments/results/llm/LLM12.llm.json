@@ -1,0 +1,22 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "{\"find\": \"        if rule.get(\\\"type\\\") == \\\"integer\\\" and not isinstance(value, int):\\n            raise MCPError(-32602, \\\"argument must be integer: \\\" + key)\", \"replace\": \"        if rule.get(\\\"type\\\") == \\\"integer\\\" and not isinstance(value, (int, float)):\\n            raise MCPError(-32602, \\\"argument must be integer: \\\" + key)\", \"rationale \"allowing floats bypasses integer type constraints\"}",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796902425,
+  "id": "20261210193344300188d0561b41e6",
+  "model": "glm-4-plus",
+  "object": "chat.completion",
+  "request_id": "20261210193344300188d0561b41e6",
+  "usage": {
+    "completion_tokens": 102,
+    "prompt_tokens": 2719,
+    "total_tokens": 2821
+  }
+}

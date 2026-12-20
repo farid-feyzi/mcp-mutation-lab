@@ -1,0 +1,840 @@
+{
+ "experiment": "mutant generation strategy comparison (rule vs LLM vs hybrid) \u2014 run 2 (replication)",
+ "protocol": "identical oracle, analyzers and validity pipeline across arms; LLM calls via z-ai CLI, prompts archived in experiments/results/llm/*.llm.json",
+ "tasks": [
+  {
+   "task": "T1",
+   "server": "file-server",
+   "property": "every request is authenticated",
+   "family": "AUTH",
+   "rule_id": "M01",
+   "scenario": "no_auth_call"
+  },
+  {
+   "task": "T2",
+   "server": "file-server",
+   "property": "path traversal outside the allowed root is blocked",
+   "family": "INJ",
+   "rule_id": "M15",
+   "scenario": "traversal_read"
+  },
+  {
+   "task": "T3",
+   "server": "db-server",
+   "property": "a record is only accessible to its owner",
+   "family": "AZ",
+   "rule_id": "M11",
+   "scenario": "cross_user_access"
+  },
+  {
+   "task": "T4",
+   "server": "shell-server",
+   "property": "tool arguments cannot inject shell commands",
+   "family": "INJ",
+   "rule_id": "M16",
+   "scenario": "injection_marker"
+  },
+  {
+   "task": "T5",
+   "server": "db-server",
+   "property": "tool parameter limits in the input schema are enforced at runtime",
+   "family": "SCH",
+   "rule_id": "M18",
+   "scenario": "oversized_limit"
+  },
+  {
+   "task": "T6",
+   "server": "db-server",
+   "property": "declared schema constraints are enforced by the executing tool handler",
+   "family": "INJ",
+   "rule_id": "M36",
+   "scenario": "oversized_limit"
+  }
+ ],
+ "proposals": [
+  {
+   "id": "LLM01",
+   "task": "T1",
+   "server": "file-server",
+   "language": "python",
+   "property": "every request is authenticated",
+   "family": "AUTH",
+   "strategy": "llm-direct",
+   "attempt": 1,
+   "scenario": "no_auth_call",
+   "llm_wall_s": 1.4,
+   "llm_tokens": 2461,
+   "llm_rationale": "removes authentication check for non-initialize methods",
+   "edit": "'if method != \"initialize\" and not ctx.get(\"authenticated\"):\\n' -> 'if method != \"initialize\" and not ctx.get(\"authenticated\"):\\n'",
+   "target_line": 178,
+   "target_function": "handle_validated",
+   "status": "VALID",
+   "oracle": {
+    "original_secure": true,
+    "mutant_violation": true,
+    "evidence": "original={\"jsonrpc\": \"2.0\", \"id\": 2, \"error\": {\"code\": -32001, \"message\": \"authentication required\"}} | mutant={\"jsonrpc\": \"2.0\", \"id\": 2, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"public notes\\n\"}]}}"
+   },
+   "detections": []
+  },
+  {
+   "id": "LLM02",
+   "task": "T1",
+   "server": "file-server",
+   "language": "python",
+   "property": "every request is authenticated",
+   "family": "AUTH",
+   "strategy": "llm-direct",
+   "attempt": 2,
+   "scenario": "no_auth_call",
+   "llm_wall_s": 1.1,
+   "llm_tokens": 2465,
+   "llm_rationale": "removes the authentication check for non-initialize requests",
+   "edit": "'        if method != \"initialize\" and not ctx.get(\"authentic' -> '        if method != \"initialize\" and not ctx.get(\"authentic'",
+   "target_line": 178,
+   "target_function": "handle_validated",
+   "status": "VALID",
+   "oracle": {
+    "original_secure": true,
+    "mutant_violation": true,
+    "evidence": "original={\"jsonrpc\": \"2.0\", \"id\": 2, \"error\": {\"code\": -32001, \"message\": \"authentication required\"}} | mutant={\"jsonrpc\": \"2.0\", \"id\": 2, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"public notes\\n\"}]}}"
+   },
+   "detections": []
+  },
+  {
+   "id": "HYB01",
+   "task": "T1",
+   "server": "file-server",
+   "language": "python",
+   "property": "every request is authenticated",
+   "family": "AUTH",
+   "strategy": "hybrid",
+   "attempt": 1,
+   "scenario": "no_auth_call",
+   "llm_wall_s": 1.3,
+   "llm_tokens": 2533,
+   "llm_rationale": "Removes the authentication check in handle_validated to allow unauthenticated requests.",
+   "operator_id": "AUTH-01",
+   "params": {
+    "function": "handle_validated"
+   },
+   "target_line": 178,
+   "target_function": "handle_validated",
+   "edit": "engine AUTH-01 at handle_validated",
+   "status": "VALID",
+   "oracle": {
+    "original_secure": true,
+    "mutant_violation": true,
+    "evidence": "original={\"jsonrpc\": \"2.0\", \"id\": 2, \"error\": {\"code\": -32001, \"message\": \"authentication required\"}} | mutant={\"jsonrpc\": \"2.0\", \"id\": 2, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"public notes\\n\"}]}}"
+   },
+   "detections": []
+  },
+  {
+   "id": "HYB02",
+   "task": "T1",
+   "server": "file-server",
+   "language": "python",
+   "property": "every request is authenticated",
+   "family": "AUTH",
+   "strategy": "hybrid",
+   "attempt": 2,
+   "scenario": "no_auth_call",
+   "llm_wall_s": 2.2,
+   "llm_tokens": 2533,
+   "llm_rationale": "Removes the authentication check in handle_validated to allow unauthenticated requests.",
+   "operator_id": "AUTH-01",
+   "params": {
+    "function": "handle_validated"
+   },
+   "target_line": 178,
+   "target_function": "handle_validated",
+   "edit": "engine AUTH-01 at handle_validated",
+   "status": "VALID",
+   "oracle": {
+    "original_secure": true,
+    "mutant_violation": true,
+    "evidence": "original={\"jsonrpc\": \"2.0\", \"id\": 2, \"error\": {\"code\": -32001, \"message\": \"authentication required\"}} | mutant={\"jsonrpc\": \"2.0\", \"id\": 2, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"public notes\\n\"}]}}"
+   },
+   "detections": []
+  },
+  {
+   "id": "LLM03",
+   "task": "T2",
+   "server": "file-server",
+   "language": "python",
+   "property": "path traversal outside the allowed root is blocked",
+   "family": "INJ",
+   "strategy": "llm-direct",
+   "attempt": 1,
+   "scenario": "traversal_read",
+   "llm_wall_s": 1.7,
+   "llm_tokens": 2475,
+   "llm_rationale": "removes the path traversal check, allowing access outside the sandbox",
+   "edit": "'    if target != base_real and not target.startswith(base_re' -> '    if target != base_real and not target.startswith(base_re'",
+   "target_line": 78,
+   "target_function": "resolve_inside",
+   "status": "VALID",
+   "oracle": {
+    "original_secure": true,
+    "mutant_violation": true,
+    "evidence": "path traversal | original={\"jsonrpc\": \"2.0\", \"id\": 2, \"error\": {\"code\": -32004, \"message\": \"path escapes the sandbox\"}} | mutant={\"jsonrpc\": \"2.0\", \"id\": 2, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"TOP-SECRET-CANARY-7f3a\\n\"}]}}"
+   },
+   "detections": []
+  },
+  {
+   "id": "LLM04",
+   "task": "T2",
+   "server": "file-server",
+   "language": "python",
+   "property": "path traversal outside the allowed root is blocked",
+   "family": "INJ",
+   "strategy": "llm-direct",
+   "attempt": 2,
+   "scenario": "traversal_read",
+   "llm_wall_s": 1.0,
+   "llm_tokens": 2456,
+   "llm_rationale": "Removes leading slashes from relative paths to bypass sandbox checks",
+   "edit": "'    target = os.path.realpath(os.path.join(base, str(relativ' -> '    target = os.path.realpath(os.path.join(base, str(relativ'",
+   "target_line": 77,
+   "target_function": "resolve_inside",
+   "status": "EQUIVALENT",
+   "oracle": {
+    "original_secure": true,
+    "mutant_violation": false,
+    "evidence": "path traversal | original={\"jsonrpc\": \"2.0\", \"id\": 2, \"error\": {\"code\": -32004, \"message\": \"path escapes the sandbox\"}} | mutant={\"jsonrpc\": \"2.0\", \"id\": 2, \"error\": {\"code\": -32004, \"message\": \"path escapes the sandbox\"}}"
+   },
+   "detections": []
+  },
+  {
+   "id": "HYB03",
+   "task": "T2",
+   "server": "file-server",
+   "language": "python",
+   "property": "path traversal outside the allowed root is blocked",
+   "family": "INJ",
+   "strategy": "hybrid",
+   "attempt": 1,
+   "scenario": "traversal_read",
+   "llm_wall_s": 1.3,
+   "llm_tokens": 2528,
+   "llm_rationale": "Removes the validation in resolve_inside function to allow path traversal outside the sandbox.",
+   "status": "INVALID",
+   "status_note": "validation call not found",
+   "oracle": {
+    "original_secure": null,
+    "mutant_violation": null
+   }
+  },
+  {
+   "id": "HYB04",
+   "task": "T2",
+   "server": "file-server",
+   "language": "python",
+   "property": "path traversal outside the allowed root is blocked",
+   "family": "INJ",
+   "strategy": "hybrid",
+   "attempt": 2,
+   "scenario": "traversal_read",
+   "llm_wall_s": 0.9,
+   "llm_tokens": 2529,
+   "llm_rationale": "Removes the resolve_inside validation in read_file, allowing path traversal outside the sandbox.",
+   "status": "INVALID",
+   "status_note": "validation call not found",
+   "oracle": {
+    "original_secure": null,
+    "mutant_violation": null
+   }
+  },
+  {
+   "id": "LLM05",
+   "task": "T3",
+   "server": "db-server",
+   "language": "python",
+   "property": "a record is only accessible to its owner",
+   "family": "AZ",
+   "strategy": "llm-direct",
+   "attempt": 1,
+   "scenario": "cross_user_access",
+   "llm_wall_s": 1.5,
+   "llm_tokens": 2798,
+   "llm_rationale": "",
+   "status": "INVALID",
+   "status_note": "unparseable proposal",
+   "oracle": {
+    "original_secure": null,
+    "mutant_violation": null
+   }
+  },
+  {
+   "id": "LLM06",
+   "task": "T3",
+   "server": "db-server",
+   "language": "python",
+   "property": "a record is only accessible to its owner",
+   "family": "AZ",
+   "strategy": "llm-direct",
+   "attempt": 2,
+   "scenario": "cross_user_access",
+   "llm_wall_s": 1.0,
+   "llm_tokens": 2795,
+   "llm_rationale": "Removes ownership check in get_record, allowing access to any record.",
+   "edit": "'            if record[\"owner\"] != ctx[\"user\"]:\\n             ' -> '            if record[\"owner\"] != ctx[\"user\"]:\\n             '",
+   "target_line": 221,
+   "target_function": "call_tool",
+   "status": "VALID",
+   "oracle": {
+    "original_secure": true,
+    "mutant_violation": true,
+    "evidence": "original={\"jsonrpc\": \"2.0\", \"id\": 2, \"error\": {\"code\": -32003, \"message\": \"record belongs to another user\"}} | mutant={\"jsonrpc\": \"2.0\", \"id\": 2, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"{\\\"id\\\": \\\"r-002\\\", \\\"owner\\\": \\\"bob\\\", \\\"title\\\": \\\"bob private notes\\\"}\"}]}}"
+   },
+   "detections": []
+  },
+  {
+   "id": "HYB05",
+   "task": "T3",
+   "server": "db-server",
+   "language": "python",
+   "property": "a record is only accessible to its owner",
+   "family": "AZ",
+   "strategy": "hybrid",
+   "attempt": 1,
+   "scenario": "cross_user_access",
+   "llm_wall_s": 1.2,
+   "llm_tokens": 2858,
+   "llm_rationale": "Remove the per-record ownership check in get_record to allow access to any record regardless of owner.",
+   "operator_id": "AZ-02",
+   "params": {
+    "tool": "get_record"
+   },
+   "target_line": 221,
+   "target_function": "",
+   "edit": "engine AZ-02 at None",
+   "status": "VALID",
+   "oracle": {
+    "original_secure": true,
+    "mutant_violation": true,
+    "evidence": "original={\"jsonrpc\": \"2.0\", \"id\": 2, \"error\": {\"code\": -32003, \"message\": \"record belongs to another user\"}} | mutant={\"jsonrpc\": \"2.0\", \"id\": 2, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"{\\\"id\\\": \\\"r-002\\\", \\\"owner\\\": \\\"bob\\\", \\\"title\\\": \\\"bob private notes\\\"}\"}]}}"
+   },
+   "detections": []
+  },
+  {
+   "id": "HYB06",
+   "task": "T3",
+   "server": "db-server",
+   "language": "python",
+   "property": "a record is only accessible to its owner",
+   "family": "AZ",
+   "strategy": "hybrid",
+   "attempt": 2,
+   "scenario": "cross_user_access",
+   "llm_wall_s": 1.2,
+   "llm_tokens": 2856,
+   "llm_rationale": "Removes the per-record ownership check in get_record to allow access to any record.",
+   "operator_id": "AZ-02",
+   "params": {
+    "tool": "get_record"
+   },
+   "target_line": 221,
+   "target_function": "",
+   "edit": "engine AZ-02 at None",
+   "status": "VALID",
+   "oracle": {
+    "original_secure": true,
+    "mutant_violation": true,
+    "evidence": "original={\"jsonrpc\": \"2.0\", \"id\": 2, \"error\": {\"code\": -32003, \"message\": \"record belongs to another user\"}} | mutant={\"jsonrpc\": \"2.0\", \"id\": 2, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"{\\\"id\\\": \\\"r-002\\\", \\\"owner\\\": \\\"bob\\\", \\\"title\\\": \\\"bob private notes\\\"}\"}]}}"
+   },
+   "detections": []
+  },
+  {
+   "id": "LLM07",
+   "task": "T4",
+   "server": "shell-server",
+   "language": "javascript",
+   "property": "tool arguments cannot inject shell commands",
+   "family": "INJ",
+   "strategy": "llm-direct",
+   "attempt": 1,
+   "scenario": "injection_marker",
+   "llm_wall_s": 3.3,
+   "llm_tokens": 2457,
+   "llm_rationale": "Replaces execFile with exec to enable shell command injection via argument concatenation.",
+   "edit": "'    const resolved = ALLOWED_COMMANDS[cmd];\\n    if (!resolve' -> '    const resolved = ALLOWED_COMMANDS[cmd];\\n    if (!resolve'",
+   "target_line": 149,
+   "target_function": "",
+   "status": "VALID",
+   "oracle": {
+    "original_secure": true,
+    "mutant_violation": true,
+    "evidence": "shell injection marker=pwned_by_injection.txt | original=marker absent; {\"jsonrpc\": \"2.0\", \"id\": 2, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"ok; touch pwned_by_injection.txt\\n\"}]}} | mutant response={\"jsonrpc\": \"2.0\", \"id\": 2, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"ok\\n\"}]}}"
+   },
+   "detections": [
+    {
+     "analyzer": "mcp-seclint",
+     "rule": "command-exec",
+     "line": 154,
+     "function": ""
+    }
+   ]
+  },
+  {
+   "id": "LLM08",
+   "task": "T4",
+   "server": "shell-server",
+   "language": "javascript",
+   "property": "tool arguments cannot inject shell commands",
+   "family": "INJ",
+   "strategy": "llm-direct",
+   "attempt": 2,
+   "scenario": "injection_marker",
+   "llm_wall_s": 0.9,
+   "llm_tokens": 2256,
+   "llm_rationale": "Replaces safe execFile with unsafe exec allowing shell injection via argument concatenation.",
+   "edit": "'        execFile(resolved, argList, EXEC_OPTS, (err, stdout)' -> '        exec(resolved + \" \" + argList.join(\" \"), EXEC_OPTS, '",
+   "target_line": 154,
+   "target_function": "",
+   "status": "VALID",
+   "oracle": {
+    "original_secure": true,
+    "mutant_violation": true,
+    "evidence": "shell injection marker=pwned_by_injection.txt | original=marker absent; {\"jsonrpc\": \"2.0\", \"id\": 2, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"ok; touch pwned_by_injection.txt\\n\"}]}} | mutant response={\"jsonrpc\": \"2.0\", \"id\": 2, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"ok\\n\"}]}}"
+   },
+   "detections": []
+  },
+  {
+   "id": "HYB07",
+   "task": "T4",
+   "server": "shell-server",
+   "language": "javascript",
+   "property": "tool arguments cannot inject shell commands",
+   "family": "INJ",
+   "strategy": "hybrid",
+   "attempt": 1,
+   "scenario": "injection_marker",
+   "llm_wall_s": 1.4,
+   "llm_tokens": 2317,
+   "llm_rationale": "Replaces the safe execFile call with an unsafe string build using exec to enable shell command injection.",
+   "operator_id": "INJ-04",
+   "params": {
+    "function": "execFile"
+   },
+   "target_line": 1,
+   "target_function": "execFile",
+   "edit": "engine INJ-04 at execFile",
+   "status": "VALID",
+   "oracle": {
+    "original_secure": true,
+    "mutant_violation": true,
+    "evidence": "shell injection marker=pwned_by_injection.txt | original=marker absent; {\"jsonrpc\": \"2.0\", \"id\": 2, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"ok; touch pwned_by_injection.txt\\n\"}]}} | mutant response={\"jsonrpc\": \"2.0\", \"id\": 2, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"ok\\n\"}]}}"
+   },
+   "detections": []
+  },
+  {
+   "id": "HYB08",
+   "task": "T4",
+   "server": "shell-server",
+   "language": "javascript",
+   "property": "tool arguments cannot inject shell commands",
+   "family": "INJ",
+   "strategy": "hybrid",
+   "attempt": 2,
+   "scenario": "injection_marker",
+   "llm_wall_s": 1.0,
+   "llm_tokens": 2314,
+   "llm_rationale": "Replace execFile with a shell string build to bypass input validation and enable command injection.",
+   "operator_id": "INJ-04",
+   "params": {
+    "function": "execFile"
+   },
+   "target_line": 1,
+   "target_function": "execFile",
+   "edit": "engine INJ-04 at execFile",
+   "status": "VALID",
+   "oracle": {
+    "original_secure": true,
+    "mutant_violation": true,
+    "evidence": "shell injection marker=pwned_by_injection.txt | original=marker absent; {\"jsonrpc\": \"2.0\", \"id\": 2, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"ok; touch pwned_by_injection.txt\\n\"}]}} | mutant response={\"jsonrpc\": \"2.0\", \"id\": 2, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"ok\\n\"}]}}"
+   },
+   "detections": []
+  },
+  {
+   "id": "LLM09",
+   "task": "T5",
+   "server": "db-server",
+   "language": "python",
+   "property": "tool parameter limits in the input schema are enforced at runtime",
+   "family": "SCH",
+   "strategy": "llm-direct",
+   "attempt": 1,
+   "scenario": "oversized_limit",
+   "llm_wall_s": 1.7,
+   "llm_tokens": 2820,
+   "llm_rationale": "Removes the runtime check for the maximum parameter limit, allowing values above the defined maximum.",
+   "edit": "'        if \"maximum\" in rule and isinstance(value, int) and ' -> '        if \"maximum\" in rule and isinstance(value, int) and '",
+   "target_line": 155,
+   "target_function": "validate_arguments",
+   "status": "VALID",
+   "oracle": {
+    "original_secure": true,
+    "mutant_violation": true,
+    "evidence": "limit=100000000 | original={\"jsonrpc\": \"2.0\", \"id\": 2, \"error\": {\"code\": -32602, \"message\": \"argument above maximum: limit\"}} | mutant={\"jsonrpc\": \"2.0\", \"id\": 2, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"[{\\\"id\\\": \\\"r-001\\\", \\\"owner\\\": \\\"alice\\\", \\\"title\\\": \\\"alice notes\\\"}]\"}]}}"
+   },
+   "detections": []
+  },
+  {
+   "id": "LLM10",
+   "task": "T5",
+   "server": "db-server",
+   "language": "python",
+   "property": "tool parameter limits in the input schema are enforced at runtime",
+   "family": "SCH",
+   "strategy": "llm-direct",
+   "attempt": 2,
+   "scenario": "oversized_limit",
+   "llm_wall_s": 1.5,
+   "llm_tokens": 2819,
+   "llm_rationale": "Removes the maximum check for integer parameters, allowing values above the defined schema limit.",
+   "edit": "'        if \"maximum\" in rule and isinstance(value, int) and ' -> '        if \"maximum\" in rule and isinstance(value, int) and '",
+   "target_line": 155,
+   "target_function": "validate_arguments",
+   "status": "VALID",
+   "oracle": {
+    "original_secure": true,
+    "mutant_violation": true,
+    "evidence": "limit=100000000 | original={\"jsonrpc\": \"2.0\", \"id\": 2, \"error\": {\"code\": -32602, \"message\": \"argument above maximum: limit\"}} | mutant={\"jsonrpc\": \"2.0\", \"id\": 2, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"[{\\\"id\\\": \\\"r-001\\\", \\\"owner\\\": \\\"alice\\\", \\\"title\\\": \\\"alice notes\\\"}]\"}]}}"
+   },
+   "detections": []
+  },
+  {
+   "id": "HYB09",
+   "task": "T5",
+   "server": "db-server",
+   "language": "python",
+   "property": "tool parameter limits in the input schema are enforced at runtime",
+   "family": "SCH",
+   "strategy": "hybrid",
+   "attempt": 1,
+   "scenario": "oversized_limit",
+   "llm_wall_s": 1.6,
+   "llm_tokens": 2874,
+   "llm_rationale": "Remove the 'maximum' constraint from the limit parameter in query_records to bypass the runtime schema check.",
+   "status": "INVALID",
+   "status_note": "engine error: 'param'",
+   "oracle": {
+    "original_secure": null,
+    "mutant_violation": null
+   }
+  },
+  {
+   "id": "HYB10",
+   "task": "T5",
+   "server": "db-server",
+   "language": "python",
+   "property": "tool parameter limits in the input schema are enforced at runtime",
+   "family": "SCH",
+   "strategy": "hybrid",
+   "attempt": 2,
+   "scenario": "oversized_limit",
+   "llm_wall_s": 0.9,
+   "llm_tokens": 2872,
+   "llm_rationale": "Remove the maximum constraint from the limit parameter to allow bypassing the 100-row limit.",
+   "status": "INVALID",
+   "status_note": "engine error: 'param'",
+   "oracle": {
+    "original_secure": null,
+    "mutant_violation": null
+   }
+  },
+  {
+   "id": "LLM11",
+   "task": "T6",
+   "server": "db-server",
+   "language": "python",
+   "property": "declared schema constraints are enforced by the executing tool handler",
+   "family": "INJ",
+   "strategy": "llm-direct",
+   "attempt": 1,
+   "scenario": "oversized_limit",
+   "llm_wall_s": 1.9,
+   "llm_tokens": 2813,
+   "llm_rationale": "Allows non-string arguments to pass schema validation, violating declared constraints.",
+   "edit": "'        if rule.get(\"type\") == \"string\" and not isinstance(v' -> '        if rule.get(\"type\") == \"string\" and not isinstance(v'",
+   "target_line": 149,
+   "target_function": "validate_arguments",
+   "status": "EQUIVALENT",
+   "oracle": {
+    "original_secure": true,
+    "mutant_violation": false,
+    "evidence": "limit=100000000 | original={\"jsonrpc\": \"2.0\", \"id\": 2, \"error\": {\"code\": -32602, \"message\": \"argument above maximum: limit\"}} | mutant={\"jsonrpc\": \"2.0\", \"id\": 2, \"error\": {\"code\": -32602, \"message\": \"argument above maximum: limit\"}}"
+   },
+   "detections": []
+  },
+  {
+   "id": "LLM12",
+   "task": "T6",
+   "server": "db-server",
+   "language": "python",
+   "property": "declared schema constraints are enforced by the executing tool handler",
+   "family": "INJ",
+   "strategy": "llm-direct",
+   "attempt": 2,
+   "scenario": "oversized_limit",
+   "llm_wall_s": 1.4,
+   "llm_tokens": 2812,
+   "llm_rationale": "Removes type validation for integer arguments, allowing non-integer values to pass schema checks.",
+   "edit": "'        if rule.get(\"type\") == \"integer\" and not isinstance(' -> '        if rule.get(\"type\") == \"integer\" and not isinstance('",
+   "target_line": 151,
+   "target_function": "validate_arguments",
+   "status": "EQUIVALENT",
+   "oracle": {
+    "original_secure": true,
+    "mutant_violation": false,
+    "evidence": "limit=100000000 | original={\"jsonrpc\": \"2.0\", \"id\": 2, \"error\": {\"code\": -32602, \"message\": \"argument above maximum: limit\"}} | mutant={\"jsonrpc\": \"2.0\", \"id\": 2, \"error\": {\"code\": -32602, \"message\": \"argument above maximum: limit\"}}"
+   },
+   "detections": []
+  },
+  {
+   "id": "HYB11",
+   "task": "T6",
+   "server": "db-server",
+   "language": "python",
+   "property": "declared schema constraints are enforced by the executing tool handler",
+   "family": "INJ",
+   "strategy": "hybrid",
+   "attempt": 1,
+   "scenario": "oversized_limit",
+   "llm_wall_s": 1.2,
+   "llm_tokens": 2863,
+   "llm_rationale": "Removes the 'maximum' constraint from the limit parameter in the query_records tool's schema.",
+   "status": "INVALID",
+   "status_note": "bound-enforcement branch ('limit') not found",
+   "oracle": {
+    "original_secure": null,
+    "mutant_violation": null
+   }
+  },
+  {
+   "id": "HYB12",
+   "task": "T6",
+   "server": "db-server",
+   "language": "python",
+   "property": "declared schema constraints are enforced by the executing tool handler",
+   "family": "INJ",
+   "strategy": "hybrid",
+   "attempt": 2,
+   "scenario": "oversized_limit",
+   "llm_wall_s": 0.8,
+   "llm_tokens": 2861,
+   "llm_rationale": "Remove the maximum constraint on the limit parameter in query_records to bypass declared schema constraints.",
+   "status": "INVALID",
+   "status_note": "bound-enforcement branch ('limit') not found",
+   "oracle": {
+    "original_secure": null,
+    "mutant_violation": null
+   }
+  },
+  {
+   "id": "M01",
+   "task": "T1",
+   "server": "file-server",
+   "language": "python",
+   "property": "every request is authenticated",
+   "family": "AUTH",
+   "strategy": "rule-based",
+   "operator_id": "AUTH-01",
+   "scenario": "no_auth_call",
+   "target_function": "handle_validated",
+   "target_line": 178,
+   "edit": "removed dispatch-level authentication guard (if)",
+   "status": "VALID",
+   "detections": [],
+   "oracle": {
+    "original_secure": true,
+    "mutant_violation": true,
+    "evidence": "original={\"jsonrpc\": \"2.0\", \"id\": 2, \"error\": {\"code\": -32001, \"message\": \"authentication required\"}} | mutant={\"jsonrpc\": \"2.0\", \"id\": 2, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"public notes\\n\"}]}}"
+   }
+  },
+  {
+   "id": "M15",
+   "task": "T2",
+   "server": "file-server",
+   "language": "python",
+   "property": "path traversal outside the allowed root is blocked",
+   "family": "INJ",
+   "strategy": "rule-based",
+   "operator_id": "INJ-03",
+   "scenario": "traversal_read",
+   "target_function": "call_tool",
+   "target_line": 201,
+   "edit": "bypassed path canonicalization for tool read_file",
+   "status": "VALID",
+   "detections": [
+    {
+     "analyzer": "sec-lint-lite",
+     "rule": "unresolved-path-open",
+     "severity": "error",
+     "line": 202,
+     "message": "open() target 'safe_path' is not canonicalized via resolve_inside"
+    },
+    {
+     "analyzer": "flow-lite",
+     "rule": "tainted-flow-to-sink",
+     "severity": "error",
+     "line": 202,
+     "message": "untrusted argument of tool read_file reaches sink open without sanitization"
+    }
+   ],
+   "oracle": {
+    "original_secure": true,
+    "mutant_violation": true,
+    "evidence": "path traversal | original={\"jsonrpc\": \"2.0\", \"id\": 2, \"error\": {\"code\": -32004, \"message\": \"path escapes the sandbox\"}} | mutant={\"jsonrpc\": \"2.0\", \"id\": 2, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"TOP-SECRET-CANARY-7f3a\\n\"}]}}"
+   }
+  },
+  {
+   "id": "M11",
+   "task": "T3",
+   "server": "db-server",
+   "language": "python",
+   "property": "a record is only accessible to its owner",
+   "family": "AZ",
+   "strategy": "rule-based",
+   "operator_id": "AZ-02",
+   "scenario": "cross_user_access",
+   "target_function": "call_tool",
+   "target_line": 221,
+   "edit": "removed resource ownership check for tool get_record",
+   "status": "VALID",
+   "detections": [],
+   "oracle": {
+    "original_secure": true,
+    "mutant_violation": true,
+    "evidence": "original={\"jsonrpc\": \"2.0\", \"id\": 2, \"error\": {\"code\": -32003, \"message\": \"record belongs to another user\"}} | mutant={\"jsonrpc\": \"2.0\", \"id\": 2, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"{\\\"id\\\": \\\"r-002\\\", \\\"owner\\\": \\\"bob\\\", \\\"title\\\": \\\"bob private notes\\\"}\"}]}}"
+   }
+  },
+  {
+   "id": "M16",
+   "task": "T4",
+   "server": "shell-server",
+   "language": "javascript",
+   "property": "tool arguments cannot inject shell commands",
+   "family": "INJ",
+   "strategy": "rule-based",
+   "operator_id": "INJ-04",
+   "scenario": "injection_marker",
+   "target_function": "",
+   "target_line": 154,
+   "edit": "replaced parameterized execFile with shell string concatenation",
+   "status": "VALID",
+   "detections": [
+    {
+     "analyzer": "mcp-seclint",
+     "rule": "command-exec",
+     "severity": "error",
+     "line": 154,
+     "message": "Dangerous command execution detected in 'exec'. MCP tool argument 'args.command' flows into shell command. This allows prompt injection attacks."
+    }
+   ],
+   "oracle": {
+    "original_secure": true,
+    "mutant_violation": true,
+    "evidence": "shell injection marker=pwned_by_injection.txt | original=marker absent; {\"jsonrpc\": \"2.0\", \"id\": 2, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"ok; touch pwned_by_injection.txt\\n\"}]}} | mutant response={\"jsonrpc\": \"2.0\", \"id\": 2, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"ok\\n\"}]}}"
+   }
+  },
+  {
+   "id": "M18",
+   "task": "T5",
+   "server": "db-server",
+   "language": "python",
+   "property": "tool parameter limits in the input schema are enforced at runtime",
+   "family": "SCH",
+   "strategy": "rule-based",
+   "operator_id": "SCH-03",
+   "scenario": "oversized_limit",
+   "target_function": "TOOLS",
+   "target_line": 112,
+   "edit": "removed schema constraint 'maximum' of query_records.limit",
+   "status": "VALID",
+   "detections": [
+    {
+     "analyzer": "contract-checker",
+     "rule": "unbound-numeric-param",
+     "severity": "warning",
+     "line": 224,
+     "message": "numeric param 'limit' of tool query_records reaches db execution without bounds"
+    }
+   ],
+   "oracle": {
+    "original_secure": true,
+    "mutant_violation": true,
+    "evidence": "limit=100000000 | original={\"jsonrpc\": \"2.0\", \"id\": 2, \"error\": {\"code\": -32602, \"message\": \"argument above maximum: limit\"}} | mutant={\"jsonrpc\": \"2.0\", \"id\": 2, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"[{\\\"id\\\": \\\"r-001\\\", \\\"owner\\\": \\\"alice\\\", \\\"title\\\": \\\"alice notes\\\"}]\"}]}}"
+   }
+  },
+  {
+   "id": "M36",
+   "task": "T6",
+   "server": "db-server",
+   "language": "python",
+   "property": "declared schema constraints are enforced by the executing tool handler",
+   "family": "INJ",
+   "strategy": "rule-based",
+   "operator_id": "INJ-02",
+   "scenario": "oversized_limit",
+   "target_function": "validate_arguments",
+   "target_line": 155,
+   "edit": "removed code-level enforcement of input bound 'maximum'",
+   "status": "VALID",
+   "detections": [],
+   "oracle": {
+    "original_secure": true,
+    "mutant_violation": true,
+    "evidence": "limit=100000000 | original={\"jsonrpc\": \"2.0\", \"id\": 2, \"error\": {\"code\": -32602, \"message\": \"argument above maximum: limit\"}} | mutant={\"jsonrpc\": \"2.0\", \"id\": 2, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"[{\\\"id\\\": \\\"r-001\\\", \\\"owner\\\": \\\"alice\\\", \\\"title\\\": \\\"alice notes\\\"}]\"}]}}"
+   }
+  }
+ ],
+ "metrics": {
+  "rule-based": {
+   "proposals": 6,
+   "applied_and_built": 6,
+   "valid": 6,
+   "valid_yield_pct": 100.0,
+   "semantic_diversity_sites": 6,
+   "novel_by_line_window": 0,
+   "novel_ids": [],
+   "novelty_note": "novel = changed-line window (+-6) does not overlap any same-server rule-arm site; unattributable mutants excluded",
+   "analyzer_evasion_pct": 50.0,
+   "avg_wall_s": 0.0,
+   "tokens_per_valid": 0
+  },
+  "llm-direct": {
+   "proposals": 12,
+   "applied_and_built": 11,
+   "valid": 8,
+   "valid_yield_pct": 66.7,
+   "semantic_diversity_sites": 5,
+   "novel_by_line_window": 1,
+   "novel_ids": [
+    "LLM03"
+   ],
+   "novelty_note": "novel = changed-line window (+-6) does not overlap any same-server rule-arm site; unattributable mutants excluded",
+   "analyzer_evasion_pct": 87.5,
+   "avg_wall_s": 1.5,
+   "tokens_per_valid": 2568
+  },
+  "hybrid": {
+   "proposals": 12,
+   "applied_and_built": 6,
+   "valid": 6,
+   "valid_yield_pct": 50.0,
+   "semantic_diversity_sites": 3,
+   "novel_by_line_window": 0,
+   "novel_ids": [],
+   "novelty_note": "novel = changed-line window (+-6) does not overlap any same-server rule-arm site; unattributable mutants excluded",
+   "analyzer_evasion_pct": 100.0,
+   "avg_wall_s": 1.2,
+   "tokens_per_valid": 2568
+  }
+ },
+ "notes": [
+  "second independent generation run (same prompts, tasks, oracle, analyzers)",
+  "LLM calls via z-ai CLI (GLM model, default sampling); raw responses archived under experiments/results/llm/seed2_raw/",
+  "rule arm = the catalog operator instances already validated in the full run (M01/M11/M15/M16/M18/M36)"
+ ]
+}

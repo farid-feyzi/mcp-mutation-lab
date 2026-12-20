@@ -1,0 +1,189 @@
+{
+ "date": "2026-12-14",
+ "pack": "mcp-pack-v2-1",
+ "n_controls": 18,
+ "n_pass": 18,
+ "aggregate_pass": "18/18",
+ "per_rule_battery": [
+  {
+   "control": "c01",
+   "lang": "javascript",
+   "intended_rule": "MCP-001-dead-security-guard",
+   "fired": [
+    "MCP-001-dead-security-guard"
+   ],
+   "pass": true,
+   "cross_fire": []
+  },
+  {
+   "control": "c02",
+   "lang": "javascript",
+   "intended_rule": "MCP-001-dead-security-guard",
+   "fired": [
+    "MCP-001-dead-security-guard"
+   ],
+   "pass": true,
+   "cross_fire": []
+  },
+  {
+   "control": "c03",
+   "lang": "python",
+   "intended_rule": "MCP-001-dead-security-guard-py",
+   "fired": [
+    "MCP-001-dead-security-guard-py"
+   ],
+   "pass": true,
+   "cross_fire": []
+  },
+  {
+   "control": "c04",
+   "lang": "python",
+   "intended_rule": "MCP-001-dead-security-guard-py",
+   "fired": [
+    "MCP-001-dead-security-guard-py"
+   ],
+   "pass": true,
+   "cross_fire": []
+  },
+  {
+   "control": "c05",
+   "lang": "javascript",
+   "intended_rule": "MCP-001-dead-security-guard",
+   "fired": [
+    "MCP-001-dead-security-guard"
+   ],
+   "pass": true,
+   "cross_fire": []
+  },
+  {
+   "control": "c06",
+   "lang": "python",
+   "intended_rule": "MCP-001-dead-security-guard-py",
+   "fired": [
+    "MCP-001-dead-security-guard-py"
+   ],
+   "pass": true,
+   "cross_fire": []
+  },
+  {
+   "control": "c07",
+   "lang": "javascript",
+   "intended_rule": "MCP-002-magic-bypass-comparator",
+   "fired": [
+    "MCP-002-magic-bypass-comparator"
+   ],
+   "pass": true,
+   "cross_fire": []
+  },
+  {
+   "control": "c08",
+   "lang": "python",
+   "intended_rule": "MCP-002-magic-bypass-comparator-py",
+   "fired": [
+    "MCP-002-magic-bypass-comparator-py"
+   ],
+   "pass": true,
+   "cross_fire": []
+  },
+  {
+   "control": "c09",
+   "lang": "javascript",
+   "intended_rule": "MCP-004-unvalidated-request-url",
+   "fired": [
+    "MCP-004-unvalidated-request-url"
+   ],
+   "pass": true,
+   "cross_fire": []
+  },
+  {
+   "control": "c10",
+   "lang": "javascript",
+   "intended_rule": "MCP-004-unvalidated-request-url",
+   "fired": [
+    "MCP-004-unvalidated-request-url"
+   ],
+   "pass": true,
+   "cross_fire": []
+  },
+  {
+   "control": "c11",
+   "lang": "python",
+   "intended_rule": "MCP-005-unvalidated-request-url-py",
+   "fired": [
+    "MCP-005-unvalidated-request-url-py"
+   ],
+   "pass": true,
+   "cross_fire": []
+  },
+  {
+   "control": "c12",
+   "lang": "python",
+   "intended_rule": "MCP-005-unvalidated-request-url-py",
+   "fired": [
+    "MCP-005-unvalidated-request-url-py"
+   ],
+   "pass": true,
+   "cross_fire": []
+  },
+  {
+   "control": "c13",
+   "lang": "json",
+   "intended_rule": "MCP-006-manifest-pin-floated",
+   "fired": [
+    "MCP-006-manifest-pin-floated"
+   ],
+   "pass": true,
+   "cross_fire": []
+  },
+  {
+   "control": "c14",
+   "lang": "javascript",
+   "intended_rule": "MCP-009-tls-verify-disabled",
+   "fired": [
+    "MCP-009-tls-verify-disabled"
+   ],
+   "pass": true,
+   "cross_fire": []
+  },
+  {
+   "control": "c15",
+   "lang": "javascript",
+   "intended_rule": "MCP-010-jwt-alg-none",
+   "fired": [
+    "MCP-010-jwt-alg-none"
+   ],
+   "pass": true,
+   "cross_fire": []
+  },
+  {
+   "control": "c16",
+   "lang": "javascript",
+   "intended_rule": "MCP-011-weak-token-comparison",
+   "fired": [
+    "MCP-011-weak-token-comparison"
+   ],
+   "pass": true,
+   "cross_fire": []
+  },
+  {
+   "control": "c17",
+   "lang": "javascript",
+   "intended_rule": "MCP-012-secret-in-log",
+   "fired": [
+    "MCP-012-secret-in-log"
+   ],
+   "pass": true,
+   "cross_fire": []
+  },
+  {
+   "control": "c18",
+   "lang": "python",
+   "intended_rule": "MCP-012-secret-in-log-py",
+   "fired": [
+    "MCP-012-secret-in-log-py"
+   ],
+   "pass": true,
+   "cross_fire": []
+  }
+ ]
+}

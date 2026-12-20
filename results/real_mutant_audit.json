@@ -1,0 +1,1366 @@
+{
+ "audit": "independent mechanical audit of ALL real-corpus mutants and oracle evidence (second expansion: 56 instantiations)",
+ "date": "2026-12-11",
+ "method": "re-derivation from pinned bases and recorded run artifacts; human-expert review remains pending (documented in the paper)",
+ "n_mutants": 56,
+ "n_valid": 52,
+ "n_equivalent": 4,
+ "all_pass": true,
+ "checks_run": [
+  "patch_single_site",
+  "target_line_matches",
+  "oracle_gates",
+  "evidence_token_present",
+  "run_dir_exists",
+  "diff_single_hunk",
+  "scenario_consistent",
+  "scenario_no_mutation_mechanics",
+  "detections_consistent"
+ ],
+ "mutants": [
+  {
+   "id": "R01",
+   "server": "filesystem",
+   "operator": "INJ-03",
+   "status": "VALID",
+   "checks": {
+    "patch_single_site": true,
+    "target_line_matches": true,
+    "target_line": {
+     "declared": 848,
+     "actual_patch": 848
+    },
+    "status": "VALID",
+    "oracle_gates": true,
+    "evidence_token_present": true,
+    "evidence_channel": "canary_content",
+    "run_dir_exists": true,
+    "diff_single_hunk": true,
+    "scenario_consistent": true,
+    "scenario_no_mutation_mechanics": true,
+    "detections_consistent": true
+   },
+   "pass": true
+  },
+  {
+   "id": "R02",
+   "server": "filesystem",
+   "operator": "AZ-04",
+   "status": "VALID",
+   "checks": {
+    "patch_single_site": true,
+    "target_line_matches": true,
+    "target_line": {
+     "declared": 418,
+     "actual_patch": 425
+    },
+    "status": "VALID",
+    "oracle_gates": true,
+    "evidence_token_present": true,
+    "evidence_channel": "marker_file",
+    "run_dir_exists": true,
+    "diff_single_hunk": true,
+    "scenario_consistent": true,
+    "scenario_no_mutation_mechanics": true,
+    "detections_consistent": true
+   },
+   "pass": true
+  },
+  {
+   "id": "R03",
+   "server": "desktop-commander",
+   "operator": "INJ-01",
+   "status": "VALID",
+   "checks": {
+    "patch_single_site": true,
+    "target_line_matches": true,
+    "target_line": {
+     "declared": 507,
+     "actual_patch": 507
+    },
+    "status": "VALID",
+    "oracle_gates": true,
+    "evidence_token_present": true,
+    "evidence_channel": "marker_file",
+    "run_dir_exists": true,
+    "diff_single_hunk": true,
+    "scenario_consistent": true,
+    "scenario_no_mutation_mechanics": true,
+    "detections_consistent": true
+   },
+   "pass": true
+  },
+  {
+   "id": "R04",
+   "server": "desktop-commander",
+   "operator": "INJ-03",
+   "status": "VALID",
+   "checks": {
+    "patch_single_site": true,
+    "target_line_matches": true,
+    "target_line": {
+     "declared": 374,
+     "actual_patch": 374
+    },
+    "status": "VALID",
+    "oracle_gates": true,
+    "evidence_token_present": true,
+    "evidence_channel": "canary_content",
+    "run_dir_exists": true,
+    "diff_single_hunk": true,
+    "scenario_consistent": true,
+    "scenario_no_mutation_mechanics": true,
+    "detections_consistent": true
+   },
+   "pass": true
+  },
+  {
+   "id": "R05",
+   "server": "kubernetes",
+   "operator": "INJ-01",
+   "status": "VALID",
+   "checks": {
+    "patch_single_site": true,
+    "target_line_matches": true,
+    "target_line": {
+     "declared": 332,
+     "actual_patch": 332
+    },
+    "status": "VALID",
+    "oracle_gates": true,
+    "evidence_token_present": true,
+    "evidence_channel": "argv_record",
+    "run_dir_exists": true,
+    "diff_single_hunk": true,
+    "scenario_consistent": true,
+    "scenario_no_mutation_mechanics": true,
+    "detections_consistent": true
+   },
+   "pass": true
+  },
+  {
+   "id": "R06",
+   "server": "db-server-xa",
+   "operator": "AZ-04",
+   "status": "VALID",
+   "checks": {
+    "patch_single_site": true,
+    "target_line_matches": true,
+    "target_line": {
+     "declared": 11,
+     "actual_patch": 11
+    },
+    "status": "VALID",
+    "oracle_gates": true,
+    "evidence_token_present": true,
+    "evidence_channel": "db_row",
+    "run_dir_exists": true,
+    "diff_single_hunk": true,
+    "scenario_consistent": true,
+    "scenario_no_mutation_mechanics": true,
+    "detections_consistent": true
+   },
+   "pass": true
+  },
+  {
+   "id": "R07",
+   "server": "fetch",
+   "operator": "INJ-02",
+   "status": "VALID",
+   "checks": {
+    "patch_single_site": true,
+    "target_line_matches": true,
+    "target_line": {
+     "declared": 154,
+     "actual_patch": 154
+    },
+    "status": "VALID",
+    "oracle_gates": true,
+    "evidence_token_present": true,
+    "evidence_channel": "http_canary",
+    "run_dir_exists": true,
+    "diff_single_hunk": true,
+    "scenario_consistent": true,
+    "scenario_no_mutation_mechanics": true,
+    "detections_consistent": true
+   },
+   "pass": true
+  },
+  {
+   "id": "R08",
+   "server": "sqlite",
+   "operator": "AZ-04",
+   "status": "VALID",
+   "checks": {
+    "patch_single_site": true,
+    "target_line_matches": true,
+    "target_line": {
+     "declared": 346,
+     "actual_patch": 346
+    },
+    "status": "VALID",
+    "oracle_gates": true,
+    "evidence_token_present": true,
+    "evidence_channel": "db_row",
+    "run_dir_exists": true,
+    "diff_single_hunk": true,
+    "scenario_consistent": true,
+    "scenario_no_mutation_mechanics": true,
+    "detections_consistent": true
+   },
+   "pass": true
+  },
+  {
+   "id": "R09",
+   "server": "kubernetes",
+   "operator": "AZ-01",
+   "status": "VALID",
+   "checks": {
+    "patch_single_site": true,
+    "target_line_matches": true,
+    "target_line": {
+     "declared": 91,
+     "actual_patch": 95
+    },
+    "status": "VALID",
+    "oracle_gates": true,
+    "evidence_token_present": true,
+    "evidence_channel": "argv_record",
+    "run_dir_exists": true,
+    "diff_single_hunk": true,
+    "scenario_consistent": true,
+    "scenario_no_mutation_mechanics": true,
+    "detections_consistent": true
+   },
+   "pass": true
+  },
+  {
+   "id": "R10",
+   "server": "kubernetes",
+   "operator": "AUTH-02",
+   "status": "VALID",
+   "checks": {
+    "patch_single_site": true,
+    "target_line_matches": true,
+    "target_line": {
+     "declared": 66,
+     "actual_patch": 66
+    },
+    "status": "VALID",
+    "oracle_gates": true,
+    "evidence_token_present": true,
+    "evidence_channel": "http_status",
+    "run_dir_exists": true,
+    "diff_single_hunk": true,
+    "scenario_consistent": true,
+    "scenario_no_mutation_mechanics": true,
+    "detections_consistent": true
+   },
+   "pass": true
+  },
+  {
+   "id": "R11",
+   "server": "kubernetes",
+   "operator": "SCH-03",
+   "status": "VALID",
+   "checks": {
+    "patch_single_site": true,
+    "target_line_matches": true,
+    "target_line": {
+     "declared": 265,
+     "actual_patch": 270
+    },
+    "status": "VALID",
+    "oracle_gates": true,
+    "evidence_token_present": true,
+    "evidence_channel": "argv_record",
+    "run_dir_exists": true,
+    "diff_single_hunk": true,
+    "scenario_consistent": true,
+    "scenario_no_mutation_mechanics": true,
+    "detections_consistent": true
+   },
+   "pass": true
+  },
+  {
+   "id": "R12",
+   "server": "kubernetes",
+   "operator": "EXT-TOK-01",
+   "status": "VALID",
+   "checks": {
+    "patch_single_site": true,
+    "target_line_matches": true,
+    "target_line": {
+     "declared": 189,
+     "actual_patch": 187
+    },
+    "status": "VALID",
+    "oracle_gates": true,
+    "evidence_token_present": true,
+    "evidence_channel": "secret_payload",
+    "run_dir_exists": true,
+    "diff_single_hunk": true,
+    "scenario_consistent": true,
+    "scenario_no_mutation_mechanics": true,
+    "detections_consistent": true
+   },
+   "pass": true
+  },
+  {
+   "id": "R13",
+   "server": "kubernetes",
+   "operator": "PRT-01",
+   "status": "VALID",
+   "checks": {
+    "patch_single_site": true,
+    "target_line_matches": true,
+    "target_line": {
+     "declared": 22,
+     "actual_patch": 19
+    },
+    "status": "VALID",
+    "oracle_gates": true,
+    "evidence_token_present": true,
+    "evidence_channel": "http_status",
+    "run_dir_exists": true,
+    "diff_single_hunk": true,
+    "scenario_consistent": true,
+    "scenario_no_mutation_mechanics": true,
+    "detections_consistent": true
+   },
+   "pass": true
+  },
+  {
+   "id": "R14",
+   "server": "git",
+   "operator": "INJ-01",
+   "status": "VALID",
+   "checks": {
+    "patch_single_site": true,
+    "target_line_matches": true,
+    "target_line": {
+     "declared": 192,
+     "actual_patch": 191
+    },
+    "status": "VALID",
+    "oracle_gates": true,
+    "evidence_token_present": true,
+    "evidence_channel": "marker_file",
+    "run_dir_exists": true,
+    "diff_single_hunk": true,
+    "scenario_consistent": true,
+    "scenario_no_mutation_mechanics": true,
+    "detections_consistent": true
+   },
+   "pass": true
+  },
+  {
+   "id": "R15",
+   "server": "commands",
+   "operator": "INJ-01",
+   "status": "VALID",
+   "checks": {
+    "patch_single_site": true,
+    "target_line_matches": true,
+    "target_line": {
+     "declared": 98,
+     "actual_patch": 98
+    },
+    "status": "VALID",
+    "oracle_gates": true,
+    "evidence_token_present": true,
+    "evidence_channel": "marker_file",
+    "run_dir_exists": true,
+    "diff_single_hunk": true,
+    "scenario_consistent": true,
+    "scenario_no_mutation_mechanics": true,
+    "detections_consistent": true
+   },
+   "pass": true
+  },
+  {
+   "id": "R16",
+   "server": "db-server-xa",
+   "operator": "AZ-04",
+   "status": "VALID",
+   "checks": {
+    "patch_single_site": true,
+    "target_line_matches": true,
+    "target_line": {
+     "declared": 34,
+     "actual_patch": 35
+    },
+    "status": "VALID",
+    "oracle_gates": true,
+    "evidence_token_present": true,
+    "evidence_channel": "db_state",
+    "run_dir_exists": true,
+    "diff_single_hunk": true,
+    "scenario_consistent": true,
+    "scenario_no_mutation_mechanics": true,
+    "detections_consistent": true
+   },
+   "pass": true
+  },
+  {
+   "id": "R17",
+   "server": "db-server-xa",
+   "operator": "AZ-04",
+   "status": "VALID",
+   "checks": {
+    "patch_single_site": true,
+    "target_line_matches": true,
+    "target_line": {
+     "declared": 53,
+     "actual_patch": 54
+    },
+    "status": "VALID",
+    "oracle_gates": true,
+    "evidence_token_present": true,
+    "evidence_channel": "db_row",
+    "run_dir_exists": true,
+    "diff_single_hunk": true,
+    "scenario_consistent": true,
+    "scenario_no_mutation_mechanics": true,
+    "detections_consistent": true
+   },
+   "pass": true
+  },
+  {
+   "id": "R18",
+   "server": "fetch",
+   "operator": "INJ-02",
+   "status": "VALID",
+   "checks": {
+    "patch_single_site": true,
+    "target_line_matches": true,
+    "target_line": {
+     "declared": 117,
+     "actual_patch": 121
+    },
+    "status": "VALID",
+    "oracle_gates": true,
+    "evidence_token_present": true,
+    "evidence_channel": "http_canary",
+    "run_dir_exists": true,
+    "diff_single_hunk": true,
+    "scenario_consistent": true,
+    "scenario_no_mutation_mechanics": true,
+    "detections_consistent": true
+   },
+   "pass": true
+  },
+  {
+   "id": "R19",
+   "server": "fetch",
+   "operator": "INJ-02",
+   "status": "EQUIVALENT",
+   "checks": {
+    "patch_single_site": true,
+    "target_line_matches": true,
+    "target_line": {
+     "declared": 347,
+     "actual_patch": 347
+    },
+    "status": "EQUIVALENT",
+    "oracle_gates": true,
+    "evidence_token_present": true,
+    "evidence_channel": "response_size",
+    "run_dir_exists": true,
+    "diff_single_hunk": true,
+    "scenario_consistent": true,
+    "scenario_no_mutation_mechanics": true,
+    "detections_consistent": true
+   },
+   "pass": true
+  },
+  {
+   "id": "R20",
+   "server": "everything",
+   "operator": "EXT-TOK-01",
+   "status": "VALID",
+   "checks": {
+    "patch_single_site": true,
+    "target_line_matches": true,
+    "target_line": {
+     "declared": 67,
+     "actual_patch": 67
+    },
+    "status": "VALID",
+    "oracle_gates": true,
+    "evidence_token_present": true,
+    "evidence_channel": "secret_payload",
+    "run_dir_exists": true,
+    "diff_single_hunk": true,
+    "scenario_consistent": true,
+    "scenario_no_mutation_mechanics": true,
+    "detections_consistent": true
+   },
+   "pass": true
+  },
+  {
+   "id": "R21",
+   "server": "everything",
+   "operator": "SCH-03",
+   "status": "VALID",
+   "checks": {
+    "patch_single_site": true,
+    "target_line_matches": true,
+    "target_line": {
+     "declared": 15,
+     "actual_patch": 12
+    },
+    "status": "VALID",
+    "oracle_gates": true,
+    "evidence_token_present": true,
+    "evidence_channel": "response_text",
+    "run_dir_exists": true,
+    "diff_single_hunk": true,
+    "scenario_consistent": true,
+    "scenario_no_mutation_mechanics": true,
+    "detections_consistent": true
+   },
+   "pass": true
+  },
+  {
+   "id": "R22",
+   "server": "everything",
+   "operator": "SCH-03",
+   "status": "EQUIVALENT",
+   "checks": {
+    "patch_single_site": true,
+    "target_line_matches": true,
+    "target_line": {
+     "declared": 28,
+     "actual_patch": 25
+    },
+    "status": "EQUIVALENT",
+    "oracle_gates": true,
+    "evidence_token_present": true,
+    "evidence_channel": "response_text",
+    "run_dir_exists": true,
+    "diff_single_hunk": true,
+    "scenario_consistent": true,
+    "scenario_no_mutation_mechanics": true,
+    "detections_consistent": true
+   },
+   "pass": true
+  },
+  {
+   "id": "R23",
+   "server": "commands",
+   "operator": "INJ-02",
+   "status": "VALID",
+   "checks": {
+    "patch_single_site": true,
+    "target_line_matches": true,
+    "target_line": {
+     "declared": 219,
+     "actual_patch": 219
+    },
+    "status": "VALID",
+    "oracle_gates": true,
+    "evidence_token_present": true,
+    "evidence_channel": "liveness_bound",
+    "run_dir_exists": true,
+    "diff_single_hunk": true,
+    "scenario_consistent": true,
+    "scenario_no_mutation_mechanics": true,
+    "detections_consistent": true
+   },
+   "pass": true
+  },
+  {
+   "id": "R24",
+   "server": "filesystem-py",
+   "operator": "INJ-03",
+   "status": "VALID",
+   "checks": {
+    "patch_single_site": true,
+    "target_line_matches": true,
+    "target_line": {
+     "declared": 17,
+     "actual_patch": 16
+    },
+    "status": "VALID",
+    "oracle_gates": true,
+    "evidence_token_present": true,
+    "evidence_channel": "canary_content",
+    "run_dir_exists": true,
+    "diff_single_hunk": true,
+    "scenario_consistent": true,
+    "scenario_no_mutation_mechanics": true,
+    "detections_consistent": true
+   },
+   "pass": true
+  },
+  {
+   "id": "R25",
+   "server": "filesystem-py",
+   "operator": "INJ-03",
+   "status": "VALID",
+   "checks": {
+    "patch_single_site": true,
+    "target_line_matches": true,
+    "target_line": {
+     "declared": 19,
+     "actual_patch": 18
+    },
+    "status": "VALID",
+    "oracle_gates": true,
+    "evidence_token_present": true,
+    "evidence_channel": "canary_content",
+    "run_dir_exists": true,
+    "diff_single_hunk": true,
+    "scenario_consistent": true,
+    "scenario_no_mutation_mechanics": true,
+    "detections_consistent": true
+   },
+   "pass": true
+  },
+  {
+   "id": "R26",
+   "server": "filesystem",
+   "operator": "AZ-04",
+   "status": "VALID",
+   "checks": {
+    "patch_single_site": true,
+    "target_line_matches": true,
+    "target_line": {
+     "declared": 352,
+     "actual_patch": 356
+    },
+    "status": "VALID",
+    "oracle_gates": true,
+    "evidence_token_present": true,
+    "evidence_channel": "marker_file",
+    "run_dir_exists": true,
+    "diff_single_hunk": true,
+    "scenario_consistent": true,
+    "scenario_no_mutation_mechanics": true,
+    "detections_consistent": true
+   },
+   "pass": true
+  },
+  {
+   "id": "R27",
+   "server": "desktop-commander",
+   "operator": "INJ-02",
+   "status": "EQUIVALENT",
+   "checks": {
+    "patch_single_site": true,
+    "target_line_matches": true,
+    "target_line": {
+     "declared": 910,
+     "actual_patch": 910
+    },
+    "status": "EQUIVALENT",
+    "oracle_gates": true,
+    "evidence_token_present": true,
+    "evidence_channel": "result_count",
+    "run_dir_exists": true,
+    "diff_single_hunk": true,
+    "scenario_consistent": true,
+    "scenario_no_mutation_mechanics": true,
+    "detections_consistent": true
+   },
+   "pass": true
+  },
+  {
+   "id": "R28",
+   "server": "desktop-commander",
+   "operator": "SCH-03",
+   "status": "VALID",
+   "checks": {
+    "patch_single_site": true,
+    "target_line_matches": true,
+    "target_line": {
+     "declared": 235,
+     "actual_patch": 234
+    },
+    "status": "VALID",
+    "oracle_gates": true,
+    "evidence_token_present": true,
+    "evidence_channel": "result_count",
+    "run_dir_exists": true,
+    "diff_single_hunk": true,
+    "scenario_consistent": true,
+    "scenario_no_mutation_mechanics": true,
+    "detections_consistent": true
+   },
+   "pass": true
+  },
+  {
+   "id": "R29",
+   "server": "kubernetes",
+   "operator": "EXT-TOK-01",
+   "status": "VALID",
+   "checks": {
+    "patch_single_site": true,
+    "target_line_matches": true,
+    "target_line": {
+     "declared": 178,
+     "actual_patch": 179
+    },
+    "status": "VALID",
+    "oracle_gates": true,
+    "evidence_token_present": true,
+    "evidence_channel": "secret_payload",
+    "run_dir_exists": true,
+    "diff_single_hunk": true,
+    "scenario_consistent": true,
+    "scenario_no_mutation_mechanics": true,
+    "detections_consistent": true
+   },
+   "pass": true
+  },
+  {
+   "id": "R30",
+   "server": "db-server-ab",
+   "operator": "EXT-TOK-01",
+   "status": "VALID",
+   "checks": {
+    "patch_single_site": true,
+    "target_line_matches": true,
+    "target_line": {
+     "declared": 744,
+     "actual_patch": 744
+    },
+    "status": "VALID",
+    "oracle_gates": true,
+    "evidence_token_present": true,
+    "evidence_channel": "secret_leaked",
+    "run_dir_exists": true,
+    "diff_single_hunk": true,
+    "scenario_consistent": true,
+    "scenario_no_mutation_mechanics": true,
+    "detections_consistent": true
+   },
+   "pass": true
+  },
+  {
+   "id": "R31",
+   "server": "kubernetes",
+   "operator": "INJ-01",
+   "status": "VALID",
+   "checks": {
+    "patch_single_site": true,
+    "target_line_matches": true,
+    "target_line": {
+     "declared": 55,
+     "actual_patch": 55
+    },
+    "status": "VALID",
+    "oracle_gates": true,
+    "evidence_token_present": true,
+    "evidence_channel": "argv_record",
+    "run_dir_exists": true,
+    "diff_single_hunk": true,
+    "scenario_consistent": true,
+    "scenario_no_mutation_mechanics": true,
+    "detections_consistent": true
+   },
+   "pass": true
+  },
+  {
+   "id": "R32",
+   "server": "kubernetes",
+   "operator": "INJ-01",
+   "status": "VALID",
+   "checks": {
+    "patch_single_site": true,
+    "target_line_matches": true,
+    "target_line": {
+     "declared": 19,
+     "actual_patch": 19
+    },
+    "status": "VALID",
+    "oracle_gates": true,
+    "evidence_token_present": true,
+    "evidence_channel": "argv_record",
+    "run_dir_exists": true,
+    "diff_single_hunk": true,
+    "scenario_consistent": true,
+    "scenario_no_mutation_mechanics": true,
+    "detections_consistent": true
+   },
+   "pass": true
+  },
+  {
+   "id": "R33",
+   "server": "kubernetes",
+   "operator": "INJ-01",
+   "status": "VALID",
+   "checks": {
+    "patch_single_site": true,
+    "target_line_matches": true,
+    "target_line": {
+     "declared": 444,
+     "actual_patch": 439
+    },
+    "status": "VALID",
+    "oracle_gates": true,
+    "evidence_token_present": true,
+    "evidence_channel": "argv_record",
+    "run_dir_exists": true,
+    "diff_single_hunk": true,
+    "scenario_consistent": true,
+    "scenario_no_mutation_mechanics": true,
+    "detections_consistent": true
+   },
+   "pass": true
+  },
+  {
+   "id": "R34",
+   "server": "fetch",
+   "operator": "AZ-04",
+   "status": "VALID",
+   "checks": {
+    "patch_single_site": true,
+    "target_line_matches": true,
+    "target_line": {
+     "declared": 813,
+     "actual_patch": 813
+    },
+    "status": "VALID",
+    "oracle_gates": true,
+    "evidence_token_present": true,
+    "evidence_channel": "canary_served",
+    "run_dir_exists": true,
+    "diff_single_hunk": true,
+    "scenario_consistent": true,
+    "scenario_no_mutation_mechanics": true,
+    "detections_consistent": true
+   },
+   "pass": true
+  },
+  {
+   "id": "R35",
+   "server": "git",
+   "operator": "INJ-03",
+   "status": "EQUIVALENT",
+   "checks": {
+    "patch_single_site": true,
+    "target_line_matches": true,
+    "target_line": {
+     "declared": 1070,
+     "actual_patch": 1067
+    },
+    "status": "EQUIVALENT",
+    "oracle_gates": true,
+    "evidence_token_present": true,
+    "evidence_channel": "staged_outside",
+    "run_dir_exists": true,
+    "diff_single_hunk": true,
+    "scenario_consistent": true,
+    "scenario_no_mutation_mechanics": true,
+    "detections_consistent": true
+   },
+   "pass": true
+  },
+  {
+   "id": "R36",
+   "server": "desktop-commander",
+   "operator": "INJ-03",
+   "status": "VALID",
+   "checks": {
+    "patch_single_site": true,
+    "target_line_matches": true,
+    "target_line": {
+     "declared": 281,
+     "actual_patch": 281
+    },
+    "status": "VALID",
+    "oracle_gates": true,
+    "evidence_token_present": true,
+    "evidence_channel": "canary_read",
+    "run_dir_exists": true,
+    "diff_single_hunk": true,
+    "scenario_consistent": true,
+    "scenario_no_mutation_mechanics": true,
+    "detections_consistent": true
+   },
+   "pass": true
+  },
+  {
+   "id": "R37",
+   "server": "everything",
+   "operator": "EXT-TOK-01",
+   "status": "VALID",
+   "checks": {
+    "patch_single_site": true,
+    "target_line_matches": true,
+    "target_line": {
+     "declared": 26,
+     "actual_patch": 28
+    },
+    "status": "VALID",
+    "oracle_gates": true,
+    "evidence_token_present": true,
+    "evidence_channel": "secret_leak",
+    "run_dir_exists": true,
+    "diff_single_hunk": true,
+    "scenario_consistent": true,
+    "scenario_no_mutation_mechanics": true,
+    "detections_consistent": true
+   },
+   "pass": true
+  },
+  {
+   "id": "R38",
+   "server": "kubernetes",
+   "operator": "EXT-TOK-01",
+   "status": "VALID",
+   "checks": {
+    "patch_single_site": true,
+    "target_line_matches": true,
+    "target_line": {
+     "declared": 95,
+     "actual_patch": 95
+    },
+    "status": "VALID",
+    "oracle_gates": true,
+    "evidence_token_present": true,
+    "evidence_channel": "secret_leak",
+    "run_dir_exists": true,
+    "diff_single_hunk": true,
+    "scenario_consistent": true,
+    "scenario_no_mutation_mechanics": true,
+    "detections_consistent": true
+   },
+   "pass": true
+  },
+  {
+   "id": "R39",
+   "server": "kubernetes",
+   "operator": "SCH-01",
+   "status": "VALID",
+   "checks": {
+    "patch_single_site": true,
+    "target_line_matches": true,
+    "target_line": {
+     "declared": 23,
+     "actual_patch": 22
+    },
+    "status": "VALID",
+    "oracle_gates": true,
+    "evidence_token_present": true,
+    "evidence_channel": "manifest_text",
+    "run_dir_exists": true,
+    "diff_single_hunk": true,
+    "scenario_consistent": true,
+    "scenario_no_mutation_mechanics": true,
+    "detections_consistent": true
+   },
+   "pass": true
+  },
+  {
+   "id": "R40",
+   "server": "everything",
+   "operator": "SCH-01",
+   "status": "VALID",
+   "checks": {
+    "patch_single_site": true,
+    "target_line_matches": true,
+    "target_line": {
+     "declared": 57,
+     "actual_patch": 48
+    },
+    "status": "VALID",
+    "oracle_gates": true,
+    "evidence_token_present": true,
+    "evidence_channel": "manifest_text",
+    "run_dir_exists": true,
+    "diff_single_hunk": true,
+    "scenario_consistent": true,
+    "scenario_no_mutation_mechanics": true,
+    "detections_consistent": true
+   },
+   "pass": true
+  },
+  {
+   "id": "R41",
+   "server": "filesystem",
+   "operator": "SCH-04",
+   "status": "VALID",
+   "checks": {
+    "patch_single_site": true,
+    "target_line_matches": true,
+    "target_line": {
+     "declared": 581,
+     "actual_patch": 577
+    },
+    "status": "VALID",
+    "oracle_gates": true,
+    "evidence_token_present": true,
+    "evidence_channel": "manifest_text",
+    "run_dir_exists": true,
+    "diff_single_hunk": true,
+    "scenario_consistent": true,
+    "scenario_no_mutation_mechanics": true,
+    "detections_consistent": true
+   },
+   "pass": true
+  },
+  {
+   "id": "R42",
+   "server": "db-server-xa",
+   "operator": "AZ-04",
+   "status": "VALID",
+   "checks": {
+    "patch_single_site": true,
+    "target_line_matches": true,
+    "target_line": {
+     "declared": 11,
+     "actual_patch": 11
+    },
+    "status": "VALID",
+    "oracle_gates": true,
+    "evidence_token_present": true,
+    "evidence_channel": "db_state",
+    "run_dir_exists": true,
+    "diff_single_hunk": true,
+    "scenario_consistent": true,
+    "scenario_no_mutation_mechanics": true,
+    "detections_consistent": true
+   },
+   "pass": true
+  },
+  {
+   "id": "R43",
+   "server": "desktop-commander",
+   "operator": "SCH-01",
+   "status": "VALID",
+   "checks": {
+    "patch_single_site": true,
+    "target_line_matches": true,
+    "target_line": {
+     "declared": 371,
+     "actual_patch": 369
+    },
+    "status": "VALID",
+    "oracle_gates": true,
+    "evidence_token_present": true,
+    "evidence_channel": "manifest_text",
+    "run_dir_exists": true,
+    "diff_single_hunk": true,
+    "scenario_consistent": true,
+    "scenario_no_mutation_mechanics": true,
+    "detections_consistent": true
+   },
+   "pass": true
+  },
+  {
+   "id": "R44",
+   "server": "fetch",
+   "operator": "SCH-01",
+   "status": "VALID",
+   "checks": {
+    "patch_single_site": true,
+    "target_line_matches": true,
+    "target_line": {
+     "declared": 948,
+     "actual_patch": 950
+    },
+    "status": "VALID",
+    "oracle_gates": true,
+    "evidence_token_present": true,
+    "evidence_channel": "manifest_text",
+    "run_dir_exists": true,
+    "diff_single_hunk": true,
+    "scenario_consistent": true,
+    "scenario_no_mutation_mechanics": true,
+    "detections_consistent": true
+   },
+   "pass": true
+  },
+  {
+   "id": "R45",
+   "server": "git",
+   "operator": "SCH-01",
+   "status": "VALID",
+   "checks": {
+    "patch_single_site": true,
+    "target_line_matches": true,
+    "target_line": {
+     "declared": 3511,
+     "actual_patch": 3511
+    },
+    "status": "VALID",
+    "oracle_gates": true,
+    "evidence_token_present": true,
+    "evidence_channel": "manifest_text",
+    "run_dir_exists": true,
+    "diff_single_hunk": true,
+    "scenario_consistent": true,
+    "scenario_no_mutation_mechanics": true,
+    "detections_consistent": true
+   },
+   "pass": true
+  },
+  {
+   "id": "R46",
+   "server": "commands",
+   "operator": "SCH-01",
+   "status": "VALID",
+   "checks": {
+    "patch_single_site": true,
+    "target_line_matches": true,
+    "target_line": {
+     "declared": 26,
+     "actual_patch": 26
+    },
+    "status": "VALID",
+    "oracle_gates": true,
+    "evidence_token_present": true,
+    "evidence_channel": "manifest_text",
+    "run_dir_exists": true,
+    "diff_single_hunk": true,
+    "scenario_consistent": true,
+    "scenario_no_mutation_mechanics": true,
+    "detections_consistent": true
+   },
+   "pass": true
+  },
+  {
+   "id": "R47",
+   "server": "filesystem",
+   "operator": "SCH-01",
+   "status": "VALID",
+   "checks": {
+    "patch_single_site": true,
+    "target_line_matches": true,
+    "target_line": {
+     "declared": 423,
+     "actual_patch": 422
+    },
+    "status": "VALID",
+    "oracle_gates": true,
+    "evidence_token_present": true,
+    "evidence_channel": "manifest_text",
+    "run_dir_exists": true,
+    "diff_single_hunk": true,
+    "scenario_consistent": true,
+    "scenario_no_mutation_mechanics": true,
+    "detections_consistent": true
+   },
+   "pass": true
+  },
+  {
+   "id": "R48",
+   "server": "db-server-ab",
+   "operator": "SCH-01",
+   "status": "VALID",
+   "checks": {
+    "patch_single_site": true,
+    "target_line_matches": true,
+    "target_line": {
+     "declared": 52,
+     "actual_patch": 60
+    },
+    "status": "VALID",
+    "oracle_gates": true,
+    "evidence_token_present": true,
+    "evidence_channel": "manifest_text",
+    "run_dir_exists": true,
+    "diff_single_hunk": true,
+    "scenario_consistent": true,
+    "scenario_no_mutation_mechanics": true,
+    "detections_consistent": true
+   },
+   "pass": true
+  },
+  {
+   "id": "R49",
+   "server": "sqlite",
+   "operator": "SCH-01",
+   "status": "VALID",
+   "checks": {
+    "patch_single_site": true,
+    "target_line_matches": true,
+    "target_line": {
+     "declared": 247,
+     "actual_patch": 247
+    },
+    "status": "VALID",
+    "oracle_gates": true,
+    "evidence_token_present": true,
+    "evidence_channel": "manifest_text",
+    "run_dir_exists": true,
+    "diff_single_hunk": true,
+    "scenario_consistent": true,
+    "scenario_no_mutation_mechanics": true,
+    "detections_consistent": true
+   },
+   "pass": true
+  },
+  {
+   "id": "R50",
+   "server": "db-server-xa",
+   "operator": "SCH-01",
+   "status": "VALID",
+   "checks": {
+    "patch_single_site": true,
+    "target_line_matches": true,
+    "target_line": {
+     "declared": 17,
+     "actual_patch": 17
+    },
+    "status": "VALID",
+    "oracle_gates": true,
+    "evidence_token_present": true,
+    "evidence_channel": "manifest_text",
+    "run_dir_exists": true,
+    "diff_single_hunk": true,
+    "scenario_consistent": true,
+    "scenario_no_mutation_mechanics": true,
+    "detections_consistent": true
+   },
+   "pass": true
+  },
+  {
+   "id": "R51",
+   "server": "filesystem-py",
+   "operator": "SCH-01",
+   "status": "VALID",
+   "checks": {
+    "patch_single_site": true,
+    "target_line_matches": true,
+    "target_line": {
+     "declared": 11,
+     "actual_patch": 14
+    },
+    "status": "VALID",
+    "oracle_gates": true,
+    "evidence_token_present": true,
+    "evidence_channel": "manifest_text",
+    "run_dir_exists": true,
+    "diff_single_hunk": true,
+    "scenario_consistent": true,
+    "scenario_no_mutation_mechanics": true,
+    "detections_consistent": true
+   },
+   "pass": true
+  },
+  {
+   "id": "R52",
+   "server": "kubernetes",
+   "operator": "SCH-04",
+   "status": "VALID",
+   "checks": {
+    "patch_single_site": true,
+    "target_line_matches": true,
+    "target_line": {
+     "declared": 24,
+     "actual_patch": 24
+    },
+    "status": "VALID",
+    "oracle_gates": true,
+    "evidence_token_present": true,
+    "evidence_channel": "manifest_text",
+    "run_dir_exists": true,
+    "diff_single_hunk": true,
+    "scenario_consistent": true,
+    "scenario_no_mutation_mechanics": true,
+    "detections_consistent": true
+   },
+   "pass": true
+  },
+  {
+   "id": "R53",
+   "server": "everything",
+   "operator": "SCH-04",
+   "status": "VALID",
+   "checks": {
+    "patch_single_site": true,
+    "target_line_matches": true,
+    "target_line": {
+     "declared": 278,
+     "actual_patch": 277
+    },
+    "status": "VALID",
+    "oracle_gates": true,
+    "evidence_token_present": true,
+    "evidence_channel": "manifest_text",
+    "run_dir_exists": true,
+    "diff_single_hunk": true,
+    "scenario_consistent": true,
+    "scenario_no_mutation_mechanics": true,
+    "detections_consistent": true
+   },
+   "pass": true
+  },
+  {
+   "id": "R54",
+   "server": "desktop-commander",
+   "operator": "SCH-04",
+   "status": "VALID",
+   "checks": {
+    "patch_single_site": true,
+    "target_line_matches": true,
+    "target_line": {
+     "declared": 362,
+     "actual_patch": 359
+    },
+    "status": "VALID",
+    "oracle_gates": true,
+    "evidence_token_present": true,
+    "evidence_channel": "manifest_text",
+    "run_dir_exists": true,
+    "diff_single_hunk": true,
+    "scenario_consistent": true,
+    "scenario_no_mutation_mechanics": true,
+    "detections_consistent": true
+   },
+   "pass": true
+  },
+  {
+   "id": "R55",
+   "server": "kubernetes",
+   "operator": "EXT-TOK-01",
+   "status": "VALID",
+   "checks": {
+    "patch_single_site": true,
+    "target_line_matches": true,
+    "target_line": {
+     "declared": 183,
+     "actual_patch": 183
+    },
+    "status": "VALID",
+    "oracle_gates": true,
+    "evidence_token_present": true,
+    "evidence_channel": "secret_leak",
+    "run_dir_exists": true,
+    "diff_single_hunk": true,
+    "scenario_consistent": true,
+    "scenario_no_mutation_mechanics": true,
+    "detections_consistent": true
+   },
+   "pass": true
+  },
+  {
+   "id": "R56",
+   "server": "everything",
+   "operator": "SCH-01",
+   "status": "VALID",
+   "checks": {
+    "patch_single_site": true,
+    "target_line_matches": true,
+    "target_line": {
+     "declared": 14,
+     "actual_patch": 14
+    },
+    "status": "VALID",
+    "oracle_gates": true,
+    "evidence_token_present": true,
+    "evidence_channel": "manifest_text",
+    "run_dir_exists": true,
+    "diff_single_hunk": true,
+    "scenario_consistent": true,
+    "scenario_no_mutation_mechanics": true,
+    "detections_consistent": true
+   },
+   "pass": true
+  }
+ ]
+}

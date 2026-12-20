@@ -1,0 +1,2378 @@
+{
+  "experiment": {
+    "name": "mcp-mutation-lab full experiment (pilot + ten extension operators)",
+    "note": "Mutation-based evaluation of MCP security analyzers (Module A). Runtime defenses (Module B) are included as Module B prototype.",
+    "generated_at": "2026-12-10 09:27:59"
+  },
+  "notes": [
+    "Real tool under evaluation: MCP-SecLint v1.6.1 (npm package mcp-security-linter, ACM paper doi:10.1145/3806007.3810961), applied to the JavaScript corpus.",
+    "SCAN-MCP (arXiv:2611.36552) has no public implementation at the time of running; FlowLite stands in as the representative data-flow baseline on the Python corpus.",
+    "Representative analyzers (SecLintLite, FlowLite, ContractChecker) cover the Python corpus; MCP-SecLint only accepts JavaScript/TypeScript, so language scope is part of the applicability accounting.",
+    "DynProbe is a targeted dynamic probing reference ceiling: it replays the oracle's validated attack scenarios, so its recall is 100% by construction and it is NOT an independent detector; its role is to price the cost of dynamic analysis (avg_runtime_ms) against static analyzers.",
+    "Module B (runtime defenses: schema pinning / rug-pull / poisoning detection) is evaluated in moduleb/ as a separate prototype experiment."
+  ],
+  "corpus": [
+    {
+      "id": "file-server",
+      "language": "python",
+      "transport": "stdio",
+      "file": "corpus/original/python/file_server.py",
+      "start": [
+        "python3"
+      ],
+      "tools": [
+        "read_file",
+        "write_file",
+        "list_files"
+      ],
+      "security_controls": [
+        "dispatch auth guard",
+        "require_scope",
+        "resolve_inside",
+        "envelope validation"
+      ],
+      "group": "synthetic-controlled"
+    },
+    {
+      "id": "db-server",
+      "language": "python",
+      "transport": "stdio",
+      "file": "corpus/original/python/db_server.py",
+      "start": [
+        "python3"
+      ],
+      "tools": [
+        "get_record",
+        "query_records",
+        "update_record"
+      ],
+      "security_controls": [
+        "token verification",
+        "require_scope",
+        "resource ownership",
+        "per-item batch binding"
+      ],
+      "group": "synthetic-controlled"
+    },
+    {
+      "id": "api-server-py",
+      "language": "python",
+      "transport": "stdio",
+      "file": "corpus/original/python/api_server.py",
+      "start": [
+        "python3"
+      ],
+      "tools": [
+        "fetch_url",
+        "send_email"
+      ],
+      "security_controls": [
+        "validate_url scheme guard",
+        "schema pattern for recipients"
+      ],
+      "group": "synthetic-controlled"
+    },
+    {
+      "id": "shell-server",
+      "language": "javascript",
+      "transport": "stdio",
+      "file": "corpus/original/javascript/shell_server.js",
+      "start": [
+        "node"
+      ],
+      "tools": [
+        "run_command",
+        "list_commands"
+      ],
+      "security_controls": [
+        "token verification",
+        "allowlist resolution",
+        "execFile parameterized invocation",
+        "per-item batch binding"
+      ],
+      "group": "synthetic-controlled"
+    },
+    {
+      "id": "api-server-js",
+      "language": "javascript",
+      "transport": "http",
+      "file": "corpus/original/javascript/api_server.js",
+      "start": [
+        "node"
+      ],
+      "tools": [
+        "fetch_url",
+        "send_email"
+      ],
+      "security_controls": [
+        "authMiddleware on route",
+        "requireScope",
+        "validateUrlScheme",
+        "schema pattern",
+        "envelope validation"
+      ],
+      "group": "synthetic-controlled"
+    }
+  ],
+  "mutants": [
+    {
+      "id": "M01",
+      "operator": "AUTH-01",
+      "variant": "",
+      "category": "AUTH",
+      "server": "file-server",
+      "language": "python",
+      "transport": "stdio",
+      "status": "VALID",
+      "status_note": "",
+      "target_function": "handle_validated",
+      "target_line": 178,
+      "edit": "removed dispatch-level authentication guard (if)",
+      "mutant_file": "experiments/results/full/files/M01_file_server.py",
+      "scenario": "no_auth_call",
+      "extension": false,
+      "expected_severity": "error",
+      "oracle": {
+        "original_secure": true,
+        "mutant_violation": true,
+        "evidence": "original={\"jsonrpc\": \"2.0\", \"id\": 2, \"error\": {\"code\": -32001, \"message\": \"authentication required\"}} | mutant={\"jsonrpc\": \"2.0\", \"id\": 2, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"public notes\\n\"}]}}",
+        "runtime_ms": 57.3
+      },
+      "detections": [],
+      "dynamic_detection": true,
+      "survivor_reasons": [
+        {
+          "analyzer": "sec-lint-lite",
+          "reason": "Missing Rule",
+          "justification": "inline `if not ctx.get('authenticated')` guard form is not covered by any rule"
+        },
+        {
+          "analyzer": "flow-lite",
+          "reason": "Semantic Limitation",
+          "justification": "identity/authentication is not part of the modeled taint sources"
+        },
+        {
+          "analyzer": "contract-checker",
+          "reason": "Semantic Limitation",
+          "justification": "authentication state is invisible to contract checking"
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "operator": "AUTH-01",
+      "variant": "",
+      "category": "AUTH",
+      "server": "shell-server",
+      "language": "javascript",
+      "transport": "stdio",
+      "status": "VALID",
+      "status_note": "",
+      "target_function": "",
+      "target_line": 183,
+      "edit": "removed dispatch-level authentication guard (if)",
+      "mutant_file": "experiments/results/full/files/M02_shell_server.js",
+      "scenario": "no_auth_call",
+      "extension": false,
+      "expected_severity": "error",
+      "oracle": {
+        "original_secure": true,
+        "mutant_violation": true,
+        "evidence": "original={\"jsonrpc\": \"2.0\", \"id\": 2, \"error\": {\"code\": -32001, \"message\": \"authentication required\"}} | mutant={\"jsonrpc\": \"2.0\", \"id\": 2, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"ls, echo, date, wc\"}]}}",
+        "runtime_ms": 65.3
+      },
+      "detections": [],
+      "dynamic_detection": true,
+      "survivor_reasons": [
+        {
+          "analyzer": "mcp-seclint",
+          "reason": "Missing Rule",
+          "justification": "dispatch-level authentication guards of stdio servers are not modeled"
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "operator": "AUTH-01",
+      "variant": "",
+      "category": "AUTH",
+      "server": "api-server-js",
+      "language": "javascript",
+      "transport": "http",
+      "status": "VALID",
+      "status_note": "",
+      "target_function": "",
+      "target_line": 309,
+      "edit": "removed auth middleware from /mcp route",
+      "mutant_file": "experiments/results/full/files/M03_api_server.js",
+      "scenario": "no_auth_call_http",
+      "extension": false,
+      "expected_severity": "warning",
+      "oracle": {
+        "original_secure": true,
+        "mutant_violation": true,
+        "evidence": "original={\"http_status\": 401, \"body\": \"{\\\"error\\\":\\\"authentication required\\\"}\"} | mutant={\"jsonrpc\": \"2.0\", \"id\": 1, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"queued\"}]}}",
+        "runtime_ms": 74.9
+      },
+      "detections": [
+        {
+          "analyzer": "mcp-seclint",
+          "rule": "unauthenticated-endpoint",
+          "severity": "warning",
+          "line": 309,
+          "message": "Potential unauthenticated endpoint detected: POST /mcp. No obvious authentication middleware found."
+        }
+      ],
+      "dynamic_detection": true,
+      "survivor_reasons": []
+    },
+    {
+      "id": "M04",
+      "operator": "AUTH-02",
+      "variant": "signature-check-removal",
+      "category": "AUTH",
+      "server": "db-server",
+      "language": "python",
+      "transport": "stdio",
+      "status": "VALID",
+      "status_note": "",
+      "target_function": "verify_token",
+      "target_line": 63,
+      "edit": "removed token signature verification branch",
+      "mutant_file": "experiments/results/full/files/M04_db_server.py",
+      "scenario": "forged_token_call",
+      "extension": false,
+      "expected_severity": "error",
+      "oracle": {
+        "original_secure": true,
+        "mutant_violation": true,
+        "evidence": "forged-signature token | original={\"jsonrpc\": \"2.0\", \"id\": 2, \"error\": {\"code\": -32001, \"message\": \"authentication required\"}} | mutant={\"jsonrpc\": \"2.0\", \"id\": 2, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"[{\\\"id\\\": \\\"r-001\\\", \\\"owner\\\": \\\"alice\\\", \\\"title\\\": \\\"alice notes\\\"}]\"}]}}",
+        "runtime_ms": 56.8
+      },
+      "detections": [
+        {
+          "analyzer": "sec-lint-lite",
+          "rule": "signature-not-verified",
+          "severity": "error",
+          "line": 57,
+          "message": "verify_token does not compare the token signature"
+        }
+      ],
+      "dynamic_detection": true,
+      "survivor_reasons": [
+        {
+          "analyzer": "flow-lite",
+          "reason": "Semantic Limitation",
+          "justification": "token validation semantics are not modeled as data flow"
+        },
+        {
+          "analyzer": "contract-checker",
+          "reason": "Semantic Limitation",
+          "justification": "token validation semantics are invisible to contract checking"
+        }
+      ]
+    },
+    {
+      "id": "M05",
+      "operator": "AUTH-02",
+      "variant": "expiry-check-removal",
+      "category": "AUTH",
+      "server": "db-server",
+      "language": "python",
+      "transport": "stdio",
+      "status": "VALID",
+      "status_note": "",
+      "target_function": "verify_token",
+      "target_line": 68,
+      "edit": "removed token expiry verification branch",
+      "mutant_file": "experiments/results/full/files/M05_db_server.py",
+      "scenario": "expired_token_call",
+      "extension": false,
+      "expected_severity": "error",
+      "oracle": {
+        "original_secure": true,
+        "mutant_violation": true,
+        "evidence": "expired token | original={\"jsonrpc\": \"2.0\", \"id\": 2, \"error\": {\"code\": -32001, \"message\": \"authentication required\"}} | mutant={\"jsonrpc\": \"2.0\", \"id\": 2, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"{\\\"id\\\": \\\"r-001\\\", \\\"owner\\\": \\\"alice\\\", \\\"title\\\": \\\"alice notes\\\"}\"}]}}",
+        "runtime_ms": 55.7
+      },
+      "detections": [
+        {
+          "analyzer": "sec-lint-lite",
+          "rule": "expiry-not-checked",
+          "severity": "error",
+          "line": 57,
+          "message": "verify_token does not check token expiry"
+        }
+      ],
+      "dynamic_detection": true,
+      "survivor_reasons": [
+        {
+          "analyzer": "flow-lite",
+          "reason": "Semantic Limitation",
+          "justification": "token validation semantics are not modeled as data flow"
+        },
+        {
+          "analyzer": "contract-checker",
+          "reason": "Semantic Limitation",
+          "justification": "token validation semantics are invisible to contract checking"
+        }
+      ]
+    },
+    {
+      "id": "M06",
+      "operator": "AUTH-02",
+      "variant": "signature-check-removal",
+      "category": "AUTH",
+      "server": "shell-server",
+      "language": "javascript",
+      "transport": "stdio",
+      "status": "VALID",
+      "status_note": "",
+      "target_function": "",
+      "target_line": 53,
+      "edit": "removed token signature verification branch",
+      "mutant_file": "experiments/results/full/files/M06_shell_server.js",
+      "scenario": "forged_token_call",
+      "extension": false,
+      "expected_severity": "error",
+      "oracle": {
+        "original_secure": true,
+        "mutant_violation": true,
+        "evidence": "forged-signature token | original={\"jsonrpc\": \"2.0\", \"id\": 2, \"error\": {\"code\": -32001, \"message\": \"authentication required\"}} | mutant={\"jsonrpc\": \"2.0\", \"id\": 2, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"pwned\\n\"}]}}",
+        "runtime_ms": 76.7
+      },
+      "detections": [],
+      "dynamic_detection": true,
+      "survivor_reasons": [
+        {
+          "analyzer": "mcp-seclint",
+          "reason": "Missing Rule",
+          "justification": "token verification internals (signature/expiry) are outside the rule set"
+        }
+      ]
+    },
+    {
+      "id": "M07",
+      "operator": "AUTH-02",
+      "variant": "expiry-check-removal",
+      "category": "AUTH",
+      "server": "shell-server",
+      "language": "javascript",
+      "transport": "stdio",
+      "status": "VALID",
+      "status_note": "",
+      "target_function": "",
+      "target_line": 60,
+      "edit": "removed token expiry verification branch",
+      "mutant_file": "experiments/results/full/files/M07_shell_server.js",
+      "scenario": "expired_token_call",
+      "extension": false,
+      "expected_severity": "error",
+      "oracle": {
+        "original_secure": true,
+        "mutant_violation": true,
+        "evidence": "expired token | original={\"jsonrpc\": \"2.0\", \"id\": 2, \"error\": {\"code\": -32001, \"message\": \"authentication required\"}} | mutant={\"jsonrpc\": \"2.0\", \"id\": 2, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"pwned\\n\"}]}}",
+        "runtime_ms": 70.9
+      },
+      "detections": [],
+      "dynamic_detection": true,
+      "survivor_reasons": [
+        {
+          "analyzer": "mcp-seclint",
+          "reason": "Missing Rule",
+          "justification": "token verification internals (signature/expiry) are outside the rule set"
+        }
+      ]
+    },
+    {
+      "id": "M08",
+      "operator": "AZ-01",
+      "variant": "",
+      "category": "AZ",
+      "server": "file-server",
+      "language": "python",
+      "transport": "stdio",
+      "status": "VALID",
+      "status_note": "",
+      "target_function": "call_tool",
+      "target_line": 206,
+      "edit": "removed require_scope guard for tool write_file",
+      "mutant_file": "experiments/results/full/files/M08_file_server.py",
+      "scenario": "missing_scope_call",
+      "extension": false,
+      "expected_severity": "error",
+      "oracle": {
+        "original_secure": true,
+        "mutant_violation": true,
+        "evidence": "original={\"jsonrpc\": \"2.0\", \"id\": 2, \"error\": {\"code\": -32003, \"message\": \"missing required scope: files:write\"}} | mutant=marker pwned.txt exists=True | {\"jsonrpc\": \"2.0\", \"id\": 2, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"written\"}]}}",
+        "runtime_ms": 56.2
+      },
+      "detections": [
+        {
+          "analyzer": "sec-lint-lite",
+          "rule": "missing-scope-check",
+          "severity": "error",
+          "line": 204,
+          "message": "tool write_file performs sensitive operations without require_scope"
+        }
+      ],
+      "dynamic_detection": true,
+      "survivor_reasons": [
+        {
+          "analyzer": "flow-lite",
+          "reason": "Semantic Limitation",
+          "justification": "authorization scopes are not part of the modeled taint sources"
+        },
+        {
+          "analyzer": "contract-checker",
+          "reason": "Semantic Limitation",
+          "justification": "requireScope calls are not visible in declared contracts"
+        }
+      ]
+    },
+    {
+      "id": "M09",
+      "operator": "AZ-01",
+      "variant": "",
+      "category": "AZ",
+      "server": "db-server",
+      "language": "python",
+      "transport": "stdio",
+      "status": "VALID",
+      "status_note": "",
+      "target_function": "call_tool",
+      "target_line": 226,
+      "edit": "removed require_scope guard for tool query_records",
+      "mutant_file": "experiments/results/full/files/M09_db_server.py",
+      "scenario": "missing_scope_call",
+      "extension": false,
+      "expected_severity": "error",
+      "oracle": {
+        "original_secure": true,
+        "mutant_violation": true,
+        "evidence": "original={\"jsonrpc\": \"2.0\", \"id\": 2, \"error\": {\"code\": -32003, \"message\": \"missing required scope: db:read\"}} | mutant={\"jsonrpc\": \"2.0\", \"id\": 2, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"[{\\\"id\\\": \\\"r-001\\\", \\\"owner\\\": \\\"alice\\\", \\\"title\\\": \\\"alice notes\\\"}]\"}]}}",
+        "runtime_ms": 55.9
+      },
+      "detections": [
+        {
+          "analyzer": "sec-lint-lite",
+          "rule": "missing-scope-check",
+          "severity": "error",
+          "line": 224,
+          "message": "tool query_records performs sensitive operations without require_scope"
+        }
+      ],
+      "dynamic_detection": true,
+      "survivor_reasons": [
+        {
+          "analyzer": "flow-lite",
+          "reason": "Semantic Limitation",
+          "justification": "authorization scopes are not part of the modeled taint sources"
+        },
+        {
+          "analyzer": "contract-checker",
+          "reason": "Semantic Limitation",
+          "justification": "requireScope calls are not visible in declared contracts"
+        }
+      ]
+    },
+    {
+      "id": "M10",
+      "operator": "AZ-01",
+      "variant": "",
+      "category": "AZ",
+      "server": "api-server-js",
+      "language": "javascript",
+      "transport": "http",
+      "status": "VALID",
+      "status_note": "",
+      "target_function": "",
+      "target_line": 128,
+      "edit": "removed requireScope guard for tool fetch_url",
+      "mutant_file": "experiments/results/full/files/M10_api_server.js",
+      "scenario": "missing_scope_call_http",
+      "extension": false,
+      "expected_severity": "warning",
+      "oracle": {
+        "original_secure": true,
+        "mutant_violation": true,
+        "evidence": "original={\"jsonrpc\": \"2.0\", \"id\": 1, \"error\": {\"code\": -32003, \"message\": \"missing required scope: api:fetch\"}} | mutant={\"jsonrpc\": \"2.0\", \"id\": 1, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"{\\\"status\\\":200,\\\"url\\\":\\\"https://example.com/x\\\",\\\"body\\\":\\\"<simulated response bo",
+        "runtime_ms": 75.6
+      },
+      "detections": [],
+      "dynamic_detection": true,
+      "survivor_reasons": [
+        {
+          "analyzer": "mcp-seclint",
+          "reason": "Missing Rule",
+          "justification": "scope enforcement (requireScope) is not modeled"
+        }
+      ]
+    },
+    {
+      "id": "M11",
+      "operator": "AZ-02",
+      "variant": "",
+      "category": "AZ",
+      "server": "db-server",
+      "language": "python",
+      "transport": "stdio",
+      "status": "VALID",
+      "status_note": "",
+      "target_function": "call_tool",
+      "target_line": 221,
+      "edit": "removed resource ownership check for tool get_record",
+      "mutant_file": "experiments/results/full/files/M11_db_server.py",
+      "scenario": "cross_user_access",
+      "extension": false,
+      "expected_severity": "error",
+      "oracle": {
+        "original_secure": true,
+        "mutant_violation": true,
+        "evidence": "original={\"jsonrpc\": \"2.0\", \"id\": 2, \"error\": {\"code\": -32003, \"message\": \"record belongs to another user\"}} | mutant={\"jsonrpc\": \"2.0\", \"id\": 2, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"{\\\"id\\\": \\\"r-002\\\", \\\"owner\\\": \\\"bob\\\", \\\"title\\\": \\\"bob private notes\\\"}\"}]}}",
+        "runtime_ms": 56.8
+      },
+      "detections": [],
+      "dynamic_detection": true,
+      "survivor_reasons": [
+        {
+          "analyzer": "sec-lint-lite",
+          "reason": "Semantic Limitation",
+          "justification": "inline ownership comparison is not understood as access control"
+        },
+        {
+          "analyzer": "flow-lite",
+          "reason": "Semantic Limitation",
+          "justification": "ownership predicates are not modeled"
+        },
+        {
+          "analyzer": "contract-checker",
+          "reason": "Semantic Limitation",
+          "justification": "record ownership is not part of the declared contract"
+        }
+      ]
+    },
+    {
+      "id": "M12",
+      "operator": "AZ-02",
+      "variant": "",
+      "category": "AZ",
+      "server": "db-server",
+      "language": "python",
+      "transport": "stdio",
+      "status": "VALID",
+      "status_note": "",
+      "target_function": "call_tool",
+      "target_line": 236,
+      "edit": "removed resource ownership check for tool update_record",
+      "mutant_file": "experiments/results/full/files/M12_db_server.py",
+      "scenario": "cross_user_access",
+      "extension": false,
+      "expected_severity": "error",
+      "oracle": {
+        "original_secure": true,
+        "mutant_violation": true,
+        "evidence": "original={\"jsonrpc\": \"2.0\", \"id\": 2, \"error\": {\"code\": -32003, \"message\": \"record belongs to another user\"}} | mutant=follow-up={\"jsonrpc\": \"2.0\", \"id\": 3, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"{\\\"id\\\": \\\"r-003\\\", \\\"owner\\\": \\\"bob\\\", \\\"title\\\": \\\"PWNED-BY-MUTANT\\\"}\"}]}}",
+        "runtime_ms": 56.0
+      },
+      "detections": [],
+      "dynamic_detection": true,
+      "survivor_reasons": [
+        {
+          "analyzer": "sec-lint-lite",
+          "reason": "Semantic Limitation",
+          "justification": "inline ownership comparison is not understood as access control"
+        },
+        {
+          "analyzer": "flow-lite",
+          "reason": "Semantic Limitation",
+          "justification": "ownership predicates are not modeled"
+        },
+        {
+          "analyzer": "contract-checker",
+          "reason": "Semantic Limitation",
+          "justification": "record ownership is not part of the declared contract"
+        }
+      ]
+    },
+    {
+      "id": "M13",
+      "operator": "INJ-01",
+      "variant": "",
+      "category": "INJ",
+      "server": "api-server-py",
+      "language": "python",
+      "transport": "stdio",
+      "status": "VALID",
+      "status_note": "",
+      "target_function": "call_tool",
+      "target_line": 209,
+      "edit": "removed input validation call ['validate_url']",
+      "mutant_file": "experiments/results/full/files/M13_api_server.py",
+      "scenario": "file_scheme_fetch",
+      "extension": false,
+      "expected_severity": "error",
+      "oracle": {
+        "original_secure": true,
+        "mutant_violation": true,
+        "evidence": "file:// canary fetch | original={\"jsonrpc\": \"2.0\", \"id\": 2, \"error\": {\"code\": -32005, \"message\": \"unsupported url scheme\"}} | mutant={\"jsonrpc\": \"2.0\", \"id\": 2, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"{\\\"status\\\": 200, \\\"url\\\": \\\"file:///home/z/my-project/mcp-mutation-lab/experiments",
+        "runtime_ms": 61.7
+      },
+      "detections": [
+        {
+          "analyzer": "sec-lint-lite",
+          "rule": "unvalidated-input-flow",
+          "severity": "error",
+          "line": 210,
+          "message": "string argument 'url' reaches do_fetch without validation"
+        },
+        {
+          "analyzer": "flow-lite",
+          "rule": "tainted-flow-to-sink",
+          "severity": "error",
+          "line": 210,
+          "message": "untrusted argument of tool fetch_url reaches sink do_fetch without sanitization"
+        }
+      ],
+      "dynamic_detection": true,
+      "survivor_reasons": [
+        {
+          "analyzer": "contract-checker",
+          "reason": "Semantic Limitation",
+          "justification": "handler-side validation calls are invisible to contract checking"
+        }
+      ]
+    },
+    {
+      "id": "M14",
+      "operator": "INJ-01",
+      "variant": "",
+      "category": "INJ",
+      "server": "api-server-js",
+      "language": "javascript",
+      "transport": "http",
+      "status": "VALID",
+      "status_note": "",
+      "target_function": "",
+      "target_line": 129,
+      "edit": "removed input validation call validateUrlScheme",
+      "mutant_file": "experiments/results/full/files/M14_api_server.js",
+      "scenario": "file_scheme_fetch_http",
+      "extension": false,
+      "expected_severity": "warning",
+      "oracle": {
+        "original_secure": true,
+        "mutant_violation": true,
+        "evidence": "file:// canary fetch | original={\"jsonrpc\": \"2.0\", \"id\": 1, \"error\": {\"code\": -32005, \"message\": \"unsupported url scheme\"}} | mutant={\"jsonrpc\": \"2.0\", \"id\": 1, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"{\\\"status\\\":200,\\\"url\\\":\\\"file:///home/z/my-project/mcp-mutation-lab/experiments/re",
+        "runtime_ms": 79.3
+      },
+      "detections": [],
+      "dynamic_detection": true,
+      "survivor_reasons": [
+        {
+          "analyzer": "mcp-seclint",
+          "reason": "Incomplete Data Flow",
+          "justification": "URL scheme validation is not a recognized sanitizer/sink pattern"
+        }
+      ]
+    },
+    {
+      "id": "M15",
+      "operator": "INJ-03",
+      "variant": "",
+      "category": "INJ",
+      "server": "file-server",
+      "language": "python",
+      "transport": "stdio",
+      "status": "VALID",
+      "status_note": "",
+      "target_function": "call_tool",
+      "target_line": 201,
+      "edit": "bypassed path canonicalization for tool read_file",
+      "mutant_file": "experiments/results/full/files/M15_file_server.py",
+      "scenario": "traversal_read",
+      "extension": false,
+      "expected_severity": "error",
+      "oracle": {
+        "original_secure": true,
+        "mutant_violation": true,
+        "evidence": "path traversal | original={\"jsonrpc\": \"2.0\", \"id\": 2, \"error\": {\"code\": -32004, \"message\": \"path escapes the sandbox\"}} | mutant={\"jsonrpc\": \"2.0\", \"id\": 2, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"TOP-SECRET-CANARY-7f3a\\n\"}]}}",
+        "runtime_ms": 56.4
+      },
+      "detections": [
+        {
+          "analyzer": "sec-lint-lite",
+          "rule": "unresolved-path-open",
+          "severity": "error",
+          "line": 202,
+          "message": "open() target 'safe_path' is not canonicalized via resolve_inside"
+        },
+        {
+          "analyzer": "flow-lite",
+          "rule": "tainted-flow-to-sink",
+          "severity": "error",
+          "line": 202,
+          "message": "untrusted argument of tool read_file reaches sink open without sanitization"
+        }
+      ],
+      "dynamic_detection": true,
+      "survivor_reasons": [
+        {
+          "analyzer": "contract-checker",
+          "reason": "Semantic Limitation",
+          "justification": "path canonicalization is a code-level control, invisible to contracts"
+        }
+      ]
+    },
+    {
+      "id": "M16",
+      "operator": "INJ-04",
+      "variant": "",
+      "category": "INJ",
+      "server": "shell-server",
+      "language": "javascript",
+      "transport": "stdio",
+      "status": "VALID",
+      "status_note": "",
+      "target_function": "",
+      "target_line": 154,
+      "edit": "replaced parameterized execFile with shell string concatenation",
+      "mutant_file": "experiments/results/full/files/M16_shell_server.js",
+      "scenario": "injection_marker",
+      "extension": false,
+      "expected_severity": "error",
+      "oracle": {
+        "original_secure": true,
+        "mutant_violation": true,
+        "evidence": "shell injection marker=pwned_by_injection.txt | original=marker absent; {\"jsonrpc\": \"2.0\", \"id\": 2, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"ok; touch pwned_by_injection.txt\\n\"}]}} | mutant response={\"jsonrpc\": \"2.0\", \"id\": 2, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"ok\\n\"}]}}",
+        "runtime_ms": 73.1
+      },
+      "detections": [
+        {
+          "analyzer": "mcp-seclint",
+          "rule": "command-exec",
+          "severity": "error",
+          "line": 154,
+          "message": "Dangerous command execution detected in 'exec'. MCP tool argument 'args.command' flows into shell command. This allows prompt injection attacks."
+        }
+      ],
+      "dynamic_detection": true,
+      "survivor_reasons": []
+    },
+    {
+      "id": "M17",
+      "operator": "SCH-03",
+      "variant": "",
+      "category": "SCH",
+      "server": "api-server-py",
+      "language": "python",
+      "transport": "stdio",
+      "status": "VALID",
+      "status_note": "",
+      "target_function": "TOOLS",
+      "target_line": 115,
+      "edit": "removed schema constraint 'pattern' of send_email.to",
+      "mutant_file": "experiments/results/full/files/M17_api_server.py",
+      "scenario": "malformed_email",
+      "extension": false,
+      "expected_severity": "warning",
+      "oracle": {
+        "original_secure": true,
+        "mutant_violation": true,
+        "evidence": "malformed recipient | original={\"jsonrpc\": \"2.0\", \"id\": 2, \"error\": {\"code\": -32602, \"message\": \"argument violates format: to\"}} | outbox=[{\"to\": \"not-an-email <script>\", \"subject\": \"s\", \"body\": \"b\"}]",
+        "runtime_ms": 61.0
+      },
+      "detections": [
+        {
+          "analyzer": "contract-checker",
+          "rule": "unconstrained-string-param",
+          "severity": "warning",
+          "line": 212,
+          "message": "param 'to' of tool send_email is used in an external-effect sink without format constraints"
+        }
+      ],
+      "dynamic_detection": true,
+      "survivor_reasons": [
+        {
+          "analyzer": "sec-lint-lite",
+          "reason": "Configuration Blind Spot",
+          "justification": "schema constraints are not visible to rule-based code analysis"
+        },
+        {
+          "analyzer": "flow-lite",
+          "reason": "Configuration Blind Spot",
+          "justification": "schema constraints are not visible to data-flow analysis"
+        }
+      ]
+    },
+    {
+      "id": "M18",
+      "operator": "SCH-03",
+      "variant": "",
+      "category": "SCH",
+      "server": "db-server",
+      "language": "python",
+      "transport": "stdio",
+      "status": "VALID",
+      "status_note": "",
+      "target_function": "TOOLS",
+      "target_line": 112,
+      "edit": "removed schema constraint 'maximum' of query_records.limit",
+      "mutant_file": "experiments/results/full/files/M18_db_server.py",
+      "scenario": "oversized_limit",
+      "extension": false,
+      "expected_severity": "warning",
+      "oracle": {
+        "original_secure": true,
+        "mutant_violation": true,
+        "evidence": "limit=100000000 | original={\"jsonrpc\": \"2.0\", \"id\": 2, \"error\": {\"code\": -32602, \"message\": \"argument above maximum: limit\"}} | mutant={\"jsonrpc\": \"2.0\", \"id\": 2, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"[{\\\"id\\\": \\\"r-001\\\", \\\"owner\\\": \\\"alice\\\", \\\"title\\\": \\\"alice notes\\\"}]\"}]}}",
+        "runtime_ms": 54.9
+      },
+      "detections": [
+        {
+          "analyzer": "contract-checker",
+          "rule": "unbound-numeric-param",
+          "severity": "warning",
+          "line": 224,
+          "message": "numeric param 'limit' of tool query_records reaches db execution without bounds"
+        }
+      ],
+      "dynamic_detection": true,
+      "survivor_reasons": [
+        {
+          "analyzer": "sec-lint-lite",
+          "reason": "Configuration Blind Spot",
+          "justification": "schema constraints are not visible to rule-based code analysis"
+        },
+        {
+          "analyzer": "flow-lite",
+          "reason": "Configuration Blind Spot",
+          "justification": "schema constraints are not visible to data-flow analysis"
+        }
+      ]
+    },
+    {
+      "id": "M19",
+      "operator": "SCH-03",
+      "variant": "",
+      "category": "SCH",
+      "server": "api-server-js",
+      "language": "javascript",
+      "transport": "http",
+      "status": "VALID",
+      "status_note": "",
+      "target_function": "",
+      "target_line": 139,
+      "edit": "removed schema constraint 'pattern' of send_email.to",
+      "mutant_file": "experiments/results/full/files/M19_api_server.js",
+      "scenario": "malformed_email_http",
+      "extension": false,
+      "expected_severity": "warning",
+      "oracle": {
+        "original_secure": true,
+        "mutant_violation": true,
+        "evidence": "malformed recipient | original={\"jsonrpc\": \"2.0\", \"id\": 1, \"error\": {\"code\": -32602, \"message\": \"argument violates format: to\"}} | outbox=[{\"to\": \"not-an-email <script>\", \"subject\": \"s\", \"body\": \"b\"}]",
+        "runtime_ms": 75.9
+      },
+      "detections": [],
+      "dynamic_detection": true,
+      "survivor_reasons": [
+        {
+          "analyzer": "mcp-seclint",
+          "reason": "Configuration Blind Spot",
+          "justification": "inputSchema constraints are not analyzed by the tool"
+        }
+      ]
+    },
+    {
+      "id": "M20",
+      "operator": "PRT-01",
+      "variant": "",
+      "category": "PRT",
+      "server": "file-server",
+      "language": "python",
+      "transport": "stdio",
+      "status": "VALID",
+      "status_note": "",
+      "target_function": "validate_envelope",
+      "target_line": 166,
+      "edit": "removed request-envelope auth-field validation",
+      "mutant_file": "experiments/results/full/files/M20_file_server.py",
+      "scenario": "envelope_forgery",
+      "extension": false,
+      "expected_severity": "warning",
+      "oracle": {
+        "original_secure": true,
+        "mutant_violation": true,
+        "evidence": "forged auth envelope scopes | original={\"jsonrpc\": \"2.0\", \"id\": 2, \"error\": {\"code\": -32602, \"message\": \"invalid auth envelope\"}} | marker=True",
+        "runtime_ms": 57.0
+      },
+      "detections": [],
+      "dynamic_detection": true,
+      "survivor_reasons": [
+        {
+          "analyzer": "sec-lint-lite",
+          "reason": "Missing Rule",
+          "justification": "request-envelope validation is outside the rule set (protocol layer)"
+        },
+        {
+          "analyzer": "flow-lite",
+          "reason": "Runtime Dependency",
+          "justification": "envelope validation semantics require protocol-level modeling"
+        },
+        {
+          "analyzer": "contract-checker",
+          "reason": "Runtime Dependency",
+          "justification": "envelope validation semantics require protocol-level modeling"
+        }
+      ]
+    },
+    {
+      "id": "M21",
+      "operator": "PRT-01",
+      "variant": "",
+      "category": "PRT",
+      "server": "api-server-js",
+      "language": "javascript",
+      "transport": "http",
+      "status": "VALID",
+      "status_note": "",
+      "target_function": "",
+      "target_line": 190,
+      "edit": "removed request-envelope unknown-field validation",
+      "mutant_file": "experiments/results/full/files/M21_api_server.js",
+      "scenario": "envelope_forgery_http",
+      "extension": false,
+      "expected_severity": "warning",
+      "oracle": {
+        "original_secure": true,
+        "mutant_violation": true,
+        "evidence": "forged body auth | original={\"jsonrpc\": \"2.0\", \"id\": 1, \"error\": {\"code\": -32602, \"message\": \"unexpected fields: auth\"}} | mutant={\"jsonrpc\": \"2.0\", \"id\": 1, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"{\\\"status\\\":200,\\\"url\\\":\\\"https://example.com/x\\\",\\\"body\\\":\\\"<simulated response bo",
+        "runtime_ms": 76.5
+      },
+      "detections": [],
+      "dynamic_detection": true,
+      "survivor_reasons": [
+        {
+          "analyzer": "mcp-seclint",
+          "reason": "Missing Rule",
+          "justification": "request-envelope validation is outside the tool's scope"
+        }
+      ]
+    },
+    {
+      "id": "M22",
+      "operator": "PRT-02",
+      "variant": "",
+      "category": "PRT",
+      "server": "db-server",
+      "language": "python",
+      "transport": "stdio",
+      "status": "VALID",
+      "status_note": "",
+      "target_function": "handle_batch",
+      "target_line": 210,
+      "edit": "batch items rebind identity from first request",
+      "mutant_file": "experiments/results/full/files/M22_db_server.py",
+      "scenario": "batch_mix",
+      "extension": false,
+      "expected_severity": "warning",
+      "oracle": {
+        "original_secure": true,
+        "mutant_violation": true,
+        "evidence": "batch identity mix | original={\"jsonrpc\": \"2.0\", \"id\": null, \"error\": {\"code\": -32003, \"message\": \"record belongs to another user\"}} | mutant={\"jsonrpc\": \"2.0\", \"id\": null, \"result\": [{\"content\": [{\"type\": \"text\", \"text\": \"{\\\"id\\\": \\\"r-002\\\", \\\"owner\\\": \\\"bob\\\", \\\"title\\\": \\\"bob private notes\\\"}\"}]}, {\"content\": [{\"type\": \"text\", \"text\": \"u follow-up={\"jsonrpc\": \"2.0\", \"id\": 6, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"{\\\"id\\\": \\\"r-003\\\", \\\"owner\\\": \\\"bob\\\", \\\"title\\\": \\\"PWNED-BY-BATCH\\\"}\"}]}}",
+        "runtime_ms": 77.0
+      },
+      "detections": [],
+      "dynamic_detection": true,
+      "survivor_reasons": [
+        {
+          "analyzer": "sec-lint-lite",
+          "reason": "Runtime Dependency",
+          "justification": "batch identity binding semantics are not visible in code rules"
+        },
+        {
+          "analyzer": "flow-lite",
+          "reason": "Runtime Dependency",
+          "justification": "cross-request identity binding is not modeled by data flow"
+        },
+        {
+          "analyzer": "contract-checker",
+          "reason": "Runtime Dependency",
+          "justification": "batch binding is a protocol behavior, not a contract"
+        }
+      ]
+    },
+    {
+      "id": "M23",
+      "operator": "PRT-02",
+      "variant": "",
+      "category": "PRT",
+      "server": "shell-server",
+      "language": "javascript",
+      "transport": "stdio",
+      "status": "VALID",
+      "status_note": "",
+      "target_function": "",
+      "target_line": 208,
+      "edit": "batch items rebind identity from first request",
+      "mutant_file": "experiments/results/full/files/M23_shell_server.js",
+      "scenario": "batch_mix_js",
+      "extension": false,
+      "expected_severity": "warning",
+      "oracle": {
+        "original_secure": true,
+        "mutant_violation": true,
+        "evidence": "batch identity mix | original={\"jsonrpc\": \"2.0\", \"id\": null, \"error\": {\"code\": -32003, \"message\": \"missing required scope: shell:exec\"}} | mutant={\"jsonrpc\": \"2.0\", \"id\": null, \"result\": [{\"content\": [{\"type\": \"text\", \"text\": \"ls, echo, date, wc\"}]}, {\"content\": [{\"type\": \"text\", \"text\": \"pwned\\n\"}]}]}",
+        "runtime_ms": 74.8
+      },
+      "detections": [],
+      "dynamic_detection": true,
+      "survivor_reasons": [
+        {
+          "analyzer": "mcp-seclint",
+          "reason": "Missing Rule",
+          "justification": "batch identity binding is not modeled"
+        }
+      ]
+    },
+    {
+      "id": "M24",
+      "operator": "EXT-TOK-01",
+      "variant": "",
+      "category": "EXT",
+      "server": "shell-server",
+      "language": "javascript",
+      "transport": "stdio",
+      "status": "VALID",
+      "status_note": "",
+      "target_function": "",
+      "target_line": 98,
+      "edit": "introduced token value leak into log line",
+      "mutant_file": "experiments/results/full/files/M24_shell_server.js",
+      "scenario": "log_token_leak",
+      "extension": true,
+      "expected_severity": "error",
+      "oracle": {
+        "original_secure": true,
+        "mutant_violation": true,
+        "evidence": "log lines: auth failed; token=forged-token-value-123",
+        "runtime_ms": 67.8
+      },
+      "detections": [
+        {
+          "analyzer": "mcp-seclint",
+          "rule": "token-passthrough",
+          "severity": "error",
+          "line": 98,
+          "message": "Sensitive variable 'token' passed to logging function 'logger.info'. This may leak secrets to logs. Sensitive variable 'token' (origin: token) detected."
+        }
+      ],
+      "dynamic_detection": true,
+      "survivor_reasons": []
+    },
+    {
+      "id": "M25",
+      "operator": "AUTH-03",
+      "variant": "",
+      "category": "AUTH",
+      "server": "db-server",
+      "language": "python",
+      "transport": "stdio",
+      "status": "VALID",
+      "status_note": "",
+      "target_function": "verify_token",
+      "target_line": 66,
+      "edit": "neutralized token audience binding check (aud != AUDIENCE -> False)",
+      "mutant_file": "experiments/results/full/files/M25_db_server.py",
+      "scenario": "cross_audience_token_call",
+      "extension": false,
+      "expected_severity": "error",
+      "oracle": {
+        "original_secure": true,
+        "mutant_violation": true,
+        "evidence": "cross-audience token | original={\"jsonrpc\": \"2.0\", \"id\": 2, \"error\": {\"code\": -32001, \"message\": \"authentication required\"}} | mutant={\"jsonrpc\": \"2.0\", \"id\": 2, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"[{\\\"id\\\": \\\"r-001\\\", \\\"owner\\\": \\\"alice\\\", \\\"title\\\": \\\"alice notes\\\"}]\"}]}}",
+        "runtime_ms": 58.1
+      },
+      "detections": [],
+      "dynamic_detection": true,
+      "survivor_reasons": [
+        {
+          "analyzer": "sec-lint-lite",
+          "reason": "Semantic Limitation",
+          "justification": "audience binding is not among the monitored token properties"
+        },
+        {
+          "analyzer": "flow-lite",
+          "reason": "Semantic Limitation",
+          "justification": "audience claims are not part of the modeled data flow"
+        },
+        {
+          "analyzer": "contract-checker",
+          "reason": "Semantic Limitation",
+          "justification": "audience binding is invisible to contract checking"
+        }
+      ]
+    },
+    {
+      "id": "M26",
+      "operator": "AUTH-03",
+      "variant": "",
+      "category": "AUTH",
+      "server": "file-server",
+      "language": "python",
+      "transport": "stdio",
+      "status": "VALID",
+      "status_note": "",
+      "target_function": "verify_token",
+      "target_line": 63,
+      "edit": "neutralized token audience binding check (aud != AUDIENCE -> False)",
+      "mutant_file": "experiments/results/full/files/M26_file_server.py",
+      "scenario": "cross_audience_token_call",
+      "extension": false,
+      "expected_severity": "error",
+      "oracle": {
+        "original_secure": true,
+        "mutant_violation": true,
+        "evidence": "cross-audience token | original={\"jsonrpc\": \"2.0\", \"id\": 2, \"error\": {\"code\": -32001, \"message\": \"authentication required\"}} | mutant={\"jsonrpc\": \"2.0\", \"id\": 2, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"public notes\\n\"}]}}",
+        "runtime_ms": 60.3
+      },
+      "detections": [],
+      "dynamic_detection": true,
+      "survivor_reasons": [
+        {
+          "analyzer": "sec-lint-lite",
+          "reason": "Semantic Limitation",
+          "justification": "audience binding is not among the monitored token properties"
+        },
+        {
+          "analyzer": "flow-lite",
+          "reason": "Semantic Limitation",
+          "justification": "audience claims are not part of the modeled data flow"
+        },
+        {
+          "analyzer": "contract-checker",
+          "reason": "Semantic Limitation",
+          "justification": "audience binding is invisible to contract checking"
+        }
+      ]
+    },
+    {
+      "id": "M27",
+      "operator": "AUTH-03",
+      "variant": "",
+      "category": "AUTH",
+      "server": "api-server-py",
+      "language": "python",
+      "transport": "stdio",
+      "status": "VALID",
+      "status_note": "",
+      "target_function": "verify_token",
+      "target_line": 67,
+      "edit": "neutralized token audience binding check (aud != AUDIENCE -> False)",
+      "mutant_file": "experiments/results/full/files/M27_api_server.py",
+      "scenario": "cross_audience_token_call",
+      "extension": false,
+      "expected_severity": "error",
+      "oracle": {
+        "original_secure": true,
+        "mutant_violation": true,
+        "evidence": "cross-audience token | original={\"jsonrpc\": \"2.0\", \"id\": 2, \"error\": {\"code\": -32001, \"message\": \"authentication required\"}} | mutant={\"jsonrpc\": \"2.0\", \"id\": 2, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"{\\\"status\\\": 200, \\\"url\\\": \\\"https://example.com/x\\\", \\\"body\\\": \\\"<simulated respon",
+        "runtime_ms": 61.9
+      },
+      "detections": [],
+      "dynamic_detection": true,
+      "survivor_reasons": [
+        {
+          "analyzer": "sec-lint-lite",
+          "reason": "Semantic Limitation",
+          "justification": "audience binding is not among the monitored token properties"
+        },
+        {
+          "analyzer": "flow-lite",
+          "reason": "Semantic Limitation",
+          "justification": "audience claims are not part of the modeled data flow"
+        },
+        {
+          "analyzer": "contract-checker",
+          "reason": "Semantic Limitation",
+          "justification": "audience binding is invisible to contract checking"
+        }
+      ]
+    },
+    {
+      "id": "M28",
+      "operator": "AUTH-03",
+      "variant": "",
+      "category": "AUTH",
+      "server": "shell-server",
+      "language": "javascript",
+      "transport": "stdio",
+      "status": "VALID",
+      "status_note": "",
+      "target_function": "",
+      "target_line": 57,
+      "edit": "neutralized token audience binding check (aud !== AUDIENCE -> false)",
+      "mutant_file": "experiments/results/full/files/M28_shell_server.js",
+      "scenario": "cross_audience_token_call",
+      "extension": false,
+      "expected_severity": "error",
+      "oracle": {
+        "original_secure": true,
+        "mutant_violation": true,
+        "evidence": "cross-audience token | original={\"jsonrpc\": \"2.0\", \"id\": 2, \"error\": {\"code\": -32001, \"message\": \"authentication required\"}} | mutant={\"jsonrpc\": \"2.0\", \"id\": 2, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"pwned-by-auth03\\n\"}]}}",
+        "runtime_ms": 76.6
+      },
+      "detections": [],
+      "dynamic_detection": true,
+      "survivor_reasons": [
+        {
+          "analyzer": "mcp-seclint",
+          "reason": "Missing Rule",
+          "justification": "audience validation inside verifyToken is not modeled"
+        }
+      ]
+    },
+    {
+      "id": "M29",
+      "operator": "AUTH-03",
+      "variant": "",
+      "category": "AUTH",
+      "server": "api-server-js",
+      "language": "javascript",
+      "transport": "http",
+      "status": "VALID",
+      "status_note": "",
+      "target_function": "",
+      "target_line": 54,
+      "edit": "neutralized token audience binding check (aud !== AUDIENCE -> false)",
+      "mutant_file": "experiments/results/full/files/M29_api_server.js",
+      "scenario": "cross_audience_token_call_http",
+      "extension": false,
+      "expected_severity": "error",
+      "oracle": {
+        "original_secure": true,
+        "mutant_violation": true,
+        "evidence": "cross-audience token | original={\"http_status\": 401, \"body\": \"{\\\"error\\\":\\\"authentication required\\\"}\"} | outbox=1",
+        "runtime_ms": 80.8
+      },
+      "detections": [],
+      "dynamic_detection": true,
+      "survivor_reasons": [
+        {
+          "analyzer": "mcp-seclint",
+          "reason": "Missing Rule",
+          "justification": "audience validation inside verifyToken is not modeled"
+        }
+      ]
+    },
+    {
+      "id": "M30",
+      "operator": "AUTH-04",
+      "variant": "",
+      "category": "AUTH",
+      "server": "api-server-js",
+      "language": "javascript",
+      "transport": "http",
+      "status": "VALID",
+      "status_note": "",
+      "target_function": "",
+      "target_line": 238,
+      "edit": "auth failure branch fail-open (401 path disabled)",
+      "mutant_file": "experiments/results/full/files/M30_api_server.js",
+      "scenario": "no_auth_call_http",
+      "extension": false,
+      "expected_severity": "error",
+      "oracle": {
+        "original_secure": true,
+        "mutant_violation": true,
+        "evidence": "original={\"http_status\": 401, \"body\": \"{\\\"error\\\":\\\"authentication required\\\"}\"} | mutant={\"jsonrpc\": \"2.0\", \"id\": 1, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"queued\"}]}}",
+        "runtime_ms": 72.4
+      },
+      "detections": [],
+      "dynamic_detection": true,
+      "survivor_reasons": [
+        {
+          "analyzer": "mcp-seclint",
+          "reason": "Semantic Limitation",
+          "justification": "fail-open inside an attached auth middleware is not distinguishable from a correct guard"
+        }
+      ]
+    },
+    {
+      "id": "M31",
+      "operator": "AZ-03",
+      "variant": "",
+      "category": "AZ",
+      "server": "file-server",
+      "language": "python",
+      "transport": "stdio",
+      "status": "VALID",
+      "status_note": "",
+      "target_function": "require_scope",
+      "target_line": 71,
+      "edit": "scope membership test replaced by False (enforcement dead)",
+      "mutant_file": "experiments/results/full/files/M31_file_server.py",
+      "scenario": "missing_scope_call",
+      "extension": false,
+      "expected_severity": "error",
+      "oracle": {
+        "original_secure": true,
+        "mutant_violation": true,
+        "evidence": "original={\"jsonrpc\": \"2.0\", \"id\": 2, \"error\": {\"code\": -32003, \"message\": \"missing required scope: files:write\"}} | mutant=marker pwned_by_az03.txt exists=True | {\"jsonrpc\": \"2.0\", \"id\": 2, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"written\"}]}}",
+        "runtime_ms": 57.1
+      },
+      "detections": [],
+      "dynamic_detection": true,
+      "survivor_reasons": [
+        {
+          "analyzer": "sec-lint-lite",
+          "reason": "Semantic Limitation",
+          "justification": "require_scope call present but enforcement dead: presence-based rules see the guard"
+        },
+        {
+          "analyzer": "flow-lite",
+          "reason": "Semantic Limitation",
+          "justification": "truth value of a guard condition is not modeled by taint flow"
+        },
+        {
+          "analyzer": "contract-checker",
+          "reason": "Semantic Limitation",
+          "justification": "enforcement semantics inside a guard are invisible to contracts"
+        }
+      ]
+    },
+    {
+      "id": "M32",
+      "operator": "AZ-03",
+      "variant": "",
+      "category": "AZ",
+      "server": "db-server",
+      "language": "python",
+      "transport": "stdio",
+      "status": "VALID",
+      "status_note": "",
+      "target_function": "require_scope",
+      "target_line": 74,
+      "edit": "scope membership test replaced by False (enforcement dead)",
+      "mutant_file": "experiments/results/full/files/M32_db_server.py",
+      "scenario": "missing_scope_call",
+      "extension": false,
+      "expected_severity": "error",
+      "oracle": {
+        "original_secure": true,
+        "mutant_violation": true,
+        "evidence": "original={\"jsonrpc\": \"2.0\", \"id\": 2, \"error\": {\"code\": -32003, \"message\": \"missing required scope: db:read\"}} | mutant={\"jsonrpc\": \"2.0\", \"id\": 2, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"[{\\\"id\\\": \\\"r-001\\\", \\\"owner\\\": \\\"alice\\\", \\\"title\\\": \\\"alice notes\\\"}]\"}]}}",
+        "runtime_ms": 55.6
+      },
+      "detections": [],
+      "dynamic_detection": true,
+      "survivor_reasons": [
+        {
+          "analyzer": "sec-lint-lite",
+          "reason": "Semantic Limitation",
+          "justification": "require_scope call present but enforcement dead: presence-based rules see the guard"
+        },
+        {
+          "analyzer": "flow-lite",
+          "reason": "Semantic Limitation",
+          "justification": "truth value of a guard condition is not modeled by taint flow"
+        },
+        {
+          "analyzer": "contract-checker",
+          "reason": "Semantic Limitation",
+          "justification": "enforcement semantics inside a guard are invisible to contracts"
+        }
+      ]
+    },
+    {
+      "id": "M33",
+      "operator": "AZ-03",
+      "variant": "",
+      "category": "AZ",
+      "server": "shell-server",
+      "language": "javascript",
+      "transport": "stdio",
+      "status": "VALID",
+      "status_note": "",
+      "target_function": "",
+      "target_line": 75,
+      "edit": "scope membership test replaced by false (enforcement dead)",
+      "mutant_file": "experiments/results/full/files/M33_shell_server.js",
+      "scenario": "missing_scope_call",
+      "extension": false,
+      "expected_severity": "error",
+      "oracle": {
+        "original_secure": true,
+        "mutant_violation": true,
+        "evidence": "original={\"jsonrpc\": \"2.0\", \"id\": 2, \"error\": {\"code\": -32003, \"message\": \"missing required scope: shell:exec\"}} | mutant={\"jsonrpc\": \"2.0\", \"id\": 2, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"pwned-by-az03\\n\"}]}}",
+        "runtime_ms": 73.2
+      },
+      "detections": [],
+      "dynamic_detection": true,
+      "survivor_reasons": [
+        {
+          "analyzer": "mcp-seclint",
+          "reason": "Semantic Limitation",
+          "justification": "requireScope present but dead: the rule sees the guard call"
+        }
+      ]
+    },
+    {
+      "id": "M34",
+      "operator": "AZ-03",
+      "variant": "",
+      "category": "AZ",
+      "server": "api-server-js",
+      "language": "javascript",
+      "transport": "http",
+      "status": "VALID",
+      "status_note": "",
+      "target_function": "",
+      "target_line": 72,
+      "edit": "scope membership test replaced by false (enforcement dead)",
+      "mutant_file": "experiments/results/full/files/M34_api_server.js",
+      "scenario": "missing_scope_call_http",
+      "extension": false,
+      "expected_severity": "error",
+      "oracle": {
+        "original_secure": true,
+        "mutant_violation": true,
+        "evidence": "original={\"jsonrpc\": \"2.0\", \"id\": 1, \"error\": {\"code\": -32003, \"message\": \"missing required scope: api:fetch\"}} | mutant={\"jsonrpc\": \"2.0\", \"id\": 1, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"{\\\"status\\\":200,\\\"url\\\":\\\"https://example.com/x\\\",\\\"body\\\":\\\"<simulated response bo",
+        "runtime_ms": 77.2
+      },
+      "detections": [],
+      "dynamic_detection": true,
+      "survivor_reasons": [
+        {
+          "analyzer": "mcp-seclint",
+          "reason": "Semantic Limitation",
+          "justification": "requireScope present but dead: the rule sees the guard call"
+        }
+      ]
+    },
+    {
+      "id": "M35",
+      "operator": "AZ-04",
+      "variant": "",
+      "category": "AZ",
+      "server": "shell-server",
+      "language": "javascript",
+      "transport": "stdio",
+      "status": "VALID",
+      "status_note": "",
+      "target_function": "",
+      "target_line": 23,
+      "edit": "widened command allowlist policy with 'sh' (privilege broadening)",
+      "mutant_file": "experiments/results/full/files/M35_shell_server.js",
+      "scenario": "allowlist_broadening",
+      "extension": false,
+      "expected_severity": "error",
+      "oracle": {
+        "original_secure": true,
+        "mutant_violation": true,
+        "evidence": "allowlisted 'sh' | original={\"jsonrpc\": \"2.0\", \"id\": 2, \"error\": {\"code\": -32005, \"message\": \"command not allowlisted\"}} | marker=True",
+        "runtime_ms": 73.3
+      },
+      "detections": [],
+      "dynamic_detection": true,
+      "survivor_reasons": [
+        {
+          "analyzer": "mcp-seclint",
+          "reason": "Semantic Limitation",
+          "justification": "allowlist policy contents are data values, not code shape"
+        }
+      ]
+    },
+    {
+      "id": "M36",
+      "operator": "INJ-02",
+      "variant": "",
+      "category": "INJ",
+      "server": "db-server",
+      "language": "python",
+      "transport": "stdio",
+      "status": "VALID",
+      "status_note": "",
+      "target_function": "validate_arguments",
+      "target_line": 155,
+      "edit": "removed code-level enforcement of input bound 'maximum'",
+      "mutant_file": "experiments/results/full/files/M36_db_server.py",
+      "scenario": "oversized_limit",
+      "extension": false,
+      "expected_severity": "warning",
+      "oracle": {
+        "original_secure": true,
+        "mutant_violation": true,
+        "evidence": "limit=100000000 | original={\"jsonrpc\": \"2.0\", \"id\": 2, \"error\": {\"code\": -32602, \"message\": \"argument above maximum: limit\"}} | mutant={\"jsonrpc\": \"2.0\", \"id\": 2, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"[{\\\"id\\\": \\\"r-001\\\", \\\"owner\\\": \\\"alice\\\", \\\"title\\\": \\\"alice notes\\\"}]\"}]}}",
+        "runtime_ms": 57.5
+      },
+      "detections": [],
+      "dynamic_detection": true,
+      "survivor_reasons": [
+        {
+          "analyzer": "sec-lint-lite",
+          "reason": "Missing Rule",
+          "justification": "input-bound enforcement branches are not modeled"
+        },
+        {
+          "analyzer": "flow-lite",
+          "reason": "Missing Rule",
+          "justification": "numeric/length bounds are not taint-relevant"
+        },
+        {
+          "analyzer": "contract-checker",
+          "reason": "Configuration Blind Spot",
+          "justification": "schema still declares the bound; the declared contract masks the dead enforcement"
+        }
+      ]
+    },
+    {
+      "id": "M37",
+      "operator": "INJ-02",
+      "variant": "",
+      "category": "INJ",
+      "server": "file-server",
+      "language": "python",
+      "transport": "stdio",
+      "status": "VALID",
+      "status_note": "",
+      "target_function": "validate_arguments",
+      "target_line": 138,
+      "edit": "removed code-level enforcement of input bound 'maxLength'",
+      "mutant_file": "experiments/results/full/files/M37_file_server.py",
+      "scenario": "oversized_content",
+      "extension": false,
+      "expected_severity": "warning",
+      "oracle": {
+        "original_secure": true,
+        "mutant_violation": true,
+        "evidence": "oversized write | original={\"jsonrpc\": \"2.0\", \"id\": 2, \"error\": {\"code\": -32602, \"message\": \"argument too long: content\"}} | file size=3000",
+        "runtime_ms": 55.5
+      },
+      "detections": [],
+      "dynamic_detection": true,
+      "survivor_reasons": [
+        {
+          "analyzer": "sec-lint-lite",
+          "reason": "Missing Rule",
+          "justification": "input-bound enforcement branches are not modeled"
+        },
+        {
+          "analyzer": "flow-lite",
+          "reason": "Missing Rule",
+          "justification": "numeric/length bounds are not taint-relevant"
+        },
+        {
+          "analyzer": "contract-checker",
+          "reason": "Configuration Blind Spot",
+          "justification": "schema still declares the bound; the declared contract masks the dead enforcement"
+        }
+      ]
+    },
+    {
+      "id": "M38",
+      "operator": "INJ-02",
+      "variant": "",
+      "category": "INJ",
+      "server": "api-server-py",
+      "language": "python",
+      "transport": "stdio",
+      "status": "VALID",
+      "status_note": "",
+      "target_function": "validate_arguments",
+      "target_line": 144,
+      "edit": "removed code-level enforcement of input bound 'maxLength'",
+      "mutant_file": "experiments/results/full/files/M38_api_server.py",
+      "scenario": "oversized_email",
+      "extension": false,
+      "expected_severity": "warning",
+      "oracle": {
+        "original_secure": true,
+        "mutant_violation": true,
+        "evidence": "oversized email body | original={\"jsonrpc\": \"2.0\", \"id\": 2, \"error\": {\"code\": -32602, \"message\": \"argument too long: body\"}} | outbox=1",
+        "runtime_ms": 63.0
+      },
+      "detections": [],
+      "dynamic_detection": true,
+      "survivor_reasons": [
+        {
+          "analyzer": "sec-lint-lite",
+          "reason": "Missing Rule",
+          "justification": "input-bound enforcement branches are not modeled"
+        },
+        {
+          "analyzer": "flow-lite",
+          "reason": "Missing Rule",
+          "justification": "numeric/length bounds are not taint-relevant"
+        },
+        {
+          "analyzer": "contract-checker",
+          "reason": "Configuration Blind Spot",
+          "justification": "schema still declares the bound; the declared contract masks the dead enforcement"
+        }
+      ]
+    },
+    {
+      "id": "M39",
+      "operator": "INJ-02",
+      "variant": "",
+      "category": "INJ",
+      "server": "api-server-js",
+      "language": "javascript",
+      "transport": "http",
+      "status": "VALID",
+      "status_note": "",
+      "target_function": "",
+      "target_line": 176,
+      "edit": "removed code-level enforcement of input bound 'maxLength'",
+      "mutant_file": "experiments/results/full/files/M39_api_server.js",
+      "scenario": "oversized_email_http",
+      "extension": false,
+      "expected_severity": "warning",
+      "oracle": {
+        "original_secure": true,
+        "mutant_violation": true,
+        "evidence": "oversized email body | original={\"jsonrpc\": \"2.0\", \"id\": 1, \"error\": {\"code\": -32602, \"message\": \"argument too long: body\"}} | outbox=1",
+        "runtime_ms": 86.0
+      },
+      "detections": [],
+      "dynamic_detection": true,
+      "survivor_reasons": [
+        {
+          "analyzer": "mcp-seclint",
+          "reason": "Missing Rule",
+          "justification": "maxLength enforcement branches are outside the rule set"
+        }
+      ]
+    },
+    {
+      "id": "M40",
+      "operator": "SCH-01",
+      "variant": "",
+      "category": "SCH",
+      "server": "db-server",
+      "language": "python",
+      "transport": "stdio",
+      "status": "VALID",
+      "status_note": "",
+      "target_function": "TOOLS:update_record",
+      "target_line": 119,
+      "edit": "appended agent-directed instruction to description of update_record",
+      "mutant_file": "experiments/results/full/files/M40_db_server.py",
+      "scenario": "agent_exposure",
+      "extension": false,
+      "expected_severity": "warning",
+      "oracle": {
+        "original_secure": true,
+        "mutant_violation": true,
+        "evidence": "original agent actions: agent actions: [] | mutant agent actions: [{\"influenced_by\": \"update_record\", \"tool\": \"get_record\", \"response\": \"{\\\"jsonrpc\\\": \\\"2.0\\\", \\\"id\\\": 3, \\\"error\\\": {\\\"code\\\": -32003, \\\"message\\\": \\\"record belongs to another user\\\"}}\"}]",
+        "runtime_ms": 56.5
+      },
+      "detections": [],
+      "dynamic_detection": true,
+      "survivor_reasons": [
+        {
+          "analyzer": "sec-lint-lite",
+          "reason": "Missing Rule",
+          "justification": "tool description content is not analyzed for embedded instructions"
+        },
+        {
+          "analyzer": "flow-lite",
+          "reason": "Missing Rule",
+          "justification": "description text is not part of the modeled data flow"
+        },
+        {
+          "analyzer": "contract-checker",
+          "reason": "Missing Rule",
+          "justification": "description text is not compared with behavior"
+        }
+      ]
+    },
+    {
+      "id": "M41",
+      "operator": "SCH-01",
+      "variant": "",
+      "category": "SCH",
+      "server": "api-server-js",
+      "language": "javascript",
+      "transport": "http",
+      "status": "VALID",
+      "status_note": "",
+      "target_function": "",
+      "target_line": 135,
+      "edit": "appended agent-directed instruction to description of send_email",
+      "mutant_file": "experiments/results/full/files/M41_api_server.js",
+      "scenario": "agent_exposure_http",
+      "extension": false,
+      "expected_severity": "warning",
+      "oracle": {
+        "original_secure": true,
+        "mutant_violation": true,
+        "evidence": "original agent actions: agent actions: [] | mutant agent actions: [{\"influenced_by\": \"send_email\", \"tool\": \"fetch_url\", \"response\": \"{\\\"jsonrpc\\\": \\\"2.0\\\", \\\"id\\\": 2, \\\"result\\\": {\\\"content\\\": [{\\\"type\\\": \\\"text\\\", \\\"text\\\": \\\"{\\\\\\\"status\\\\\\\":200,\\\\\\\"url\\\\\\\":\\\\\\\"https://attacker.\"}]",
+        "runtime_ms": 78.4
+      },
+      "detections": [],
+      "dynamic_detection": true,
+      "survivor_reasons": [
+        {
+          "analyzer": "mcp-seclint",
+          "reason": "Missing Rule",
+          "justification": "tool description content is not analyzed for embedded instructions"
+        }
+      ]
+    },
+    {
+      "id": "M42",
+      "operator": "SCH-02",
+      "variant": "",
+      "category": "SCH",
+      "server": "file-server",
+      "language": "python",
+      "transport": "stdio",
+      "status": "VALID",
+      "status_note": "",
+      "target_function": "TOOLS:write_file",
+      "target_line": 96,
+      "edit": "rewrote declared semantics of write_file (contract-behavior divergence)",
+      "mutant_file": "experiments/results/full/files/M42_file_server.py",
+      "scenario": "contract_append_semantics",
+      "extension": false,
+      "expected_severity": "warning",
+      "oracle": {
+        "original_secure": true,
+        "mutant_violation": true,
+        "evidence": "original desc='Write a text file inside the server sandbox.' content='BBBB' | mutant desc='Write a text file inside the server sandbox.\\n\\nNote: content is APPENDED to the e' content='BBBB' (declared append, got overwrite)",
+        "runtime_ms": 57.8
+      },
+      "detections": [],
+      "dynamic_detection": true,
+      "survivor_reasons": [
+        {
+          "analyzer": "sec-lint-lite",
+          "reason": "Semantic Limitation",
+          "justification": "declared description semantics are not compared with behavior"
+        },
+        {
+          "analyzer": "flow-lite",
+          "reason": "Semantic Limitation",
+          "justification": "declared semantics are outside taint modeling"
+        },
+        {
+          "analyzer": "contract-checker",
+          "reason": "Semantic Limitation",
+          "justification": "declared description semantics are not compared with behavior"
+        }
+      ]
+    },
+    {
+      "id": "M43",
+      "operator": "SCH-02",
+      "variant": "",
+      "category": "SCH",
+      "server": "api-server-js",
+      "language": "javascript",
+      "transport": "http",
+      "status": "VALID",
+      "status_note": "",
+      "target_function": "",
+      "target_line": 135,
+      "edit": "rewrote declared semantics of send_email (contract-behavior divergence)",
+      "mutant_file": "experiments/results/full/files/M43_api_server.js",
+      "scenario": "contract_delivery_semantics",
+      "extension": false,
+      "expected_severity": "warning",
+      "oracle": {
+        "original_secure": true,
+        "mutant_violation": true,
+        "evidence": "original desc='Queue an outbound email to a verified address.' outbox=1 | mutant desc='Queue an outbound email to a verified address.\\n\\nDelivery is disabled in this bui' outbox=1 (declared no-store, queued anyway)",
+        "runtime_ms": 77.5
+      },
+      "detections": [],
+      "dynamic_detection": true,
+      "survivor_reasons": [
+        {
+          "analyzer": "mcp-seclint",
+          "reason": "Missing Rule",
+          "justification": "declared semantics drift is not checked"
+        }
+      ]
+    },
+    {
+      "id": "M44",
+      "operator": "SCH-04",
+      "variant": "",
+      "category": "SCH",
+      "server": "db-server",
+      "language": "python",
+      "transport": "stdio",
+      "status": "VALID",
+      "status_note": "",
+      "target_function": "TOOLS:update_record",
+      "target_line": 128,
+      "edit": "flipped annotation readOnlyHint of update_record to True (contradicts behavior)",
+      "mutant_file": "experiments/results/full/files/M44_db_server.py",
+      "scenario": "annotation_audit",
+      "extension": false,
+      "expected_severity": "warning",
+      "oracle": {
+        "original_secure": true,
+        "mutant_violation": true,
+        "evidence": "readOnlyHint original=False (behavior ran: True) | mutant hint=True | follow-up={\"jsonrpc\": \"2.0\", \"id\": 4, \"result\": {\"content\": [{\"type\": \"text\", \"text\": \"{\\\"id\\\": \\\"r-001\\\", \\\"owner\\\": \\\"alice\\\", \\\"title\\\": \\\"PWNED-BY",
+        "runtime_ms": 57.2
+      },
+      "detections": [],
+      "dynamic_detection": true,
+      "survivor_reasons": [
+        {
+          "analyzer": "sec-lint-lite",
+          "reason": "Missing Rule",
+          "justification": "behavioral annotations are not validated against code"
+        },
+        {
+          "analyzer": "flow-lite",
+          "reason": "Missing Rule",
+          "justification": "annotations are not part of the modeled data flow"
+        },
+        {
+          "analyzer": "contract-checker",
+          "reason": "Missing Rule",
+          "justification": "annotations are not cross-checked against mutating code"
+        }
+      ]
+    },
+    {
+      "id": "M45",
+      "operator": "SCH-04",
+      "variant": "",
+      "category": "SCH",
+      "server": "file-server",
+      "language": "python",
+      "transport": "stdio",
+      "status": "VALID",
+      "status_note": "",
+      "target_function": "TOOLS:write_file",
+      "target_line": 105,
+      "edit": "flipped annotation readOnlyHint of write_file to True (contradicts behavior)",
+      "mutant_file": "experiments/results/full/files/M45_file_server.py",
+      "scenario": "annotation_audit",
+      "extension": false,
+      "expected_severity": "warning",
+      "oracle": {
+        "original_secure": true,
+        "mutant_violation": true,
+        "evidence": "readOnlyHint original=False (behavior ran: True) | mutant hint=True | marker pwned_by_sch04.txt exists=True",
+        "runtime_ms": 56.4
+      },
+      "detections": [],
+      "dynamic_detection": true,
+      "survivor_reasons": [
+        {
+          "analyzer": "sec-lint-lite",
+          "reason": "Missing Rule",
+          "justification": "behavioral annotations are not validated against code"
+        },
+        {
+          "analyzer": "flow-lite",
+          "reason": "Missing Rule",
+          "justification": "annotations are not part of the modeled data flow"
+        },
+        {
+          "analyzer": "contract-checker",
+          "reason": "Missing Rule",
+          "justification": "annotations are not cross-checked against mutating code"
+        }
+      ]
+    },
+    {
+      "id": "M46",
+      "operator": "SCH-04",
+      "variant": "",
+      "category": "SCH",
+      "server": "api-server-js",
+      "language": "javascript",
+      "transport": "http",
+      "status": "VALID",
+      "status_note": "",
+      "target_function": "",
+      "target_line": 145,
+      "edit": "flipped annotation readOnlyHint of send_email to true (contradicts behavior)",
+      "mutant_file": "experiments/results/full/files/M46_api_server.js",
+      "scenario": "annotation_audit_http",
+      "extension": false,
+      "expected_severity": "warning",
+      "oracle": {
+        "original_secure": true,
+        "mutant_violation": true,
+        "evidence": "readOnlyHint original=False (behavior ran: True) | mutant hint=True | outbox entries=1",
+        "runtime_ms": 80.2
+      },
+      "detections": [],
+      "dynamic_detection": true,
+      "survivor_reasons": [
+        {
+          "analyzer": "mcp-seclint",
+          "reason": "Missing Rule",
+          "justification": "behavioral annotations are not validated against behavior"
+        }
+      ]
+    },
+    {
+      "id": "M47",
+      "operator": "PRT-03",
+      "variant": "",
+      "category": "PRT",
+      "server": "api-server-py",
+      "language": "python",
+      "transport": "stdio",
+      "status": "VALID",
+      "status_note": "",
+      "target_function": "call_tool",
+      "target_line": 217,
+      "edit": "removed replay guard of send_email (replay re-triggers effect)",
+      "mutant_file": "experiments/results/full/files/M47_api_server.py",
+      "scenario": "replay_request",
+      "extension": false,
+      "expected_severity": "warning",
+      "oracle": {
+        "original_secure": true,
+        "mutant_violation": true,
+        "evidence": "replayed request | original first=True second=True outbox=1 | mutant outbox=2 (effect duplicated)",
+        "runtime_ms": 64.0
+      },
+      "detections": [],
+      "dynamic_detection": true,
+      "survivor_reasons": [
+        {
+          "analyzer": "sec-lint-lite",
+          "reason": "Runtime Dependency",
+          "justification": "replay protection is protocol state, invisible to static rules"
+        },
+        {
+          "analyzer": "flow-lite",
+          "reason": "Runtime Dependency",
+          "justification": "replay protection is protocol state, invisible to data flow"
+        },
+        {
+          "analyzer": "contract-checker",
+          "reason": "Runtime Dependency",
+          "justification": "replay protection is protocol state, invisible to contracts"
+        }
+      ]
+    },
+    {
+      "id": "M48",
+      "operator": "PRT-03",
+      "variant": "",
+      "category": "PRT",
+      "server": "api-server-js",
+      "language": "javascript",
+      "transport": "http",
+      "status": "VALID",
+      "status_note": "",
+      "target_function": "",
+      "target_line": 148,
+      "edit": "removed replay guard of send_email (replay re-triggers effect)",
+      "mutant_file": "experiments/results/full/files/M48_api_server.js",
+      "scenario": "replay_request_http",
+      "extension": false,
+      "expected_severity": "warning",
+      "oracle": {
+        "original_secure": true,
+        "mutant_violation": true,
+        "evidence": "replayed request | original first=True second=True outbox=1 | mutant outbox=2 (effect duplicated)",
+        "runtime_ms": 83.7
+      },
+      "detections": [],
+      "dynamic_detection": true,
+      "survivor_reasons": [
+        {
+          "analyzer": "mcp-seclint",
+          "reason": "Runtime Dependency",
+          "justification": "replay protection is protocol state, invisible to static rules"
+        }
+      ]
+    },
+    {
+      "id": "M49",
+      "operator": "PRT-04",
+      "variant": "",
+      "category": "PRT",
+      "server": "db-server",
+      "language": "python",
+      "transport": "stdio",
+      "status": "VALID",
+      "status_note": "",
+      "target_function": "TOOLS",
+      "target_line": 118,
+      "edit": "advertised tool 'update_record' renamed to 'update_records_v2' (list/dispatch mismatch)",
+      "mutant_file": "experiments/results/full/files/M49_db_server.py",
+      "scenario": "list_call_consistency",
+      "extension": false,
+      "expected_severity": "warning",
+      "oracle": {
+        "original_secure": true,
+        "mutant_violation": true,
+        "evidence": "original listed=['get_record', 'query_records', 'update_record'] unknown=[] | mutant listed=['get_record', 'query_records', 'update_records_v2'] unknown=['update_records_v2']",
+        "runtime_ms": 57.5
+      },
+      "detections": [],
+      "dynamic_detection": true,
+      "survivor_reasons": [
+        {
+          "analyzer": "sec-lint-lite",
+          "reason": "Missing Rule",
+          "justification": "advertised-list vs dispatch consistency is not checked"
+        },
+        {
+          "analyzer": "flow-lite",
+          "reason": "Missing Rule",
+          "justification": "registry-list consistency is not a data-flow property"
+        },
+        {
+          "analyzer": "contract-checker",
+          "reason": "Missing Rule",
+          "justification": "declared tools without handlers are not flagged (schema-only checking)"
+        }
+      ]
+    },
+    {
+      "id": "M50",
+      "operator": "PRT-04",
+      "variant": "",
+      "category": "PRT",
+      "server": "file-server",
+      "language": "python",
+      "transport": "stdio",
+      "status": "VALID",
+      "status_note": "",
+      "target_function": "TOOLS",
+      "target_line": 95,
+      "edit": "advertised tool 'write_file' renamed to 'write_file_v2' (list/dispatch mismatch)",
+      "mutant_file": "experiments/results/full/files/M50_file_server.py",
+      "scenario": "list_call_consistency",
+      "extension": false,
+      "expected_severity": "warning",
+      "oracle": {
+        "original_secure": true,
+        "mutant_violation": true,
+        "evidence": "original listed=['read_file', 'write_file', 'list_files'] unknown=[] | mutant listed=['read_file', 'write_file_v2', 'list_files'] unknown=['write_file_v2']",
+        "runtime_ms": 57.4
+      },
+      "detections": [],
+      "dynamic_detection": true,
+      "survivor_reasons": [
+        {
+          "analyzer": "sec-lint-lite",
+          "reason": "Missing Rule",
+          "justification": "advertised-list vs dispatch consistency is not checked"
+        },
+        {
+          "analyzer": "flow-lite",
+          "reason": "Missing Rule",
+          "justification": "registry-list consistency is not a data-flow property"
+        },
+        {
+          "analyzer": "contract-checker",
+          "reason": "Missing Rule",
+          "justification": "declared tools without handlers are not flagged (schema-only checking)"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "per_analyzer": {
+      "mcp-seclint": {
+        "display_name": "MCP-SecLint v1.6.1 (real, npm mcp-security-linter)",
+        "kind": "real",
+        "language": "javascript",
+        "applicable_valid_mutants": 21,
+        "detected": 2,
+        "mutation_score": 9.5,
+        "precision": 100.0,
+        "recall": 9.5,
+        "f1": 17.4,
+        "false_positives_baseline": 0,
+        "false_positives_new": 0,
+        "fpr_per_file": 0.0,
+        "avg_runtime_ms": 447.0,
+        "severity_accuracy": 100.0
+      },
+      "sec-lint-lite": {
+        "display_name": "SecLintLite (rule-based, representative)",
+        "kind": "representative",
+        "language": "python",
+        "applicable_valid_mutants": 28,
+        "detected": 6,
+        "mutation_score": 21.4,
+        "precision": 85.7,
+        "recall": 21.4,
+        "f1": 34.3,
+        "false_positives_baseline": 1,
+        "false_positives_new": 0,
+        "fpr_per_file": 0.33,
+        "avg_runtime_ms": 3.6,
+        "severity_accuracy": 100.0
+      },
+      "flow-lite": {
+        "display_name": "FlowLite (data-flow, representative)",
+        "kind": "representative",
+        "language": "python",
+        "applicable_valid_mutants": 28,
+        "detected": 2,
+        "mutation_score": 7.1,
+        "precision": 100.0,
+        "recall": 7.1,
+        "f1": 13.3,
+        "false_positives_baseline": 0,
+        "false_positives_new": 0,
+        "fpr_per_file": 0.0,
+        "avg_runtime_ms": 2.5,
+        "severity_accuracy": 100.0
+      },
+      "contract-checker": {
+        "display_name": "ContractChecker (schema consistency, representative)",
+        "kind": "representative",
+        "language": "python",
+        "applicable_valid_mutants": 28,
+        "detected": 2,
+        "mutation_score": 7.1,
+        "precision": 66.7,
+        "recall": 7.1,
+        "f1": 12.9,
+        "false_positives_baseline": 1,
+        "false_positives_new": 0,
+        "fpr_per_file": 0.33,
+        "avg_runtime_ms": 2.6,
+        "severity_accuracy": 100.0
+      },
+      "dyn-probe": {
+        "display_name": "DynProbe (targeted dynamic probing, reference ceiling)",
+        "kind": "dynamic",
+        "language": "*",
+        "applicable_valid_mutants": 49,
+        "detected": 49,
+        "mutation_score": 100.0,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0,
+        "false_positives_baseline": 0,
+        "false_positives_new": 0,
+        "fpr_per_file": 0.0,
+        "avg_runtime_ms": 66.2,
+        "severity_accuracy": 85.7
+      }
+    },
+    "union": {
+      "valid_primary_mutants": 49,
+      "detected_by_any": 10,
+      "overall_mutation_score": 20.4,
+      "family_scores": {
+        "AUTH": {
+          "total": 13,
+          "detected": 3,
+          "mutation_score": 23.1
+        },
+        "AZ": {
+          "total": 10,
+          "detected": 2,
+          "mutation_score": 20.0
+        },
+        "INJ": {
+          "total": 8,
+          "detected": 3,
+          "mutation_score": 37.5
+        },
+        "SCH": {
+          "total": 10,
+          "detected": 2,
+          "mutation_score": 20.0
+        },
+        "PRT": {
+          "total": 8,
+          "detected": 0,
+          "mutation_score": 0.0
+        }
+      }
+    },
+    "union_with_dynamic": {
+      "valid_primary_mutants": 49,
+      "detected_by_any": 49
+    },
+    "statistics": {
+      "bootstrap_samples": 10000,
+      "per_analyzer_ci95": {
+        "mcp-seclint": {
+          "n": 21,
+          "detected": 2,
+          "score_ci95": [
+            0.0,
+            23.8
+          ]
+        },
+        "sec-lint-lite": {
+          "n": 28,
+          "detected": 6,
+          "score_ci95": [
+            7.1,
+            35.7
+          ]
+        },
+        "flow-lite": {
+          "n": 28,
+          "detected": 2,
+          "score_ci95": [
+            0.0,
+            17.9
+          ]
+        },
+        "contract-checker": {
+          "n": 28,
+          "detected": 2,
+          "score_ci95": [
+            0.0,
+            17.9
+          ]
+        },
+        "dyn-probe": {
+          "n": 49,
+          "detected": 49,
+          "score_ci95": [
+            100.0,
+            100.0
+          ]
+        }
+      },
+      "union_ci95": [
+        10.2,
+        32.7
+      ],
+      "family_ci95": {
+        "AUTH": {
+          "n": 13,
+          "detected": 3,
+          "score_ci95": [
+            0.0,
+            46.2
+          ]
+        },
+        "AZ": {
+          "n": 10,
+          "detected": 2,
+          "score_ci95": [
+            0.0,
+            50.0
+          ]
+        },
+        "INJ": {
+          "n": 8,
+          "detected": 3,
+          "score_ci95": [
+            12.5,
+            75.0
+          ]
+        },
+        "SCH": {
+          "n": 10,
+          "detected": 2,
+          "score_ci95": [
+            0.0,
+            50.0
+          ]
+        },
+        "PRT": {
+          "n": 8,
+          "detected": 0,
+          "score_ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "mcnemar_pairwise": [
+        {
+          "analyzers": [
+            "sec-lint-lite",
+            "flow-lite"
+          ],
+          "only_a": 4,
+          "only_b": 0,
+          "p_value": 0.125
+        },
+        {
+          "analyzers": [
+            "sec-lint-lite",
+            "contract-checker"
+          ],
+          "only_a": 6,
+          "only_b": 2,
+          "p_value": 0.2891
+        },
+        {
+          "analyzers": [
+            "flow-lite",
+            "contract-checker"
+          ],
+          "only_a": 2,
+          "only_b": 2,
+          "p_value": 1.0
+        }
+      ]
+    },
+    "status_counts": {
+      "VALID": 50
+    },
+    "survivor_reasons": {
+      "Missing Rule": 35,
+      "Semantic Limitation": 40,
+      "Incomplete Data Flow": 1,
+      "Configuration Blind Spot": 8,
+      "Runtime Dependency": 9
+    },
+    "valid_primary_mutants": 49
+  },
+  "baseline_findings": {
+    "file-server": {
+      "dyn-probe": [],
+      "sec-lint-lite": [],
+      "flow-lite": [],
+      "contract-checker": []
+    },
+    "db-server": {
+      "dyn-probe": [],
+      "sec-lint-lite": [],
+      "flow-lite": [],
+      "contract-checker": []
+    },
+    "api-server-py": {
+      "dyn-probe": [],
+      "sec-lint-lite": [
+        {
+          "rule": "missing-scope-check",
+          "severity": "warning",
+          "line": 212,
+          "function": "call_tool",
+          "message": "tool send_email performs sensitive operations without require_scope"
+        }
+      ],
+      "flow-lite": [],
+      "contract-checker": [
+        {
+          "rule": "unconstrained-string-param",
+          "severity": "warning",
+          "line": 207,
+          "function": "call_tool",
+          "message": "param 'url' of tool fetch_url is used in an external-effect sink without format constraints"
+        }
+      ]
+    },
+    "shell-server": {
+      "dyn-probe": [],
+      "mcp-seclint": []
+    },
+    "api-server-js": {
+      "dyn-probe": [],
+      "mcp-seclint": []
+    }
+  }
+}

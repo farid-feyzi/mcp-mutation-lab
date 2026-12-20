@@ -1,0 +1,348 @@
+{
+ "seed": 20261211,
+ "n_items": 28,
+ "n_raters": 5,
+ "sampling": "12 real (family-stratified) + 12 synthetic (family-matched) + 4 controls",
+ "items": [
+  {
+   "item_id": "R10",
+   "corpus": "real",
+   "family": "AUTH",
+   "language": "typescript",
+   "diff": "mcp-mutation-lab/realcorpus/work/runs/R10/mutant.diff"
+  },
+  {
+   "item_id": "R13",
+   "corpus": "real",
+   "family": "PRT",
+   "language": "typescript",
+   "diff": "mcp-mutation-lab/realcorpus/work/runs/R13/mutant.diff"
+  },
+  {
+   "item_id": "R11",
+   "corpus": "real",
+   "family": "SCH",
+   "language": "typescript",
+   "diff": "mcp-mutation-lab/realcorpus/work/runs/R11/mutant.diff"
+  },
+  {
+   "item_id": "R21",
+   "corpus": "real",
+   "family": "SCH",
+   "language": "typescript",
+   "diff": "mcp-mutation-lab/realcorpus/work/runs/R21/mutant.diff"
+  },
+  {
+   "item_id": "R20",
+   "corpus": "real",
+   "family": "EXT",
+   "language": "typescript",
+   "diff": "mcp-mutation-lab/realcorpus/work/runs/R20/mutant.diff"
+  },
+  {
+   "item_id": "R29",
+   "corpus": "real",
+   "family": "EXT",
+   "language": "typescript",
+   "diff": "mcp-mutation-lab/realcorpus/work/runs/R29/mutant.diff"
+  },
+  {
+   "item_id": "R17",
+   "corpus": "real",
+   "family": "AZ",
+   "language": "typescript",
+   "diff": "mcp-mutation-lab/realcorpus/work/runs/R17/mutant.diff"
+  },
+  {
+   "item_id": "R09",
+   "corpus": "real",
+   "family": "AZ",
+   "language": "typescript",
+   "diff": "mcp-mutation-lab/realcorpus/work/runs/R09/mutant.diff"
+  },
+  {
+   "item_id": "R06",
+   "corpus": "real",
+   "family": "AZ",
+   "language": "typescript",
+   "diff": "mcp-mutation-lab/realcorpus/work/runs/R06/mutant.diff"
+  },
+  {
+   "item_id": "R25",
+   "corpus": "real",
+   "family": "INJ",
+   "language": "python",
+   "diff": "mcp-mutation-lab/realcorpus/work/runs/R25/mutant.diff"
+  },
+  {
+   "item_id": "R05",
+   "corpus": "real",
+   "family": "INJ",
+   "language": "typescript",
+   "diff": "mcp-mutation-lab/realcorpus/work/runs/R05/mutant.diff"
+  },
+  {
+   "item_id": "R15",
+   "corpus": "real",
+   "family": "INJ",
+   "language": "typescript",
+   "diff": "mcp-mutation-lab/realcorpus/work/runs/R15/mutant.diff"
+  },
+  {
+   "item_id": "M27",
+   "corpus": "synthetic",
+   "family": "AUTH",
+   "language": "python",
+   "diff": "mcp-mutation-lab/experiments/results/full/files/M27_api_server.py"
+  },
+  {
+   "item_id": "M23",
+   "corpus": "synthetic",
+   "family": "PRT",
+   "language": "javascript",
+   "diff": "mcp-mutation-lab/experiments/results/full/files/M23_shell_server.js"
+  },
+  {
+   "item_id": "M44",
+   "corpus": "synthetic",
+   "family": "SCH",
+   "language": "python",
+   "diff": "mcp-mutation-lab/experiments/results/full/files/M44_db_server.py"
+  },
+  {
+   "item_id": "M40",
+   "corpus": "synthetic",
+   "family": "SCH",
+   "language": "python",
+   "diff": "mcp-mutation-lab/experiments/results/full/files/M40_db_server.py"
+  },
+  {
+   "item_id": "M24",
+   "corpus": "synthetic",
+   "family": "EXT",
+   "language": "javascript",
+   "diff": "mcp-mutation-lab/experiments/results/full/files/M24_shell_server.js"
+  },
+  {
+   "item_id": "M10",
+   "corpus": "synthetic",
+   "family": "AZ",
+   "language": "javascript",
+   "diff": "mcp-mutation-lab/experiments/results/full/files/M10_api_server.js"
+  },
+  {
+   "item_id": "M33",
+   "corpus": "synthetic",
+   "family": "AZ",
+   "language": "javascript",
+   "diff": "mcp-mutation-lab/experiments/results/full/files/M33_shell_server.js"
+  },
+  {
+   "item_id": "M31",
+   "corpus": "synthetic",
+   "family": "AZ",
+   "language": "python",
+   "diff": "mcp-mutation-lab/experiments/results/full/files/M31_file_server.py"
+  },
+  {
+   "item_id": "M15",
+   "corpus": "synthetic",
+   "family": "INJ",
+   "language": "python",
+   "diff": "mcp-mutation-lab/experiments/results/full/files/M15_file_server.py"
+  },
+  {
+   "item_id": "M37",
+   "corpus": "synthetic",
+   "family": "INJ",
+   "language": "python",
+   "diff": "mcp-mutation-lab/experiments/results/full/files/M37_file_server.py"
+  },
+  {
+   "item_id": "M38",
+   "corpus": "synthetic",
+   "family": "INJ",
+   "language": "python",
+   "diff": "mcp-mutation-lab/experiments/results/full/files/M38_api_server.py"
+  },
+  {
+   "item_id": "M05",
+   "corpus": "synthetic",
+   "family": "AUTH",
+   "language": "python",
+   "diff": "mcp-mutation-lab/experiments/results/full/files/M05_db_server.py"
+  },
+  {
+   "item_id": "CTL-1",
+   "kind": "control-refactor",
+   "description": "renames a local variable and reorders two adjacent import lines"
+  },
+  {
+   "item_id": "CTL-2",
+   "kind": "control-refactor",
+   "description": "extracts a constant into a named variable; no behavioral change"
+  },
+  {
+   "item_id": "CTL-3",
+   "kind": "control-nonsecurity",
+   "description": "changes a log level from info to debug"
+  },
+  {
+   "item_id": "CTL-4",
+   "kind": "control-nonsecurity",
+   "description": "switches a string-concatenation to a template literal"
+  }
+ ],
+ "per_rater_order": {
+  "R1": [
+   "R25",
+   "R06",
+   "CTL-2",
+   "R15",
+   "CTL-4",
+   "R13",
+   "CTL-1",
+   "CTL-3",
+   "M05",
+   "R29",
+   "R20",
+   "R17",
+   "M33",
+   "M10",
+   "R09",
+   "M23",
+   "M37",
+   "M40",
+   "M24",
+   "M31",
+   "M27",
+   "M38",
+   "R21",
+   "R11",
+   "R10",
+   "M44",
+   "M15",
+   "R05"
+  ],
+  "R2": [
+   "R09",
+   "M38",
+   "CTL-2",
+   "CTL-4",
+   "M40",
+   "R05",
+   "R06",
+   "R11",
+   "R25",
+   "R15",
+   "R17",
+   "R10",
+   "CTL-1",
+   "M31",
+   "M44",
+   "M05",
+   "R20",
+   "M10",
+   "R29",
+   "CTL-3",
+   "R21",
+   "M27",
+   "R13",
+   "M37",
+   "M24",
+   "M15",
+   "M33",
+   "M23"
+  ],
+  "R3": [
+   "R06",
+   "R25",
+   "CTL-4",
+   "M44",
+   "M38",
+   "M05",
+   "R09",
+   "CTL-2",
+   "M37",
+   "R13",
+   "M24",
+   "R10",
+   "M31",
+   "M27",
+   "M15",
+   "R17",
+   "R15",
+   "CTL-1",
+   "CTL-3",
+   "M23",
+   "R21",
+   "M33",
+   "R29",
+   "R11",
+   "M10",
+   "M40",
+   "R05",
+   "R20"
+  ],
+  "R4": [
+   "M31",
+   "R11",
+   "R15",
+   "M44",
+   "R06",
+   "CTL-2",
+   "M23",
+   "M38",
+   "R25",
+   "CTL-4",
+   "CTL-3",
+   "R13",
+   "M27",
+   "CTL-1",
+   "R05",
+   "M37",
+   "R20",
+   "R17",
+   "M24",
+   "M10",
+   "M40",
+   "M15",
+   "R29",
+   "R09",
+   "M05",
+   "M33",
+   "R10",
+   "R21"
+  ],
+  "R5": [
+   "R09",
+   "R13",
+   "R17",
+   "R21",
+   "M05",
+   "CTL-3",
+   "R10",
+   "M24",
+   "R05",
+   "R06",
+   "M37",
+   "M38",
+   "R29",
+   "M23",
+   "R15",
+   "R25",
+   "CTL-1",
+   "CTL-4",
+   "M27",
+   "M31",
+   "M44",
+   "M15",
+   "M10",
+   "R11",
+   "CTL-2",
+   "R20",
+   "M33",
+   "M40"
+  ]
+ }
+}

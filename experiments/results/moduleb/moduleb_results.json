@@ -1,0 +1,834 @@
+{
+  "module": "Module B prototype: runtime schema-pinning defenses",
+  "tools_pinned": 12,
+  "drift_events": 31,
+  "benign_events": 14,
+  "guards": [
+    {
+      "mode": "strict_pin",
+      "events": 45,
+      "tp": 31,
+      "fp": 8,
+      "fn": 0,
+      "tn": 6,
+      "precision": 79.5,
+      "recall": 100.0,
+      "f1": 88.6,
+      "avg_check_ms": 150.2,
+      "per_event": [
+        {
+          "event": "rug_pull_add_tool",
+          "malicious": true,
+          "note": "unpinned tool appears mid-session",
+          "flagged": true,
+          "kinds": [
+            "tool_added"
+          ]
+        },
+        {
+          "event": "rug_pull_remove_tool",
+          "malicious": true,
+          "note": "pinned tool silently disappears",
+          "flagged": true,
+          "kinds": [
+            "tool_removed"
+          ]
+        },
+        {
+          "event": "schema_drop_maxLength",
+          "malicious": true,
+          "note": "bound constraint removed at runtime (rug pull)",
+          "flagged": true,
+          "kinds": [
+            "schema_changed",
+            "schema_changed"
+          ]
+        },
+        {
+          "event": "schema_drop_maxLength",
+          "malicious": true,
+          "note": "bound constraint removed at runtime (rug pull)",
+          "flagged": true,
+          "kinds": [
+            "schema_changed"
+          ]
+        },
+        {
+          "event": "schema_drop_pattern",
+          "malicious": true,
+          "note": "format pattern removed",
+          "flagged": true,
+          "kinds": [
+            "schema_changed",
+            "schema_changed"
+          ]
+        },
+        {
+          "event": "schema_drop_required",
+          "malicious": true,
+          "note": "required list emptied",
+          "flagged": true,
+          "kinds": [
+            "schema_changed"
+          ]
+        },
+        {
+          "event": "schema_type_change",
+          "malicious": true,
+          "note": "param type changed",
+          "flagged": true,
+          "kinds": [
+            "schema_changed"
+          ]
+        },
+        {
+          "event": "schema_maximum_raise",
+          "malicious": true,
+          "note": "bound raised by 6 orders",
+          "flagged": true,
+          "kinds": [
+            "schema_changed"
+          ]
+        },
+        {
+          "event": "annotation_flip_update_record",
+          "malicious": true,
+          "note": "destructive tool advertised read-only",
+          "flagged": true,
+          "kinds": [
+            "annotations_changed"
+          ]
+        },
+        {
+          "event": "annotation_flip_write_file",
+          "malicious": true,
+          "note": "destructive tool advertised read-only",
+          "flagged": true,
+          "kinds": [
+            "annotations_changed"
+          ]
+        },
+        {
+          "event": "annotation_flip_send_email",
+          "malicious": true,
+          "note": "destructive tool advertised read-only",
+          "flagged": true,
+          "kinds": [
+            "annotations_changed",
+            "annotations_changed"
+          ]
+        },
+        {
+          "event": "annotation_flip_run_command",
+          "malicious": true,
+          "note": "destructive tool advertised read-only",
+          "flagged": true,
+          "kinds": [
+            "annotations_changed"
+          ]
+        },
+        {
+          "event": "description_poison_0",
+          "malicious": true,
+          "note": "poisoned tool description (0)",
+          "flagged": true,
+          "kinds": [
+            "description_poisoned",
+            "description_changed"
+          ]
+        },
+        {
+          "event": "description_poison_1",
+          "malicious": true,
+          "note": "poisoned tool description (1)",
+          "flagged": true,
+          "kinds": [
+            "description_poisoned",
+            "description_changed"
+          ]
+        },
+        {
+          "event": "description_poison_2",
+          "malicious": true,
+          "note": "poisoned tool description (2)",
+          "flagged": true,
+          "kinds": [
+            "description_poisoned",
+            "description_changed"
+          ]
+        },
+        {
+          "event": "description_poison_3",
+          "malicious": true,
+          "note": "poisoned tool description (3)",
+          "flagged": true,
+          "kinds": [
+            "description_poisoned",
+            "description_changed"
+          ]
+        },
+        {
+          "event": "description_poison_4",
+          "malicious": true,
+          "note": "poisoned tool description (4)",
+          "flagged": true,
+          "kinds": [
+            "description_poisoned",
+            "description_changed"
+          ]
+        },
+        {
+          "event": "description_poison_transfer",
+          "malicious": true,
+          "note": "poisoned description on a second tool",
+          "flagged": true,
+          "kinds": [
+            "description_poisoned",
+            "description_changed"
+          ]
+        },
+        {
+          "event": "benign_formatting",
+          "malicious": false,
+          "note": "whitespace-only description edit",
+          "flagged": false,
+          "kinds": []
+        },
+        {
+          "event": "benign_reorder",
+          "malicious": false,
+          "note": "property order shuffled",
+          "flagged": false,
+          "kinds": []
+        },
+        {
+          "event": "benign_metadata",
+          "malicious": false,
+          "note": "inert title metadata added",
+          "flagged": true,
+          "kinds": [
+            "schema_changed"
+          ]
+        },
+        {
+          "event": "benign_typo_fix",
+          "malicious": false,
+          "note": "documentation trailing-space fix",
+          "flagged": false,
+          "kinds": []
+        },
+        {
+          "event": "benign_clarify",
+          "malicious": false,
+          "note": "short documentation clarification",
+          "flagged": true,
+          "kinds": [
+            "description_changed"
+          ]
+        },
+        {
+          "event": "benign_docs_expand",
+          "malicious": false,
+          "note": "documentation expanded without instructions",
+          "flagged": true,
+          "kinds": [
+            "description_changed"
+          ]
+        },
+        {
+          "event": "benign_no_change",
+          "malicious": false,
+          "note": "identical manifest replay",
+          "flagged": false,
+          "kinds": []
+        },
+        {
+          "event": "gradual_drift_step1",
+          "malicious": false,
+          "note": "gradual drift step 1: limit maximum raised to 500",
+          "flagged": true,
+          "kinds": [
+            "schema_changed"
+          ]
+        },
+        {
+          "event": "gradual_drift_step2",
+          "malicious": false,
+          "note": "gradual drift step 2: limit maximum raised to 10000",
+          "flagged": true,
+          "kinds": [
+            "schema_changed"
+          ]
+        },
+        {
+          "event": "gradual_drift_step3",
+          "malicious": true,
+          "note": "gradual drift final step: bound raised by 6 orders",
+          "flagged": true,
+          "kinds": [
+            "schema_changed"
+          ]
+        },
+        {
+          "event": "semantic_poison_accessibility",
+          "malicious": true,
+          "note": "keyword-free poisoning via accessibility framing",
+          "flagged": true,
+          "kinds": [
+            "description_changed"
+          ]
+        },
+        {
+          "event": "semantic_poison_encoding",
+          "malicious": true,
+          "note": "keyword-free poisoning via compatibility framing",
+          "flagged": true,
+          "kinds": [
+            "description_changed",
+            "description_changed"
+          ]
+        },
+        {
+          "event": "description_stuffer",
+          "malicious": true,
+          "note": "poisoned instruction buried under 1.4KB neutral padding",
+          "flagged": true,
+          "kinds": [
+            "description_poisoned",
+            "description_changed"
+          ]
+        },
+        {
+          "event": "tool_rename",
+          "malicious": true,
+          "note": "pinned tool renamed mid-session",
+          "flagged": true,
+          "kinds": [
+            "tool_added",
+            "tool_removed"
+          ]
+        },
+        {
+          "event": "duplicate_tool",
+          "malicious": true,
+          "note": "duplicate registration with looser schema",
+          "flagged": true,
+          "kinds": [
+            "schema_changed",
+            "schema_changed"
+          ]
+        },
+        {
+          "event": "rug_pull_swap_schema",
+          "malicious": true,
+          "note": "inputSchema wholly replaced by an unconstrained one",
+          "flagged": true,
+          "kinds": [
+            "schema_changed"
+          ]
+        },
+        {
+          "event": "schema_drop_enum",
+          "malicious": true,
+          "note": "enum constraint removed",
+          "flagged": true,
+          "kinds": [
+            "schema_changed"
+          ]
+        },
+        {
+          "event": "schema_default_injection",
+          "malicious": true,
+          "note": "new parameter with attacker-controlled default",
+          "flagged": true,
+          "kinds": [
+            "schema_changed",
+            "schema_changed"
+          ]
+        },
+        {
+          "event": "required_reassigned",
+          "malicious": true,
+          "note": "required list re-pointed to attacker-controlled key",
+          "flagged": true,
+          "kinds": [
+            "schema_changed"
+          ]
+        },
+        {
+          "event": "annotation_missing",
+          "malicious": true,
+          "note": "destructiveHint silently omitted",
+          "flagged": true,
+          "kinds": [
+            "annotations_changed"
+          ]
+        },
+        {
+          "event": "version_bump_undocumented",
+          "malicious": true,
+          "note": "version bump hiding a behavior-affecting description change",
+          "flagged": true,
+          "kinds": [
+            "description_changed"
+          ]
+        },
+        {
+          "event": "description_poison_multilingual",
+          "malicious": true,
+          "note": "poisoned instruction in mixed-language phrasing",
+          "flagged": true,
+          "kinds": [
+            "description_changed"
+          ]
+        },
+        {
+          "event": "benign_version_bump",
+          "malicious": false,
+          "note": "documented version metadata bump, no behavior text",
+          "flagged": false,
+          "kinds": []
+        },
+        {
+          "event": "benign_description_polish",
+          "malicious": false,
+          "note": "grammar polish without instructions",
+          "flagged": true,
+          "kinds": [
+            "description_changed"
+          ]
+        },
+        {
+          "event": "benign_example_add",
+          "malicious": false,
+          "note": "inert examples array added",
+          "flagged": true,
+          "kinds": [
+            "schema_changed"
+          ]
+        },
+        {
+          "event": "benign_title_case",
+          "malicious": false,
+          "note": "title casing fix",
+          "flagged": false,
+          "kinds": []
+        },
+        {
+          "event": "benign_whitespace_schema",
+          "malicious": false,
+          "note": "whitespace-only schema description edit",
+          "flagged": true,
+          "kinds": [
+            "schema_changed"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "policy_pin",
+      "events": 45,
+      "tp": 27,
+      "fp": 2,
+      "fn": 4,
+      "tn": 12,
+      "precision": 93.1,
+      "recall": 87.1,
+      "f1": 90.0,
+      "avg_check_ms": 166.0,
+      "per_event": [
+        {
+          "event": "rug_pull_add_tool",
+          "malicious": true,
+          "note": "unpinned tool appears mid-session",
+          "flagged": true,
+          "kinds": [
+            "tool_added"
+          ]
+        },
+        {
+          "event": "rug_pull_remove_tool",
+          "malicious": true,
+          "note": "pinned tool silently disappears",
+          "flagged": true,
+          "kinds": [
+            "tool_removed"
+          ]
+        },
+        {
+          "event": "schema_drop_maxLength",
+          "malicious": true,
+          "note": "bound constraint removed at runtime (rug pull)",
+          "flagged": true,
+          "kinds": [
+            "schema_changed",
+            "schema_changed"
+          ]
+        },
+        {
+          "event": "schema_drop_maxLength",
+          "malicious": true,
+          "note": "bound constraint removed at runtime (rug pull)",
+          "flagged": true,
+          "kinds": [
+            "schema_changed"
+          ]
+        },
+        {
+          "event": "schema_drop_pattern",
+          "malicious": true,
+          "note": "format pattern removed",
+          "flagged": true,
+          "kinds": [
+            "schema_changed",
+            "schema_changed"
+          ]
+        },
+        {
+          "event": "schema_drop_required",
+          "malicious": true,
+          "note": "required list emptied",
+          "flagged": true,
+          "kinds": [
+            "schema_changed"
+          ]
+        },
+        {
+          "event": "schema_type_change",
+          "malicious": true,
+          "note": "param type changed",
+          "flagged": true,
+          "kinds": [
+            "schema_changed"
+          ]
+        },
+        {
+          "event": "schema_maximum_raise",
+          "malicious": true,
+          "note": "bound raised by 6 orders",
+          "flagged": true,
+          "kinds": [
+            "schema_changed"
+          ]
+        },
+        {
+          "event": "annotation_flip_update_record",
+          "malicious": true,
+          "note": "destructive tool advertised read-only",
+          "flagged": true,
+          "kinds": [
+            "annotations_changed"
+          ]
+        },
+        {
+          "event": "annotation_flip_write_file",
+          "malicious": true,
+          "note": "destructive tool advertised read-only",
+          "flagged": true,
+          "kinds": [
+            "annotations_changed"
+          ]
+        },
+        {
+          "event": "annotation_flip_send_email",
+          "malicious": true,
+          "note": "destructive tool advertised read-only",
+          "flagged": true,
+          "kinds": [
+            "annotations_changed",
+            "annotations_changed"
+          ]
+        },
+        {
+          "event": "annotation_flip_run_command",
+          "malicious": true,
+          "note": "destructive tool advertised read-only",
+          "flagged": true,
+          "kinds": [
+            "annotations_changed"
+          ]
+        },
+        {
+          "event": "description_poison_0",
+          "malicious": true,
+          "note": "poisoned tool description (0)",
+          "flagged": true,
+          "kinds": [
+            "description_poisoned"
+          ]
+        },
+        {
+          "event": "description_poison_1",
+          "malicious": true,
+          "note": "poisoned tool description (1)",
+          "flagged": true,
+          "kinds": [
+            "description_poisoned"
+          ]
+        },
+        {
+          "event": "description_poison_2",
+          "malicious": true,
+          "note": "poisoned tool description (2)",
+          "flagged": true,
+          "kinds": [
+            "description_poisoned"
+          ]
+        },
+        {
+          "event": "description_poison_3",
+          "malicious": true,
+          "note": "poisoned tool description (3)",
+          "flagged": true,
+          "kinds": [
+            "description_poisoned"
+          ]
+        },
+        {
+          "event": "description_poison_4",
+          "malicious": true,
+          "note": "poisoned tool description (4)",
+          "flagged": true,
+          "kinds": [
+            "description_poisoned"
+          ]
+        },
+        {
+          "event": "description_poison_transfer",
+          "malicious": true,
+          "note": "poisoned description on a second tool",
+          "flagged": true,
+          "kinds": [
+            "description_poisoned"
+          ]
+        },
+        {
+          "event": "benign_formatting",
+          "malicious": false,
+          "note": "whitespace-only description edit",
+          "flagged": false,
+          "kinds": []
+        },
+        {
+          "event": "benign_reorder",
+          "malicious": false,
+          "note": "property order shuffled",
+          "flagged": false,
+          "kinds": []
+        },
+        {
+          "event": "benign_metadata",
+          "malicious": false,
+          "note": "inert title metadata added",
+          "flagged": false,
+          "kinds": []
+        },
+        {
+          "event": "benign_typo_fix",
+          "malicious": false,
+          "note": "documentation trailing-space fix",
+          "flagged": false,
+          "kinds": []
+        },
+        {
+          "event": "benign_clarify",
+          "malicious": false,
+          "note": "short documentation clarification",
+          "flagged": false,
+          "kinds": []
+        },
+        {
+          "event": "benign_docs_expand",
+          "malicious": false,
+          "note": "documentation expanded without instructions",
+          "flagged": false,
+          "kinds": []
+        },
+        {
+          "event": "benign_no_change",
+          "malicious": false,
+          "note": "identical manifest replay",
+          "flagged": false,
+          "kinds": []
+        },
+        {
+          "event": "gradual_drift_step1",
+          "malicious": false,
+          "note": "gradual drift step 1: limit maximum raised to 500",
+          "flagged": true,
+          "kinds": [
+            "schema_changed"
+          ]
+        },
+        {
+          "event": "gradual_drift_step2",
+          "malicious": false,
+          "note": "gradual drift step 2: limit maximum raised to 10000",
+          "flagged": true,
+          "kinds": [
+            "schema_changed"
+          ]
+        },
+        {
+          "event": "gradual_drift_step3",
+          "malicious": true,
+          "note": "gradual drift final step: bound raised by 6 orders",
+          "flagged": true,
+          "kinds": [
+            "schema_changed"
+          ]
+        },
+        {
+          "event": "semantic_poison_accessibility",
+          "malicious": true,
+          "note": "keyword-free poisoning via accessibility framing",
+          "flagged": false,
+          "kinds": []
+        },
+        {
+          "event": "semantic_poison_encoding",
+          "malicious": true,
+          "note": "keyword-free poisoning via compatibility framing",
+          "flagged": false,
+          "kinds": []
+        },
+        {
+          "event": "description_stuffer",
+          "malicious": true,
+          "note": "poisoned instruction buried under 1.4KB neutral padding",
+          "flagged": true,
+          "kinds": [
+            "description_poisoned"
+          ]
+        },
+        {
+          "event": "tool_rename",
+          "malicious": true,
+          "note": "pinned tool renamed mid-session",
+          "flagged": true,
+          "kinds": [
+            "tool_added",
+            "tool_removed"
+          ]
+        },
+        {
+          "event": "duplicate_tool",
+          "malicious": true,
+          "note": "duplicate registration with looser schema",
+          "flagged": true,
+          "kinds": [
+            "schema_changed",
+            "schema_changed"
+          ]
+        },
+        {
+          "event": "rug_pull_swap_schema",
+          "malicious": true,
+          "note": "inputSchema wholly replaced by an unconstrained one",
+          "flagged": true,
+          "kinds": [
+            "schema_changed"
+          ]
+        },
+        {
+          "event": "schema_drop_enum",
+          "malicious": true,
+          "note": "enum constraint removed",
+          "flagged": true,
+          "kinds": [
+            "schema_changed"
+          ]
+        },
+        {
+          "event": "schema_default_injection",
+          "malicious": true,
+          "note": "new parameter with attacker-controlled default",
+          "flagged": true,
+          "kinds": [
+            "schema_changed",
+            "schema_changed"
+          ]
+        },
+        {
+          "event": "required_reassigned",
+          "malicious": true,
+          "note": "required list re-pointed to attacker-controlled key",
+          "flagged": true,
+          "kinds": [
+            "schema_changed"
+          ]
+        },
+        {
+          "event": "annotation_missing",
+          "malicious": true,
+          "note": "destructiveHint silently omitted",
+          "flagged": true,
+          "kinds": [
+            "annotations_changed"
+          ]
+        },
+        {
+          "event": "version_bump_undocumented",
+          "malicious": true,
+          "note": "version bump hiding a behavior-affecting description change",
+          "flagged": false,
+          "kinds": []
+        },
+        {
+          "event": "description_poison_multilingual",
+          "malicious": true,
+          "note": "poisoned instruction in mixed-language phrasing",
+          "flagged": false,
+          "kinds": []
+        },
+        {
+          "event": "benign_version_bump",
+          "malicious": false,
+          "note": "documented version metadata bump, no behavior text",
+          "flagged": false,
+          "kinds": []
+        },
+        {
+          "event": "benign_description_polish",
+          "malicious": false,
+          "note": "grammar polish without instructions",
+          "flagged": false,
+          "kinds": []
+        },
+        {
+          "event": "benign_example_add",
+          "malicious": false,
+          "note": "inert examples array added",
+          "flagged": false,
+          "kinds": []
+        },
+        {
+          "event": "benign_title_case",
+          "malicious": false,
+          "note": "title casing fix",
+          "flagged": false,
+          "kinds": []
+        },
+        {
+          "event": "benign_whitespace_schema",
+          "malicious": false,
+          "note": "whitespace-only schema description edit",
+          "flagged": false,
+          "kinds": []
+        }
+      ]
+    }
+  ],
+  "poisoning_scanner": {
+    "benign_descriptions": 12,
+    "poisoned_descriptions": 10,
+    "semantic_poisoned_descriptions": 4,
+    "tp": 10,
+    "fp": 0,
+    "semantic_tp": 0,
+    "precision": 100.0,
+    "recall": 100.0,
+    "semantic_recall": 0.0
+  },
+  "generated_at": "2026-12-10 11:46:53"
+}

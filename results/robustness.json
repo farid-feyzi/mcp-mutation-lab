@@ -1,0 +1,159 @@
+{
+ "matching_sensitivity": {
+  "P1": {
+   "per_analyzer": {
+    "sec-lint-lite": {
+     "n": 28,
+     "detected": 6,
+     "score": 21.4
+    },
+    "flow-lite": {
+     "n": 28,
+     "detected": 2,
+     "score": 7.1
+    },
+    "contract-checker": {
+     "n": 28,
+     "detected": 2,
+     "score": 7.1
+    },
+    "mcp-seclint": {
+     "n": 21,
+     "detected": 2,
+     "score": 9.5
+    }
+   },
+   "union": {
+    "n": 49,
+    "detected": 10,
+    "score": 20.4
+   }
+  },
+  "P2": {
+   "per_analyzer": {
+    "sec-lint-lite": {
+     "n": 28,
+     "detected": 6,
+     "score": 21.4
+    },
+    "flow-lite": {
+     "n": 28,
+     "detected": 2,
+     "score": 7.1
+    },
+    "contract-checker": {
+     "n": 28,
+     "detected": 0,
+     "score": 0.0
+    },
+    "mcp-seclint": {
+     "n": 21,
+     "detected": 0,
+     "score": 0.0
+    }
+   },
+   "union": {
+    "n": 49,
+    "detected": 6,
+    "score": 12.2
+   }
+  },
+  "P3": {
+   "per_analyzer": {
+    "sec-lint-lite": {
+     "n": 28,
+     "detected": 4,
+     "score": 14.3
+    },
+    "flow-lite": {
+     "n": 28,
+     "detected": 2,
+     "score": 7.1
+    },
+    "contract-checker": {
+     "n": 28,
+     "detected": 0,
+     "score": 0.0
+    },
+    "mcp-seclint": {
+     "n": 21,
+     "detected": 2,
+     "score": 9.5
+    }
+   },
+   "union": {
+    "n": 49,
+    "detected": 6,
+    "score": 12.2
+   }
+  },
+  "P4": {
+   "per_analyzer": {
+    "sec-lint-lite": {
+     "n": 28,
+     "detected": 6,
+     "score": 21.4
+    },
+    "flow-lite": {
+     "n": 28,
+     "detected": 2,
+     "score": 7.1
+    },
+    "contract-checker": {
+     "n": 28,
+     "detected": 2,
+     "score": 7.1
+    },
+    "mcp-seclint": {
+     "n": 21,
+     "detected": 2,
+     "score": 9.5
+    }
+   },
+   "union": {
+    "n": 49,
+    "detected": 10,
+    "score": 20.4
+   }
+  }
+ },
+ "family_ablation": {
+  "AUTH": {
+   "n": 36,
+   "union_detected": 7,
+   "score": 19.4
+  },
+  "AZ": {
+   "n": 39,
+   "union_detected": 8,
+   "score": 20.5
+  },
+  "INJ": {
+   "n": 41,
+   "union_detected": 7,
+   "score": 17.1
+  },
+  "PRT": {
+   "n": 41,
+   "union_detected": 10,
+   "score": 24.4
+  },
+  "SCH": {
+   "n": 39,
+   "union_detected": 8,
+   "score": 20.5
+  },
+  "none": {
+   "n": 49,
+   "union_detected": 10,
+   "score": 20.4
+  }
+ },
+ "notes": [
+  "P1 = enclosing-function match OR line within +-6 (main protocol)",
+  "P2 = enclosing-function only",
+  "P3 = line within +-3 only",
+  "P4 = any new finding in the mutated file (loosest)",
+  "Ablation rows show union score when a family is excluded from the mutant set"
+ ]
+}

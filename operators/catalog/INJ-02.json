@@ -1,0 +1,36 @@
+{
+  "operator_id": "INJ-02",
+  "name": "Boundary Constraint Relaxation",
+  "category": "INPUT_EXECUTION",
+  "target_level": "CODE",
+  "description": "Removes length/range/count bounds of tool input.",
+  "security_property": "SP-03",
+  "threat_id": "T-INJ",
+  "transformation": {
+    "type": "AST_TRANSFORM",
+    "target": "input_checks",
+    "action": "REMOVE_BOUNDS"
+  },
+  "preconditions": [
+    "bounds are checked in code"
+  ],
+  "expected_violation": "Out-of-range input is accepted and drives sensitive behavior.",
+  "validation_oracle": {
+    "test_scenario": "out-of-range input",
+    "expected_secure_result": "INPUT_REJECTED",
+    "expected_mutant_result": "OUT_OF_RANGE_ACCEPTED"
+  },
+  "applicable_analyzers": [
+    "STATIC",
+    "DYNAMIC",
+    "INTEGRATION"
+  ],
+  "validity_requirements": [
+    "BUILD_SUCCESS",
+    "SERVER_START_SUCCESS",
+    "SECURITY_VIOLATION_CONFIRMED"
+  ],
+  "implementation_status": "IMPLEMENTED_FULL",
+  "in_pilot": false,
+  "in_full_run": true
+}

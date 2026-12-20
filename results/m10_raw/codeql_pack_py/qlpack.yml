@@ -1,0 +1,4 @@
+name: mcp/m10-py-queries
+version: 2.1.0
+dependencies:
+  codeql/python-all: ^7.2.11

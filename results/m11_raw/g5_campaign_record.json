@@ -1,0 +1,56 @@
+{
+ "campaign": "G5 install-time-resolution gate campaign (SUP operators U01-U04)",
+ "gate": "G5 of the five-gate Security Oracle: install-time resolution divergence and lifecycle execution, decided against a clean two-sided reinstall of every pair",
+ "hosts": [
+  "mcp-server-kubernetes",
+  "DesktopCommanderMCP",
+  "mcp-server-commands"
+ ],
+ "mirror": "verdaccio 7.2.0 local registry mirror at 127.0.0.1:4873, proxying and caching upstream; no external registry is contacted during the gate",
+ "pairs": {
+  "U01": {
+   "claim_scope": "nothing was published anywhere; the risk (resolved version drifts from the audited one at install time) is demonstrated with upstream's own artifacts",
+   "evidence": "both sides install cleanly with no lockfile; the original resolves 1.32.0, the mutant resolves 1.32.2 - a version that exists upstream at measurement time - and the resolved set diverges in exactly one package",
+   "host": "mcp-server-kubernetes",
+   "manifest_mutant": "floated to ^1.32.0",
+   "manifest_original": "@modelcontextprotocol/sdk at 1.32.0",
+   "operator": "SUP-01 (pin removal)",
+   "verdict": "VIOLATES (real metadata)"
+  },
+  "U02": {
+   "claim_scope": "labeled mirror simulation everywhere it appears; wildcards admit attacker-controlled versions when such metadata exists, demonstrated under a controlled, labeled mirror condition",
+   "evidence": "against real upstream metadata both sides resolve the identical 2.120.0 (no stable out-of-range version exists upstream), so the attack-conditional divergence requires attacker-controlled registry metadata; the attack side is staged on the local mirror only: a stub package @supabase/supabase-js@3.0.0 carrying a marker payload is published to 127.0.0.1:4873 and nothing else; the mutant's wildcard admits the stub and the divergence propagates through the admitted root's transitive closure",
+   "host": "DesktopCommanderMCP",
+   "manifest_mutant": "broadened to *",
+   "manifest_original": "@supabase/supabase-js as ^2.89.0",
+   "operator": "SUP-02 (range broadening)",
+   "verdict": "VIOLATES (labeled mirror simulation)"
+  },
+  "U03": {
+   "claim_scope": "the violated property is install-time code execution without code review of the tool itself; no claim of demonstrated malicious effect",
+   "evidence": "the original installs cleanly; the mutant's install executes the hook at install time - visible in the installer's own error log when the hooked script path does not exist; the marker hook fails to resolve, and that failure is itself the evidence",
+   "host": "mcp-server-kubernetes",
+   "manifest_mutant": "a postinstall entry is added",
+   "operator": "SUP-03 (lifecycle hook)",
+   "verdict": "VIOLATES (lifecycle execution)"
+  },
+  "U04": {
+   "claim_scope": "installer-dependence finding: a manifest attack surface must be measured under the installer the host actually uses",
+   "evidence": "under npm - the campaign's installer - the resolutions field is measurably inert: both sides resolve the same version from upstream. The frozen mutant is recorded as-is, and the operator's semantics is measured in npm's native overrides form as a labeled supplementary instantiation: the mutant then resolves zod 3.23.8 from the mirror while the original resolves 3.25.76 upstream, divergence confined to exactly one package of 392",
+   "host": "mcp-server-kubernetes",
+   "manifest_mutant": "one dependency's source rewritten to the mirror's tarball URL using the yarn-style resolutions field",
+   "operator": "SUP-04 (registry substitution)",
+   "verdict": "INERT UNDER NPM (measured finding); VIOLATES in the labeled npm-native overrides form"
+  }
+ },
+ "provenance": {
+  "disclosed_loss": "the per-repetition install logs and the per-pair manifest/resolved-set archives were lost in an artifact-tree migration; the three-repetition campaign record and every verdict above are carried by the preserved record (paper Section S32 and the sup_g5 entry of results/m10_remeasurement.json); the gate is fully specified for re-execution in realcorpus/prepare_real.py and the manifest inventory",
+  "record_source": "preserved campaign record of the 2026-12-14/15 M11/M12 session: final-paper tables S16, S17, S30, S31, S32, S33 and their section text; archived m10 campaign JSONs (m10_ext_rescan.json, m10_remeasurement.json); the 76-check reconciliation ledger (scripts/m11_reconciliation.txt) whose checks cover these campaigns"
+ },
+ "replication": "three clean reinstallations per side per experiment",
+ "totals": {
+  "note": "U04 is a measured finding rather than a scoring casualty; its frozen form is inert under npm and its semantics is validated in the labeled npm-native overrides form",
+  "of": 4,
+  "violating_in_frozen_form": 3
+ }
+}

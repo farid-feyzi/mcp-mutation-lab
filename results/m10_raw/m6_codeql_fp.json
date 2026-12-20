@@ -1,0 +1,69 @@
+{
+ "adjudicated_classes": {
+  "BY_DESIGN_FLOW": {
+   "definition": "by-design tool edge: process/URL/log function of the tool itself",
+   "n": 14
+  },
+  "GUARD_NOT_MODELED": {
+   "definition": "flow policed by an original-code guard the query does not model; reported identically on both sides of every pair, so baseline subtraction removes all of them",
+   "n": 55
+  },
+  "NAME_COLLISION": {
+   "definition": "receiver-unchecked sink name (RegExp.exec / sqlite db.exec): the command sink matches any call named exec, flagging the corpus's own validators",
+   "n": 8
+  },
+  "TRUE_POSITIVE_TLS": {
+   "definition": "confirmed insecure TLS configuration: rejectUnauthorized:false in production drivers; the same three sites the Semgrep FP evaluation confirmed (cross-tool agreement)",
+   "findings": [
+    {
+     "line": 26,
+     "message": "TLS certificate verification disabled (rejectUnauthorized: false).",
+     "path": "src/database/drivers/mysql-driver.ts",
+     "rule": "mcp/js/tls-verify-disabled"
+    },
+    {
+     "line": 28,
+     "message": "TLS certificate verification disabled (rejectUnauthorized: false).",
+     "path": "src/database/drivers/postgresql-driver.ts",
+     "rule": "mcp/js/tls-verify-disabled"
+    },
+    {
+     "line": 46,
+     "message": "TLS certificate verification disabled (rejectUnauthorized: false).",
+     "path": "src/db/mysql-adapter.ts",
+     "rule": "mcp/js/tls-verify-disabled"
+    }
+   ],
+   "n": 3
+  }
+ },
+ "by_class": {
+  "BY_DESIGN_FLOW": 14,
+  "GUARD_NOT_MODELED": 55,
+  "NAME_COLLISION": 8
+ },
+ "date": "2026-12-14",
+ "dead_guard_on_originals": 0,
+ "per_tree_counts": {
+  "base-commands": 3,
+  "base-db-server-ab": 2,
+  "base-db-server-xa": 4,
+  "base-desktop-commander": 61,
+  "base-everything": 1,
+  "base-fetch": 0,
+  "base-filesystem": 8,
+  "base-filesystem-py": 0,
+  "base-git": 0,
+  "base-kubernetes": 1,
+  "base-sqlite": 0
+ },
+ "phase": "M6 CodeQL false-positive adjudication on the 11 unmutated trees (raw findings recomputed from the archived SARIFs; per-class adjudication carried by the preserved record)",
+ "reading": "False-discovery proportion at the raw-finding level: 96.2% (77/80), with zero strict-level false attributions by construction (strict attribution requires a new finding at a mutation site; an unmutated tree has none).",
+ "totals": {
+  "false_positive": 77,
+  "fdp_pct": 96.2,
+  "raw_findings": 80,
+  "strict_false_attributions": 0,
+  "true_positive": 3
+ }
+}

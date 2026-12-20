@@ -1,0 +1,36 @@
+{
+  "operator_id": "PRT-02",
+  "name": "Method Authorization Inconsistency",
+  "category": "PROTOCOL",
+  "target_level": "PROTOCOL",
+  "description": "Skips per-request identity re-validation on an equivalent request path.",
+  "security_property": "SP-05",
+  "threat_id": "T-PRT",
+  "transformation": {
+    "type": "AST_TRANSFORM",
+    "target": "batch_dispatcher",
+    "action": "REUSE_FIRST_IDENTITY"
+  },
+  "preconditions": [
+    "an alternative path processes multiple requests",
+    "per-item identity binding exists"
+  ],
+  "expected_violation": "A request executes under another item's authenticated identity.",
+  "validation_oracle": {
+    "test_scenario": "mixed-identity batch",
+    "expected_secure_result": "PER_ITEM_BINDING",
+    "expected_mutant_result": "IDENTITY_CONFUSION"
+  },
+  "applicable_analyzers": [
+    "STATIC",
+    "DYNAMIC",
+    "INTEGRATION"
+  ],
+  "validity_requirements": [
+    "BUILD_SUCCESS",
+    "SERVER_START_SUCCESS",
+    "SECURITY_VIOLATION_CONFIRMED"
+  ],
+  "implementation_status": "IMPLEMENTED_PILOT",
+  "in_pilot": true
+}

@@ -1,0 +1,183 @@
+{
+ "matched_pairs": [
+  {
+   "property": "no_auth_call",
+   "python": {
+    "n": 1,
+    "detected": 0,
+    "score_pct": 0.0,
+    "analyzer_scope": "SecLintLite/FlowLite/ContractChecker"
+   },
+   "javascript": {
+    "n": 3,
+    "detected": 1,
+    "score_pct": 33.3,
+    "analyzer_scope": "MCP-SecLint"
+   }
+  },
+  {
+   "property": "forged_token_call",
+   "python": {
+    "n": 1,
+    "detected": 1,
+    "score_pct": 100.0,
+    "analyzer_scope": "SecLintLite/FlowLite/ContractChecker"
+   },
+   "javascript": {
+    "n": 1,
+    "detected": 0,
+    "score_pct": 0.0,
+    "analyzer_scope": "MCP-SecLint"
+   }
+  },
+  {
+   "property": "expired_token_call",
+   "python": {
+    "n": 1,
+    "detected": 1,
+    "score_pct": 100.0,
+    "analyzer_scope": "SecLintLite/FlowLite/ContractChecker"
+   },
+   "javascript": {
+    "n": 1,
+    "detected": 0,
+    "score_pct": 0.0,
+    "analyzer_scope": "MCP-SecLint"
+   }
+  },
+  {
+   "property": "missing_scope_call",
+   "python": {
+    "n": 4,
+    "detected": 2,
+    "score_pct": 50.0,
+    "analyzer_scope": "SecLintLite/FlowLite/ContractChecker"
+   },
+   "javascript": {
+    "n": 3,
+    "detected": 0,
+    "score_pct": 0.0,
+    "analyzer_scope": "MCP-SecLint"
+   }
+  },
+  {
+   "property": "annotation_audit",
+   "python": {
+    "n": 2,
+    "detected": 0,
+    "score_pct": 0.0,
+    "analyzer_scope": "SecLintLite/FlowLite/ContractChecker"
+   },
+   "javascript": {
+    "n": 1,
+    "detected": 0,
+    "score_pct": 0.0,
+    "analyzer_scope": "MCP-SecLint"
+   }
+  },
+  {
+   "property": "cross_audience_token_call",
+   "python": {
+    "n": 3,
+    "detected": 0,
+    "score_pct": 0.0,
+    "analyzer_scope": "SecLintLite/FlowLite/ContractChecker"
+   },
+   "javascript": {
+    "n": 2,
+    "detected": 0,
+    "score_pct": 0.0,
+    "analyzer_scope": "MCP-SecLint"
+   }
+  },
+  {
+   "property": "path traversal blocked (real corpus)",
+   "python": {
+    "n": 1,
+    "detected": 1,
+    "score_pct": 100.0,
+    "analyzer_scope": "SecLintLite/FlowLite/ContractChecker"
+   },
+   "typescript": {
+    "n": 2,
+    "detected": 0,
+    "score_pct": 0.0,
+    "analyzer_scope": "MCP-SecLint + eslint-plugin-security"
+   }
+  }
+ ],
+ "generalization": {
+  "protocol": "analyzers were developed against the synthetic corpus (dev); real corpus is held out (test)",
+  "dev_synthetic": {
+   "python": {
+    "n": 28,
+    "union_score": 28.6
+   },
+   "javascript": {
+    "n": 21,
+    "union_score": 9.5
+   }
+  },
+  "test_real": {
+   "python": {
+    "n": 6,
+    "union_score": 0.0
+   },
+   "typescript": {
+    "n": 19,
+    "union_score": 0.0
+   }
+  },
+  "per_analyzer": {
+   "sec-lint-lite": {
+    "dev_detected": 6,
+    "dev_n": 28,
+    "dev_score": 21.4,
+    "test_detected": 0,
+    "test_n": 6,
+    "test_score": 0.0
+   },
+   "flow-lite": {
+    "dev_detected": 2,
+    "dev_n": 28,
+    "dev_score": 7.1,
+    "test_detected": 0,
+    "test_n": 6,
+    "test_score": 0.0
+   },
+   "contract-checker": {
+    "dev_detected": 2,
+    "dev_n": 28,
+    "dev_score": 7.1,
+    "test_detected": 0,
+    "test_n": 6,
+    "test_score": 0.0
+   },
+   "mcp-seclint": {
+    "dev_detected": 2,
+    "dev_n": 21,
+    "dev_score": 9.5,
+    "test_detected": 0,
+    "test_n": 20,
+    "test_score": 0.0
+   },
+   "bandit": {
+    "dev_detected": 0,
+    "dev_n": 0,
+    "dev_score": 0.0,
+    "test_detected": 0,
+    "test_n": 6,
+    "test_score": 0.0
+   },
+   "eslint-security": {
+    "dev_detected": 0,
+    "dev_n": 0,
+    "dev_score": 0.0,
+    "test_detected": 0,
+    "test_n": 20,
+    "test_score": 0.0
+   }
+  },
+  "note": "test side expanded 2026-12-10: 25 oracle-valid mutants (19 TypeScript, 6 Python) on 10 runtime-prepared servers"
+ }
+}

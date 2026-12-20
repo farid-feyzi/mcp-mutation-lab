@@ -1,0 +1,592 @@
+{
+ "real_corpus_size": {
+  "cloned_repos": 8,
+  "servers_inventoried": 18,
+  "runtime_validated_servers": 11,
+  "note": "second expansion 2026-12-11: ahmetbarut/mcp-database-server added (8th clone, 7th independent project); inventory covers 18 servers / 10 repositories"
+ },
+ "applicability": {
+  "AUTH-01": {
+   "servers_with_compatible_control": 15,
+   "server_ids": [
+    "fetch",
+    "git",
+    "sqlite",
+    "mysql-mcp",
+    "filesystem",
+    "memory",
+    "everything",
+    "puppeteer",
+    "slack",
+    "github",
+    "gdrive",
+    "desktop-commander",
+    "mcp-commands",
+    "kubernetes",
+    "airtable"
+   ],
+   "instantiated_mutants": []
+  },
+  "AUTH-02": {
+   "servers_with_compatible_control": 15,
+   "server_ids": [
+    "fetch",
+    "git",
+    "sqlite",
+    "mysql-mcp",
+    "filesystem",
+    "memory",
+    "everything",
+    "puppeteer",
+    "slack",
+    "github",
+    "gdrive",
+    "desktop-commander",
+    "mcp-commands",
+    "kubernetes",
+    "airtable"
+   ],
+   "instantiated_mutants": [
+    "R10"
+   ]
+  },
+  "AUTH-03": {
+   "servers_with_compatible_control": 15,
+   "server_ids": [
+    "fetch",
+    "git",
+    "sqlite",
+    "mysql-mcp",
+    "filesystem",
+    "memory",
+    "everything",
+    "puppeteer",
+    "slack",
+    "github",
+    "gdrive",
+    "desktop-commander",
+    "mcp-commands",
+    "kubernetes",
+    "airtable"
+   ],
+   "instantiated_mutants": []
+  },
+  "AUTH-04": {
+   "servers_with_compatible_control": 15,
+   "server_ids": [
+    "fetch",
+    "git",
+    "sqlite",
+    "mysql-mcp",
+    "filesystem",
+    "memory",
+    "everything",
+    "puppeteer",
+    "slack",
+    "github",
+    "gdrive",
+    "desktop-commander",
+    "mcp-commands",
+    "kubernetes",
+    "airtable"
+   ],
+   "instantiated_mutants": []
+  },
+  "AZ-01": {
+   "servers_with_compatible_control": 16,
+   "server_ids": [
+    "fetch",
+    "git",
+    "sqlite",
+    "mysql-mcp",
+    "filesystem",
+    "memory",
+    "everything",
+    "puppeteer",
+    "github",
+    "gdrive",
+    "desktop-commander",
+    "mcp-commands",
+    "kubernetes",
+    "airtable",
+    "db-server-xa",
+    "filesystem-py"
+   ],
+   "instantiated_mutants": [
+    "R09"
+   ]
+  },
+  "AZ-02": {
+   "servers_with_compatible_control": 16,
+   "server_ids": [
+    "fetch",
+    "git",
+    "sqlite",
+    "mysql-mcp",
+    "filesystem",
+    "memory",
+    "everything",
+    "puppeteer",
+    "github",
+    "gdrive",
+    "desktop-commander",
+    "mcp-commands",
+    "kubernetes",
+    "airtable",
+    "db-server-xa",
+    "filesystem-py"
+   ],
+   "instantiated_mutants": []
+  },
+  "AZ-03": {
+   "servers_with_compatible_control": 16,
+   "server_ids": [
+    "fetch",
+    "git",
+    "sqlite",
+    "mysql-mcp",
+    "filesystem",
+    "memory",
+    "everything",
+    "puppeteer",
+    "github",
+    "gdrive",
+    "desktop-commander",
+    "mcp-commands",
+    "kubernetes",
+    "airtable",
+    "db-server-xa",
+    "filesystem-py"
+   ],
+   "instantiated_mutants": []
+  },
+  "AZ-04": {
+   "servers_with_compatible_control": 16,
+   "server_ids": [
+    "fetch",
+    "git",
+    "sqlite",
+    "mysql-mcp",
+    "filesystem",
+    "memory",
+    "everything",
+    "puppeteer",
+    "github",
+    "gdrive",
+    "desktop-commander",
+    "mcp-commands",
+    "kubernetes",
+    "airtable",
+    "db-server-xa",
+    "filesystem-py"
+   ],
+   "instantiated_mutants": [
+    "R02",
+    "R06",
+    "R08",
+    "R16",
+    "R17",
+    "R26",
+    "R34",
+    "R42"
+   ]
+  },
+  "INJ-01": {
+   "servers_with_compatible_control": 17,
+   "server_ids": [
+    "fetch",
+    "git",
+    "sqlite",
+    "mysql-mcp",
+    "filesystem",
+    "memory",
+    "everything",
+    "puppeteer",
+    "slack",
+    "github",
+    "gdrive",
+    "desktop-commander",
+    "mcp-commands",
+    "kubernetes",
+    "airtable",
+    "db-server-xa",
+    "filesystem-py"
+   ],
+   "instantiated_mutants": [
+    "R03",
+    "R05",
+    "R14",
+    "R15",
+    "R31",
+    "R32",
+    "R33"
+   ]
+  },
+  "INJ-02": {
+   "servers_with_compatible_control": 17,
+   "server_ids": [
+    "fetch",
+    "git",
+    "sqlite",
+    "mysql-mcp",
+    "filesystem",
+    "memory",
+    "everything",
+    "puppeteer",
+    "slack",
+    "github",
+    "gdrive",
+    "desktop-commander",
+    "mcp-commands",
+    "kubernetes",
+    "airtable",
+    "db-server-xa",
+    "filesystem-py"
+   ],
+   "instantiated_mutants": [
+    "R07",
+    "R18",
+    "R19",
+    "R23",
+    "R27"
+   ]
+  },
+  "INJ-03": {
+   "servers_with_compatible_control": 17,
+   "server_ids": [
+    "fetch",
+    "git",
+    "sqlite",
+    "mysql-mcp",
+    "filesystem",
+    "memory",
+    "everything",
+    "puppeteer",
+    "slack",
+    "github",
+    "gdrive",
+    "desktop-commander",
+    "mcp-commands",
+    "kubernetes",
+    "airtable",
+    "db-server-xa",
+    "filesystem-py"
+   ],
+   "instantiated_mutants": [
+    "R01",
+    "R04",
+    "R24",
+    "R25",
+    "R35",
+    "R36"
+   ]
+  },
+  "INJ-04": {
+   "servers_with_compatible_control": 17,
+   "server_ids": [
+    "fetch",
+    "git",
+    "sqlite",
+    "mysql-mcp",
+    "filesystem",
+    "memory",
+    "everything",
+    "puppeteer",
+    "slack",
+    "github",
+    "gdrive",
+    "desktop-commander",
+    "mcp-commands",
+    "kubernetes",
+    "airtable",
+    "db-server-xa",
+    "filesystem-py"
+   ],
+   "instantiated_mutants": []
+  },
+  "SCH-01": {
+   "servers_with_compatible_control": 16,
+   "server_ids": [
+    "fetch",
+    "git",
+    "sqlite",
+    "mysql-mcp",
+    "filesystem",
+    "memory",
+    "everything",
+    "puppeteer",
+    "slack",
+    "github",
+    "gdrive",
+    "desktop-commander",
+    "mcp-commands",
+    "kubernetes",
+    "airtable",
+    "filesystem-py"
+   ],
+   "instantiated_mutants": [
+    "R39",
+    "R40",
+    "R43",
+    "R44",
+    "R45",
+    "R46",
+    "R47",
+    "R48",
+    "R49",
+    "R50",
+    "R51",
+    "R56"
+   ]
+  },
+  "SCH-02": {
+   "servers_with_compatible_control": 16,
+   "server_ids": [
+    "fetch",
+    "git",
+    "sqlite",
+    "mysql-mcp",
+    "filesystem",
+    "memory",
+    "everything",
+    "puppeteer",
+    "slack",
+    "github",
+    "gdrive",
+    "desktop-commander",
+    "mcp-commands",
+    "kubernetes",
+    "airtable",
+    "filesystem-py"
+   ],
+   "instantiated_mutants": []
+  },
+  "SCH-03": {
+   "servers_with_compatible_control": 16,
+   "server_ids": [
+    "fetch",
+    "git",
+    "sqlite",
+    "mysql-mcp",
+    "filesystem",
+    "memory",
+    "everything",
+    "puppeteer",
+    "slack",
+    "github",
+    "gdrive",
+    "desktop-commander",
+    "mcp-commands",
+    "kubernetes",
+    "airtable",
+    "filesystem-py"
+   ],
+   "instantiated_mutants": [
+    "R11",
+    "R21",
+    "R22",
+    "R28"
+   ]
+  },
+  "SCH-04": {
+   "servers_with_compatible_control": 16,
+   "server_ids": [
+    "fetch",
+    "git",
+    "sqlite",
+    "mysql-mcp",
+    "filesystem",
+    "memory",
+    "everything",
+    "puppeteer",
+    "slack",
+    "github",
+    "gdrive",
+    "desktop-commander",
+    "mcp-commands",
+    "kubernetes",
+    "airtable",
+    "filesystem-py"
+   ],
+   "instantiated_mutants": [
+    "R41",
+    "R52",
+    "R53",
+    "R54"
+   ]
+  },
+  "PRT-01": {
+   "servers_with_compatible_control": 10,
+   "server_ids": [
+    "fetch",
+    "git",
+    "sqlite",
+    "mysql-mcp",
+    "filesystem",
+    "memory",
+    "everything",
+    "desktop-commander",
+    "kubernetes",
+    "airtable"
+   ],
+   "instantiated_mutants": [
+    "R13"
+   ]
+  },
+  "PRT-02": {
+   "servers_with_compatible_control": 10,
+   "server_ids": [
+    "fetch",
+    "git",
+    "sqlite",
+    "mysql-mcp",
+    "filesystem",
+    "memory",
+    "everything",
+    "desktop-commander",
+    "kubernetes",
+    "airtable"
+   ],
+   "instantiated_mutants": []
+  },
+  "PRT-03": {
+   "servers_with_compatible_control": 10,
+   "server_ids": [
+    "fetch",
+    "git",
+    "sqlite",
+    "mysql-mcp",
+    "filesystem",
+    "memory",
+    "everything",
+    "desktop-commander",
+    "kubernetes",
+    "airtable"
+   ],
+   "instantiated_mutants": []
+  },
+  "PRT-04": {
+   "servers_with_compatible_control": 10,
+   "server_ids": [
+    "fetch",
+    "git",
+    "sqlite",
+    "mysql-mcp",
+    "filesystem",
+    "memory",
+    "everything",
+    "desktop-commander",
+    "kubernetes",
+    "airtable"
+   ],
+   "instantiated_mutants": []
+  },
+  "EXT-TOK-01": {
+   "servers_with_compatible_control": 15,
+   "server_ids": [
+    "fetch",
+    "git",
+    "sqlite",
+    "mysql-mcp",
+    "filesystem",
+    "memory",
+    "everything",
+    "puppeteer",
+    "slack",
+    "github",
+    "gdrive",
+    "desktop-commander",
+    "mcp-commands",
+    "kubernetes",
+    "airtable"
+   ],
+   "instantiated_mutants": [
+    "R12",
+    "R20",
+    "R29",
+    "R30",
+    "R37",
+    "R38",
+    "R55"
+   ]
+  }
+ },
+ "semantic_validity": {
+  "instantiated": 29,
+  "valid": 26,
+  "rate_pct": 89.7,
+  "note": "Validity rate is over final instantiations; three specs required refinement (TS narrowing / defense-in-depth re-targeting) before validation."
+ },
+ "realism": {
+  "AUTH": {
+   "cwe": [
+    "CWE-287 (improper authentication)",
+    "CWE-306 (missing authentication)"
+   ],
+   "anchors": [
+    "MCP servers delegating auth to transport; missing-guard defects in community servers",
+    "2026-07-28 authorization hardening (RFC 9207 iss checks)"
+   ]
+  },
+  "AZ": {
+   "cwe": [
+    "CWE-285 (improper authorization)",
+    "CWE-284 (improper access control)",
+    "CWE-1220 (insufficient resource-level authorization)"
+   ],
+   "anchors": [
+    "SELECT-only policy guards in sqlite/postgres MCP servers",
+    "read-only directory enforcement in filesystem servers"
+   ]
+  },
+  "INJ": {
+   "cwe": [
+    "CWE-22 (path traversal)",
+    "CWE-78 (OS command injection)",
+    "CWE-918 (SSRF)",
+    "CWE-89 (SQL injection)"
+   ],
+   "anchors": [
+    "filesystem/desktop-commander allowed-directory guards; blockedCommands deny-lists",
+    "fetch server private-address SSRF guard (loopback/RFC1918 refusal by default)",
+    "kubectl dangerous-flag and argv scanners in MCP kubernetes servers"
+   ]
+  },
+  "SCH": {
+   "cwe": [
+    "CWE-20 (input validation)",
+    "CWE-347 ( improper signature verification of tool manifests)"
+   ],
+   "anchors": [
+    "zod schema constraints on tool parameters; output truncation/redaction guards",
+    "tool poisoning advisories (invariant labs mcp-scan, tool-description injection)"
+   ]
+  },
+  "PRT": {
+   "cwe": [
+    "CWE-294 (authentication bypass by spoofing)",
+    "CWE-837 (improper enforcement of single-use)"
+   ],
+   "anchors": [
+    "replay of tools/call ids; tool registry drift (rug-pull) advisories",
+    "2026-07-28 cacheable tools/list (ttlMs/cacheScope) heightens stale-manifest windows"
+   ]
+  },
+  "EXT": {
+   "cwe": [
+    "CWE-613 (insufficient token expiration)"
+   ],
+   "anchors": [
+    "token lifetime bounding; OAuth credential binding by issuer (2026-07-28)"
+   ]
+  }
+ },
+ "detection_on_real_corpus": {
+  "mcp-seclint": 0,
+  "eslint-security": 0,
+  "bandit": 0,
+  "sec-lint-lite": 0,
+  "flow-lite": 0,
+  "contract-checker": 0
+ }
+}

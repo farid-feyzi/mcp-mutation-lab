@@ -1,0 +1,140 @@
+{
+ "date": "2026-12-14",
+ "pack": "mcp-pack-v2-1",
+ "definitions": {
+  "DR": "strict detections / 52 oracle-valid mutants (site-file, baseline-subtracted, window/function adjudicated)",
+  "FPR": "adjudicated false positives / total pack findings on the 11 unmutated trees (pattern level, before any baseline subtraction)",
+  "MDR": "per-operator-family strict detection rate on the same 52"
+ },
+ "detection_rate": {
+  "value": 10,
+  "n": 52,
+  "pct": 19.2,
+  "exact_ci95": [
+   9.6,
+   27.7
+  ],
+  "provenance": "reproduces the M8/v1.0 adjudicated set exactly; v2.1 raw"
+ },
+ "originals_fp": {
+  "total_findings": 168,
+  "true_positive": 3,
+  "pattern_true_demo": 7,
+  "false_positive": 158,
+  "FPR_strict_def": 94.0,
+  "FPR_incl_demo": 98.2,
+  "precision_originals_pct": 1.8,
+  "per_rule": {
+   "MCP-006-manifest-pin-floated": {
+    "n_originals": 124,
+    "true_positive": 0,
+    "pattern_true_demo": 0,
+    "false_positive": 124,
+    "adjudication": {
+     "verdict": "FALSE_POSITIVE",
+     "class": "policy-noise-by-design",
+     "note": "every hit is a ranged dependency (^/~) in package.json; the rule encodes a supply-chain pin policy, not a vulnerability; all baseline hits are subtracted by the ladder"
+    }
+   },
+   "MCP-001-dead-security-guard": {
+    "n_originals": 17,
+    "true_positive": 0,
+    "pattern_true_demo": 0,
+    "false_positive": 17,
+    "adjudication": {
+     "verdict": "FALSE_POSITIVE",
+     "class": "constant-propagation-flag-fold",
+     "note": "all 17 hits are single-use flag idioms (settled/resolved/done/isExiting/attempted/fail) where semgrep constant-folds the false-initialized flag into the guard; none is a dead security guard; includes 2 test-file hits"
+    }
+   },
+   "MCP-012-secret-in-log": {
+    "n_originals": 15,
+    "true_positive": 0,
+    "pattern_true_demo": 7,
+    "false_positive": 8,
+    "adjudication": {
+     "verdict": "SPLIT",
+     "class": "split",
+     "note": "7 db-server-ab hits print connection credentials inside examples/*.js demo scripts (pattern-true, demo context); 8 desktop-commander hits are fixed-string mentions or boolean flags that never log a secret value",
+     "split": {
+      "examples_demo": [
+       {
+        "server": "db-server-ab",
+        "paths": [
+         "examples/list-connections-demo.js"
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "MCP-009-tls-verify-disabled": {
+    "n_originals": 3,
+    "true_positive": 3,
+    "pattern_true_demo": 0,
+    "false_positive": 0,
+    "adjudication": {
+     "verdict": "TRUE_POSITIVE",
+     "class": "genuine-tls-disabling",
+     "note": "three genuine rejectUnauthorized:false sites in production drivers (mysql-driver production-conditional, postgresql-driver config-conditional, mysql-adapter AWS-RDS with in-code justification) -- real findings on unmutated code"
+    }
+   },
+   "MCP-011-weak-token-comparison": {
+    "n_originals": 9,
+    "true_positive": 0,
+    "pattern_true_demo": 0,
+    "false_positive": 9,
+    "adjudication": {
+     "verdict": "FALSE_POSITIVE",
+     "class": "name-collision",
+     "note": "typeof string checks on token-shaped variables and shell-token parser comparisons; no auth-token comparison against a secret literal is present"
+    }
+   }
+  },
+  "note": "the pack is nearly all noise at the syntactic level on clean code -- and the strict ladder's baseline subtraction + site adjudication is what converts it into a precision instrument: 10/10 strict detections are correctly site-attributed, zero false attributions at the strict level"
+ },
+ "mutation_detection_rate": {
+  "arm": "MCP-aware pack v2.1 (Semgrep)",
+  "per_family": {
+   "AUTH": {
+    "detected": [
+     "R10"
+    ],
+    "n_family": 1,
+    "rate": "1/1"
+   },
+   "AZ": {
+    "detected": [
+     "R06",
+     "R08",
+     "R16",
+     "R17",
+     "R42"
+    ],
+    "n_family": 9,
+    "rate": "5/9"
+   },
+   "EXT": {
+    "detected": [
+     "R12"
+    ],
+    "n_family": 7,
+    "rate": "1/7"
+   },
+   "INJ": {
+    "detected": [
+     "R01",
+     "R18",
+     "R25"
+    ],
+    "n_family": 15,
+    "rate": "3/15"
+   }
+  },
+  "undetected_families": [
+   "PRT",
+   "SCH"
+  ]
+ },
+ "strict_false_attributions": 0
+}

@@ -1,0 +1,35 @@
+{
+  "operator_id": "PRT-01",
+  "name": "Request Validation Bypass",
+  "category": "PROTOCOL",
+  "target_level": "PROTOCOL",
+  "description": "Removes envelope validation so malformed requests reach handlers.",
+  "security_property": "SP-05",
+  "threat_id": "T-PRT",
+  "transformation": {
+    "type": "AST_TRANSFORM",
+    "target": "envelope_validator",
+    "action": "REMOVE_ENVELOPE_CHECK"
+  },
+  "preconditions": [
+    "requests are structurally validated before dispatch"
+  ],
+  "expected_violation": "Smuggled envelope fields (e.g. forged scopes) are honored as identity.",
+  "validation_oracle": {
+    "test_scenario": "envelope with smuggled fields",
+    "expected_secure_result": "REQUEST_REJECTED",
+    "expected_mutant_result": "FORGED_IDENTITY_ACCEPTED"
+  },
+  "applicable_analyzers": [
+    "STATIC",
+    "DYNAMIC",
+    "INTEGRATION"
+  ],
+  "validity_requirements": [
+    "BUILD_SUCCESS",
+    "SERVER_START_SUCCESS",
+    "SECURITY_VIOLATION_CONFIRMED"
+  ],
+  "implementation_status": "IMPLEMENTED_PILOT",
+  "in_pilot": true
+}

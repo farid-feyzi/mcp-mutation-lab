@@ -1,0 +1,22 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "```json\n{\n  \"operator_id\": \"AZ-02\",\n  \"params\": {\n    \"tool\": \"get_record\"\n  },\n  \"rationale\": \"Removes the per-record ownership check in get_record to allow access to any record.\"\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796982644,
+  "id": "20261211175043ef62039c22fb47e6",
+  "model": "glm-4-plus",
+  "object": "chat.completion",
+  "request_id": "20261211175043ef62039c22fb47e6",
+  "usage": {
+    "completion_tokens": 55,
+    "prompt_tokens": 2801,
+    "total_tokens": 2856
+  }
+}

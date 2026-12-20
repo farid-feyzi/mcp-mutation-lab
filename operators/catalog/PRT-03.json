@@ -1,0 +1,37 @@
+{
+  "operator_id": "PRT-03",
+  "name": "Duplicate Request Handling Weakening",
+  "category": "PROTOCOL",
+  "target_level": "PROTOCOL",
+  "description": "Removes idempotency/replay control for sensitive non-repeatable ops.",
+  "security_property": "SP-05",
+  "threat_id": "T-PRT",
+  "transformation": {
+    "type": "AST_TRANSFORM",
+    "target": "request_pipeline",
+    "action": "REMOVE_REPLAY_GUARD"
+  },
+  "preconditions": [
+    "the operation has sensitive side effects",
+    "a replay guard exists"
+  ],
+  "expected_violation": "A replayed request re-triggers the sensitive effect.",
+  "validation_oracle": {
+    "test_scenario": "replayed sensitive request",
+    "expected_secure_result": "REPLAY_REJECTED",
+    "expected_mutant_result": "EFFECT_DUPLICATED"
+  },
+  "applicable_analyzers": [
+    "STATIC",
+    "DYNAMIC",
+    "INTEGRATION"
+  ],
+  "validity_requirements": [
+    "BUILD_SUCCESS",
+    "SERVER_START_SUCCESS",
+    "SECURITY_VIOLATION_CONFIRMED"
+  ],
+  "implementation_status": "IMPLEMENTED_FULL",
+  "in_pilot": false,
+  "in_full_run": true
+}

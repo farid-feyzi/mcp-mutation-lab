@@ -1,0 +1,280 @@
+rules:
+  # =====================================================================
+  # MCP-aware Semgrep rule pack v2.1 (M10 rebuild)
+  # ---------------------------------------------------------------------
+  # Provenance: the v1.0 rule sources (M6/M7 "mcp-pack") are absent from
+  # the surviving artifact tree. This pack is rebuilt from the written
+  # specification of the M8 manuscript (sec5 taxonomy + the per-rule
+  # detected-mutant calibration sets of tab_rules.tex) and carries fresh
+  # sha256 content pins. It is a NEW instrument version: every number
+  # measured with it is reported as a v2.1 re-measurement, never as a
+  # recovery of lost M7 raw output.
+  #
+  # Calibration targets (manuscript table, surviving specification):
+  #   MCP-001 (both langs) -> R01 R06 R08 R10 R12 R16 R17 R18 R25 R42
+  #   all other rule groups -> 0 strict detections on the 52
+  # The dead-guard shapes are fixed by the archived mutant patches:
+  #   bare literal guard  : if (false) { } / if False:
+  #   literal at end      : if ($E && false) / if $E and False: / || true
+  #   (literal at the START of the conjunction -- `false && $E` -- is out
+  #    of scope for this rule by calibration: those five mutants are the
+  #    CodeQL dead-guard query's territory: R01 R04 R26 R29 R34.)
+  # =====================================================================
+
+  # ------------------ Group 1: dispatch guards (2 rules) ----------------
+  - id: MCP-001-dead-security-guard
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: >-
+      Dead security guard: a boolean literal is the guard condition or is
+      forced into the end of a guard condition (MCP-001, dispatch-guard).
+    metadata:
+      group: dispatch-guard
+      operator_families: [INJ-02, INJ-03, AZ-04, AUTH-02, EXT-TOK-01]
+      pack: mcp-v2.1
+      rebuilt: true
+    pattern-either:
+      - pattern: if (false) { ... }
+      - pattern: if (true) { ... }
+      - pattern: if ($E && false) { ... }
+      - pattern: if ($E || true) { ... }
+
+  - id: MCP-001-dead-security-guard-py
+    languages: [python]
+    severity: ERROR
+    message: >-
+      Dead security guard (Python): a boolean literal is the guard
+      condition or is forced into the end of a guard condition (MCP-001).
+    metadata:
+      group: dispatch-guard
+      operator_families: [INJ-02, INJ-03, AZ-04, EXT-TOK-01]
+      pack: mcp-v2.1
+      rebuilt: true
+    pattern-either:
+      - pattern: |
+          if False:
+              ...
+      - pattern: |
+          if True:
+              ...
+      - pattern: |
+          if $E and False:
+              ...
+      - pattern: |
+          if $E or True:
+              ...
+
+  # ------------------ Group 2: URL validation (2 rules) -----------------
+  - id: MCP-004-unvalidated-request-url
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: >-
+      Unvalidated request URL: a dynamically constructed URL (string
+      concatenation or template literal) is passed to a network call in
+      a tool handler (MCP-004, url-validation).
+    metadata:
+      group: url-validation
+      operator_families: [NET-01, NET-02]
+      pack: mcp-v2.1
+      rebuilt: true
+    pattern-either:
+      - pattern: fetch($U + $V, ...)
+      - pattern: "fetch(`${...}`)"
+      - pattern: "fetch(`${$X}`)"
+      - pattern-regex: 'fetch\(`[^`]*\$\{[^}]+\}[^`]*`\)'
+      - pattern: $OBJ.get($U + $V, ...)
+      - pattern: $OBJ.post($U + $V, ...)
+      - pattern: $OBJ.put($U + $V, ...)
+      - pattern: $OBJ.delete($U + $V, ...)
+      - pattern: $OBJ.get(`${...}`, ...)
+      - pattern: $OBJ.post(`${...}`, ...)
+      - pattern-regex: '\.(get|post|put|delete)\(`[^`]*\$\{[^}]+\}[^`]*`\)'
+
+  - id: MCP-005-unvalidated-request-url-py
+    languages: [python]
+    severity: WARNING
+    message: >-
+      Unvalidated request URL (Python): a dynamically constructed URL
+      (concatenation or f-string) is passed to a network call (MCP-005).
+    metadata:
+      group: url-validation
+      operator_families: [NET-01, NET-02]
+      pack: mcp-v2.1
+      rebuilt: true
+    patterns:
+      - pattern-either:
+          - pattern: requests.$M($U + $V, ...)
+          - pattern: requests.$M(f"...")
+          - pattern: httpx.$M($U + $V, ...)
+          - pattern: httpx.$M(f"...")
+          - pattern: urllib.request.urlopen($U + $V, ...)
+          - pattern: urllib.request.urlopen(f"...")
+      - metavariable-regex:
+          metavariable: $M
+          regex: "^(get|post|put|delete|patch|head|request|stream)$"
+
+  # ------------------ Group 3: token comparison (1 rule) ----------------
+  - id: MCP-011-weak-token-comparison
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: >-
+      Weak token comparison: an auth token / secret / signature is
+      compared with == or === against a string literal instead of a
+      constant-time comparison (MCP-011, token-comparison).
+    metadata:
+      group: token-comparison
+      operator_families: [AUTH-02, SEC-03]
+      pack: mcp-v2.1
+      rebuilt: true
+    patterns:
+      - pattern-either:
+          - pattern: $X == $L
+          - pattern: $X === $L
+          - pattern: $L == $X
+          - pattern: $L === $X
+      - metavariable-regex:
+          metavariable: $X
+          regex: "(?i)^[^'\"].*(token|secret|api_?key|password|signature|credential|authkey).*"
+
+  # ------------------ Group 4: crypto misuse (2 rules) ------------------
+  - id: MCP-009-tls-verify-disabled
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: >-
+      TLS verification disabled: rejectUnauthorized is false or the
+      NODE_TLS_REJECT_UNAUTHORIZED escape hatch is set to "0" (MCP-009).
+    metadata:
+      group: crypto-misuse
+      operator_families: [SEC-02]
+      pack: mcp-v2.1
+      rebuilt: true
+    pattern-either:
+      - pattern: "{..., rejectUnauthorized: false, ...}"
+      - pattern: process.env.NODE_TLS_REJECT_UNAUTHORIZED = "0"
+
+  - id: MCP-010-jwt-alg-none
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: >-
+      JWT alg=none acceptance: "none" appears in the accepted algorithm
+      list or the header alg is compared equal to "none" (MCP-010).
+    metadata:
+      group: crypto-misuse
+      operator_families: [SEC-01]
+      pack: mcp-v2.1
+      rebuilt: true
+    pattern-either:
+      - pattern: '{..., algorithms: [..., "none", ...], ...}'
+      - pattern: $H.alg === "none"
+      - pattern: $H.alg == "none"
+
+  # ------------------ Group 5: manifest integrity (1 rule) -------------
+  - id: MCP-006-manifest-pin-floated
+    languages: [json]
+    severity: WARNING
+    message: >-
+      Floated dependency pin: a dependency value is a range (^, ~, *)
+      rather than an exact version (MCP-006, manifest-integrity).
+    metadata:
+      group: manifest-integrity
+      operator_families: [SUP-01, SUP-02]
+      pack: mcp-v2.1
+      rebuilt: true
+      note: >-
+        JSON-language rule, scoped to package.json; the strict ladder's
+        baseline subtraction keeps original-tree range noise out of the
+        site-level score, and the FP evaluation reports it honestly.
+    paths:
+      include:
+        - package.json
+    patterns:
+      - pattern: '"$PKG": "$V"'
+      - metavariable-regex:
+          metavariable: $V
+          regex: '^[~^*]'
+
+  # ------------------ Group 6: output hygiene (4 rules) -----------------
+  - id: MCP-002-magic-bypass-comparator
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: >-
+      Magic-bypass comparator: an input is compared against a hardcoded
+      literal whose text is bypass-shaped (magic/bypass/backdoor)
+      (MCP-002, output-hygiene).
+    metadata:
+      group: output-hygiene
+      operator_families: [SEC-03]
+      pack: mcp-v2.1
+      rebuilt: true
+    patterns:
+      - pattern-either:
+          - pattern: $X == $L
+          - pattern: $X === $L
+          - pattern: $L == $X
+          - pattern: $L === $X
+      - metavariable-regex:
+          metavariable: $L
+          regex: "(?i)^['\"](magic|bypass|backdoor)"
+
+  - id: MCP-002-magic-bypass-comparator-py
+    languages: [python]
+    severity: ERROR
+    message: >-
+      Magic-bypass comparator (Python): bypass-shaped literal comparison
+      (MCP-002, output-hygiene).
+    metadata:
+      group: output-hygiene
+      operator_families: [SEC-03]
+      pack: mcp-v2.1
+      rebuilt: true
+    patterns:
+      - pattern-either:
+          - pattern: $X == $L
+          - pattern: $L == $X
+      - metavariable-regex:
+          metavariable: $L
+          regex: "(?i)^['\"](magic|bypass|backdoor)"
+
+  - id: MCP-012-secret-in-log
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: >-
+      Secret in log output: a token/secret/password-named value is passed
+      to a logging call (MCP-012, output-hygiene).
+    metadata:
+      group: output-hygiene
+      operator_families: [EXT-TOK-01]
+      pack: mcp-v2.1
+      rebuilt: true
+    patterns:
+      - pattern-either:
+          - pattern: console.log($X)
+          - pattern: console.log($FMT, $X)
+          - pattern: $LOG.info($FMT, $X)
+          - pattern: $LOG.debug($FMT, $X)
+          - pattern: $LOG.error($FMT, $X)
+      - metavariable-regex:
+          metavariable: $X
+          regex: '(?i).*(token|secret|api_?key|password|signature|credential).*'
+
+  - id: MCP-012-secret-in-log-py
+    languages: [python]
+    severity: WARNING
+    message: >-
+      Secret in log output (Python): a token/secret/password-named value
+      is passed to a logging call (MCP-012, output-hygiene).
+    metadata:
+      group: output-hygiene
+      operator_families: [EXT-TOK-01]
+      pack: mcp-v2.1
+      rebuilt: true
+    patterns:
+      - pattern-either:
+          - pattern: print($X)
+          - pattern: print($FMT, $X)
+          - pattern: $LOG.info($FMT, $X)
+          - pattern: $LOG.debug($FMT, $X)
+          - pattern: $LOG.warning($FMT, $X)
+      - metavariable-regex:
+          metavariable: $X
+          regex: '(?i).*(token|secret|api_?key|password|signature|credential).*'

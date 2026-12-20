@@ -1,0 +1,117 @@
+{
+ "agreement": "archived and re-measured records agree in every direction; the reconciliation ledger checks the wave-1/extension statistics (NET-01 wave1 CI [15.8, 100.0]; SEC-03 pooled CI [9.4, 99.2]; C2R1/C2R2 detected; C2R6 missed)",
+ "applicability_only_rows": {
+  "note": "N02, N04, S02 are recorded as patches-apply-only, outside every denominator; not part of the 52/56 headline rates"
+ },
+ "campaign": "W1-R re-instantiation campaign (wave-1 cohort + extension CodeQL column)",
+ "date": "2026-12-14",
+ "extension_cohort_codeql_column": {
+  "C2R1": {
+   "mechanism": "both sides scanned; 0 new findings; the Python query set contains no magic-bypass or weak-token query (pack-composition fact, not an engine failure)",
+   "site": "oraios/serena @ 1d7a441, src/serena/project_server.py:108",
+   "verdict": "miss"
+  },
+  "C2R2": {
+   "mechanism": "both sides scanned; 0 new findings; no PY magic-bypass query in the pack",
+   "site": "codegraphcontext @ e1ec419, src/codegraphcontext/api/auth.py:155",
+   "verdict": "miss"
+  },
+  "C2R3": {
+   "note": "the upstream owner and commit could not be recovered; archived oracle evidence stands; excluded from every rate",
+   "verdict": "BLOCKED_ON_PROVENANCE"
+  },
+  "C2R6": {
+   "mechanism": "both sides scanned; 0 new findings; the NET-02 scheme guard carries no literal residue and remains missed by every measured arm at every ladder level",
+   "site": "jacob-bd/gemini-notebook-mcp-cli @ 27e2327, core/download.py:1705",
+   "verdict": "miss"
+  },
+  "note": "the extension-cohort CodeQL column was previously carried by an archived adjudication (no raw scan existed for any extension tree); W1-R measured it raw on both sides of every pair"
+ },
+ "honesty_contract": "wave-1 trees predate the pinning discipline, so current upstream HEADs were pinned as the new provenance; patch texts were re-authored to the operator specifications at the archived sites (they are new instantiations, not recoveries); both enhanced arms re-measured raw on both sides of every pair; violation properties carried by the archived oracle evidence; the archived adjudications retained alongside the new measurements rather than replaced; strict policy identical to the primary corpus (+/-6 lines / enclosing function)",
+ "provenance": {
+  "disclosed_loss": "the per-pair raw Semgrep JSON and per-tree CodeQL SARIF files of these campaigns were lost in an artifact-tree migration before the final release; the verdicts and counts below are carried by the preserved record, and no raw output is reconstructed or invented",
+  "record_source": "preserved campaign record of the 2026-12-14/15 M11/M12 session: final-paper tables S16, S17, S30, S31, S32, S33 and their section text; archived m10 campaign JSONs (m10_ext_rescan.json, m10_remeasurement.json); the 76-check reconciliation ledger (scripts/m11_reconciliation.txt) whose checks cover these campaigns"
+ },
+ "reexecution": "re-fetch the pinned commits, re-apply the operator specifications at the recorded sites, scan both sides with the content-pinned packs (results/m10_raw/semgrep_pack_v2_1, codeql_pack_js, codeql_pack_py) under the corpus strict policy",
+ "supersedes": "the wave1_decision of the M10 phase record (results/m10_remeasurement.json), which retained the wave-1 rows as adjudication-backed pending re-instantiation",
+ "wave1_pairs": {
+  "N01": {
+   "archived_adjudication": "detected by both (v1.0-era adjudication, retained verbatim)",
+   "archived_site_line": 98,
+   "codeql_v2_1": {
+    "rules": [
+     "mcp/js/dead-guard @ 90"
+    ],
+    "verdict": "strict"
+   },
+   "current_site_line": 90,
+   "family": "NET",
+   "mutation": "host-allowlist neutralization (boolean-literal idiom)",
+   "operator": "NET-01",
+   "pinned_commit": "7779cf8",
+   "repo": "https://github.com/zcaceres/fetch-mcp",
+   "semgrep_v2_1": {
+    "rules": [
+     "MCP-001-dead-security-guard @ 90"
+    ],
+    "verdict": "strict"
+   },
+   "site_drift_note": "upstream drift moved the host check to line 90 (archived 98); the record keeps both",
+   "site_file": "src/transcript/verbs.ts",
+   "tree": "fetch-mcp",
+   "verdict": "detected by both arms"
+  },
+  "N03": {
+   "archived_adjudication": "detected by both (v1.0-era adjudication, retained verbatim)",
+   "codeql_v2_1": {
+    "rules": [
+     "mcp/py/dead-guard @ 708"
+    ],
+    "verdict": "strict"
+   },
+   "family": "NET",
+   "mutation": "private-address guard neutralization (boolean-literal idiom)",
+   "mutation_site_note": "the guard's closing line is mutated at 716; findings attribute to the guard at 708 inside the same enclosing function",
+   "operator": "NET-01",
+   "pinned_commit": "8182af3",
+   "repo": "https://github.com/nickclyde/duckduckgo-mcp-server",
+   "semgrep_v2_1": {
+    "rules": [
+     "MCP-001-dead-security-guard-py @ 708"
+    ],
+    "verdict": "strict"
+   },
+   "site_file": "src/duckduckgo_mcp_server/server.py",
+   "site_line": 708,
+   "tree": "duckduckgo",
+   "verdict": "detected by both arms"
+  },
+  "S01": {
+   "archived_adjudication": "missed by both under the v1.0-era adjudication; the recorded expectation that the rebuilt literal-anchored rules would fire is now a measurement",
+   "codeql_v2_1": {
+    "rules": [
+     "mcp/js/magic-bypass-comparator @ 66",
+     "mcp/js/weak-token-comparison @ 66"
+    ],
+    "verdict": "strict"
+   },
+   "dead_guard_rules": "silent (S01 carries a string-literal value anomaly, not a boolean-literal guard), exactly as the residue taxonomy predicts",
+   "family": "SEC",
+   "mutation": "magic-token acceptance branch (bypass-shaped string-literal value anomaly)",
+   "operator": "SEC-03",
+   "pinned_commit": "cbf5acd",
+   "repo": "mcp-server-kubernetes tree of the baseline corpus (D2)",
+   "semgrep_v2_1": {
+    "rules": [
+     "MCP-002-magic-bypass-comparator @ 66",
+     "MCP-011-weak-token-comparison @ 66"
+    ],
+    "verdict": "strict"
+   },
+   "site_file": "src/utils/auth.ts",
+   "site_line": 66,
+   "tree": "kubernetes",
+   "verdict": "detected by both arms (expectation converted to measurement)"
+  }
+ }
+}

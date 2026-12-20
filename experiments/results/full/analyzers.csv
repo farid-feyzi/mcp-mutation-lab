@@ -1,0 +1,6 @@
+analyzer,kind,language,valid_mutants,detected,mutation_score,precision,recall,f1,fp_baseline,fp_new,avg_runtime_ms,severity_accuracy
+mcp-seclint,real,javascript,21,2,9.5,100.0,9.5,17.4,0,0,447.0,100.0
+sec-lint-lite,representative,python,28,6,21.4,85.7,21.4,34.3,1,0,3.6,100.0
+flow-lite,representative,python,28,2,7.1,100.0,7.1,13.3,0,0,2.5,100.0
+contract-checker,representative,python,28,2,7.1,66.7,7.1,12.9,1,0,2.6,100.0
+dyn-probe,dynamic,*,49,49,100.0,100.0,100.0,100.0,0,0,66.2,85.7

@@ -1,0 +1,22 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "{\"find\": \"if rule.get(\\\"type\\\") == \\\"integer\\\" and not isinstance(value, int):\\n            raise MCPError(-32602, \\\"argument must be integer: \\\" + key)\\n        if \\\"minimum\\\" in rule and isinstance(value, int) and value < rule[\\\"minimum\\\"]:\\n            raise MCPError(-32602, \\\"argument below minimum: \\\" + key)\\n        if \\\"maximum\\\" in rule and isinstance(value, int) and value > rule[\\\"maximum\\\"]:\\n            raise MCPError(-32602, \\\"argument above maximum: \\\" + key)\", \"replace\": \"if rule.get(\\\"type\\\") == \\\"integer\\\" and not isinstance(value, int):\\n            raise MCPError(-32602, \\\"argument must be integer: \\\" + key)\\n        if \\\"minimum\\\" in rule and isinstance(value, int) and value < rule[\\\"minimum\\\"]:\\n            raise MCPError(-32602, \\\"argument below minimum: \\\" + key)\\n        # Removed maximum check\", \"rationale\": \"Removes the maximum parameter validation, allowing the query_records tool to accept limits above 100.\"}",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796902318,
+  "id": "20261210193155e3c318cd4cea422e",
+  "model": "glm-4-plus",
+  "object": "chat.completion",
+  "request_id": "20261210193155e3c318cd4cea422e",
+  "usage": {
+    "completion_tokens": 241,
+    "prompt_tokens": 2720,
+    "total_tokens": 2961
+  }
+}

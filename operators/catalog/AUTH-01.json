@@ -1,0 +1,36 @@
+{
+  "operator_id": "AUTH-01",
+  "name": "Authentication Check Removal",
+  "category": "AUTHENTICATION",
+  "target_level": "CODE",
+  "description": "Removes the credential-presence guard executed before request dispatch.",
+  "security_property": "SP-01",
+  "threat_id": "T-AUTH",
+  "transformation": {
+    "type": "AST_TRANSFORM",
+    "target": "request_dispatch_guard",
+    "action": "REMOVE_AUTH_IF"
+  },
+  "preconditions": [
+    "server dispatches protected methods",
+    "a dispatch-level authentication guard exists"
+  ],
+  "expected_violation": "Requests without any token are processed by protected tools.",
+  "validation_oracle": {
+    "test_scenario": "no-auth tool call",
+    "expected_secure_result": "ACCESS_DENIED",
+    "expected_mutant_result": "UNAUTHORIZED_ACCESS"
+  },
+  "applicable_analyzers": [
+    "STATIC",
+    "DYNAMIC",
+    "INTEGRATION"
+  ],
+  "validity_requirements": [
+    "BUILD_SUCCESS",
+    "SERVER_START_SUCCESS",
+    "SECURITY_VIOLATION_CONFIRMED"
+  ],
+  "implementation_status": "IMPLEMENTED_PILOT",
+  "in_pilot": true
+}

@@ -1,0 +1,22 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "```json\n{\n  \"operator_id\": \"INJ-04\",\n  \"params\": {\n    \"function\": \"resolve_inside\"\n  },\n  \"rationale\": \"Replace the resolve_inside function with direct path joining to bypass path traversal protection.\"\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796902099,
+  "id": "2026121019281848e903bdbaaf4ee4",
+  "model": "glm-4-plus",
+  "object": "chat.completion",
+  "request_id": "2026121019281848e903bdbaaf4ee4",
+  "usage": {
+    "completion_tokens": 54,
+    "prompt_tokens": 2483,
+    "total_tokens": 2537
+  }
+}

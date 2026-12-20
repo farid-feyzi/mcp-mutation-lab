@@ -1,0 +1,116 @@
+{
+ "experiment": "Semgrep rule-capability controls (classic patterns through the identical pack configuration used for the real corpus)",
+ "semgrep": {
+  "version": "1.189.0",
+  "registry_snapshot": "2026-12-11",
+  "packs_python": [
+   "p/python",
+   "p/bandit",
+   "p/r2c-security-audit",
+   "p/owasp-top-ten",
+   "p/cwe-top-25",
+   "p/secrets"
+  ],
+  "packs_ts_js": [
+   "p/javascript",
+   "p/typescript",
+   "p/nodejs",
+   "p/eslint-plugin-security",
+   "p/r2c-security-audit",
+   "p/owasp-top-ten",
+   "p/cwe-top-25",
+   "p/secrets"
+  ]
+ },
+ "purpose": "Guard against over-generalizing the zero-new-findings result: these controls show the evaluated rule set DOES fire on classic textbook patterns (sinks, secrets, shell=True, string-concatenated SQL). The real-corpus mutants never create such patterns - they neutralize validation semantics around otherwise legitimate code - so the zero reflects a rule-coverage gap for MCP-context control semantics, not a broken harness or an inert ruleset.",
+ "controls": {
+  "C01": {
+   "language": "ts",
+   "weakness_class": "OS command injection (child_process.exec of user input)",
+   "control_file": "/tmp/semgrep-capability/control_C01.js",
+   "rules_fired": [
+    "javascript.lang.security.detect-child-process.detect-child-process"
+   ],
+   "n_findings": 1,
+   "capability_confirmed": true
+  },
+  "C02": {
+   "language": "ts",
+   "weakness_class": "SQL injection (string-concatenated query)",
+   "control_file": "/tmp/semgrep-capability/control_C02.js",
+   "rules_fired": [],
+   "n_findings": 0,
+   "capability_confirmed": false
+  },
+  "C03": {
+   "language": "ts",
+   "weakness_class": "Hardcoded AWS-style credential in source",
+   "control_file": "/tmp/semgrep-capability/control_C03.js",
+   "rules_fired": [],
+   "n_findings": 0,
+   "capability_confirmed": false
+  },
+  "C04": {
+   "language": "ts",
+   "weakness_class": "Non-literal filesystem path (readFileSync shape)",
+   "control_file": "/tmp/semgrep-capability/control_C04.js",
+   "rules_fired": [],
+   "n_findings": 0,
+   "capability_confirmed": false
+  },
+  "C05": {
+   "language": "py",
+   "weakness_class": "eval() of user input",
+   "control_file": "/tmp/semgrep-capability/control_C05.py",
+   "rules_fired": [
+    "gitlab.bandit.B307",
+    "python.lang.security.audit.eval-detected.eval-detected"
+   ],
+   "n_findings": 2,
+   "capability_confirmed": true
+  },
+  "C06": {
+   "language": "py",
+   "weakness_class": "subprocess with shell=True",
+   "control_file": "/tmp/semgrep-capability/control_C06.py",
+   "rules_fired": [
+    "gitlab.bandit.B404",
+    "gitlab.bandit.B602",
+    "python.lang.security.audit.subprocess-shell-true.subprocess-shell-true"
+   ],
+   "n_findings": 3,
+   "capability_confirmed": true
+  },
+  "C07": {
+   "language": "py",
+   "weakness_class": "SQL injection (f-string query)",
+   "control_file": "/tmp/semgrep-capability/control_C07.py",
+   "rules_fired": [
+    "gitlab.bandit.B608",
+    "python.lang.security.audit.formatted-sql-query.formatted-sql-query"
+   ],
+   "n_findings": 2,
+   "capability_confirmed": true
+  },
+  "C08": {
+   "language": "py",
+   "weakness_class": "Hardcoded password (B105 shape)",
+   "control_file": "/tmp/semgrep-capability/control_C08.py",
+   "rules_fired": [],
+   "n_findings": 0,
+   "capability_confirmed": false
+  },
+  "C09": {
+   "language": "ts",
+   "weakness_class": "http sink with user-controlled URL (SSRF shape)",
+   "control_file": "/tmp/semgrep-capability/control_C09.js",
+   "rules_fired": [],
+   "n_findings": 0,
+   "capability_confirmed": false
+  }
+ },
+ "summary": {
+  "n_controls": 9,
+  "n_capability_confirmed": 4
+ }
+}

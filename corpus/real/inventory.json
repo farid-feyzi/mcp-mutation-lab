@@ -1,0 +1,2674 @@
+[
+ {
+  "id": "fetch",
+  "repo": "servers",
+  "repo_url": "https://github.com/servers",
+  "commit": "e849e7cd1967",
+  "source_dir": "src/fetch",
+  "language": "python",
+  "domain": "API/network",
+  "loc": 2709,
+  "sdk": "Python MCP SDK",
+  "tools_detected": [],
+  "control_classes": [
+   "command-exec",
+   "env-secret",
+   "output-filter",
+   "path-validation",
+   "replay-registry",
+   "schema-constraint",
+   "scope-check",
+   "sql-construction"
+  ],
+  "controls": [
+   {
+    "class": "env-secret",
+    "file": "src/fetch/src/mcp_server_fetch/__init__.py",
+    "line": 69,
+    "snippet": "os.environ[TIMEOUT_ENV] = str(args.timeout_ms)"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/fetch/src/mcp_server_fetch/allowlist.py",
+    "line": 41,
+    "snippet": "wildcard = value.startswith(\"*.\")"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/fetch/src/mcp_server_fetch/pinning.py",
+    "line": 99,
+    "snippet": "resolved = await asyncio.wait_for(self._resolve(host), timeout)"
+   },
+   {
+    "class": "command-exec",
+    "file": "src/fetch/src/mcp_server_fetch/readability_js.py",
+    "line": 2,
+    "snippet": "# Node.js in a subprocess the server controls, instead of through readabilipy's"
+   },
+   {
+    "class": "replay-registry",
+    "file": "src/fetch/src/mcp_server_fetch/readability_js.py",
+    "line": 26,
+    "snippet": "# `npm install` on first use, which reaches the npm registry during a tool call"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/fetch/src/mcp_server_fetch/readability_js.py",
+    "line": 88,
+    "snippet": "return Path(readabilipy.__file__).parent / \"javascript\""
+   },
+   {
+    "class": "schema-constraint",
+    "file": "src/fetch/src/mcp_server_fetch/readability_js.py",
+    "line": 93,
+    "snippet": "print(f\"mcp-server-fetch: {message}\", file=sys.stderr, flush=True)"
+   },
+   {
+    "class": "replay-registry",
+    "file": "src/fetch/src/mcp_server_fetch/server.py",
+    "line": 146,
+    "snippet": "# IPv6 global unicast (RFC 4291 2.4, IANA's IPv6 address space registry). The"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/fetch/src/mcp_server_fetch/server.py",
+    "line": 299,
+    "snippet": "if proxy_url.lower().startswith(\"socks://\"):"
+   },
+   {
+    "class": "env-secret",
+    "file": "src/fetch/src/mcp_server_fetch/server.py",
+    "line": 307,
+    "snippet": "value = os.environ.get(name)"
+   },
+   {
+    "class": "schema-constraint",
+    "file": "src/fetch/src/mcp_server_fetch/server.py",
+    "line": 342,
+    "snippet": "# cannot make the server buffer all of it. `max_length` cannot do this: it"
+   },
+   {
+    "class": "output-filter",
+    "file": "src/fetch/src/mcp_server_fetch/server.py",
+    "line": 505,
+    "snippet": "_NOT_WEB_TEXT_CODECS = (\"idna\", \"punycode\", \"unicode-escape\", \"raw-unicode-escape\")"
+   },
+   {
+    "class": "sql-construction",
+    "file": "src/fetch/src/mcp_server_fetch/server.py",
+    "line": 1026,
+    "snippet": "read_only_hint=True,"
+   },
+   {
+    "class": "schema-constraint",
+    "file": "src/fetch/src/mcp_server_fetch/simplify.py",
+    "line": 215,
+    "snippet": "content = markdownify.MarkdownConverter(heading_style=markdownify.ATX).convert_soup("
+   },
+   {
+    "class": "path-validation",
+    "file": "src/fetch/src/mcp_server_fetch/simplify.py",
+    "line": 365,
+    "snippet": "str(Path(__file__).parent),"
+   },
+   {
+    "class": "env-secret",
+    "file": "src/fetch/src/mcp_server_fetch/timeout.py",
+    "line": 51,
+    "snippet": "value = os.environ.get(TIMEOUT_ENV, \"\").strip()"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/fetch/src/mcp_server_fetch/title.py",
+    "line": 19,
+    "snippet": "# The marker `simplify.FAILED` starts with, returned when a page simplifies"
+   },
+   {
+    "class": "output-filter",
+    "file": "src/fetch/src/mcp_server_fetch/title.py",
+    "line": 24,
+    "snippet": "# escapes, Sphinx's \"\u00b6\" permalink and other punctuation are ignored, but word"
+   },
+   {
+    "class": "env-secret",
+    "file": "src/fetch/src/mcp_server_fetch/transport.py",
+    "line": 32,
+    "snippet": "def http_endpoint(env: Mapping[str, str] = os.environ) -> tuple[str, int]:"
+   },
+   {
+    "class": "scope-check",
+    "file": "src/fetch/src/mcp_server_fetch/transport.py",
+    "line": 68,
+    "snippet": "Headers(scope=scope).get(\"origin\")"
+   },
+   {
+    "class": "replay-registry",
+    "file": "src/fetch/src/mcp_server_fetch/transport.py",
+    "line": 88,
+    "snippet": "# (resultType, ttlMs, cacheScope) filled in by the SDK."
+   }
+  ]
+ },
+ {
+  "id": "git",
+  "repo": "servers",
+  "repo_url": "https://github.com/servers",
+  "commit": "e849e7cd1967",
+  "source_dir": "src/git",
+  "language": "python",
+  "domain": "Version control",
+  "loc": 4023,
+  "sdk": "Python MCP SDK",
+  "tools_detected": [],
+  "control_classes": [
+   "auth-guard",
+   "env-secret",
+   "output-filter",
+   "ownership",
+   "path-validation",
+   "replay-registry",
+   "schema-constraint",
+   "scope-check",
+   "sql-construction"
+  ],
+  "controls": [
+   {
+    "class": "replay-registry",
+    "file": "src/git/src/mcp_server_git/server.py",
+    "line": 36,
+    "snippet": "from functools import cache, wraps"
+   },
+   {
+    "class": "schema-constraint",
+    "file": "src/git/src/mcp_server_git/server.py",
+    "line": 66,
+    "snippet": "RepoPath = Annotated[str, Field(description=\"The path to the Git repository.\")]"
+   },
+   {
+    "class": "output-filter",
+    "file": "src/git/src/mcp_server_git/server.py",
+    "line": 115,
+    "snippet": "path at or above 0x80 prints as an octal escape (`\"\\\\346\\\\227\\\\245.txt\"`),"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/git/src/mcp_server_git/server.py",
+    "line": 256,
+    "snippet": "if key.startswith(\"hook.\") and key.endswith((\".command\", \".event\")):"
+   },
+   {
+    "class": "env-secret",
+    "file": "src/git/src/mcp_server_git/server.py",
+    "line": 341,
+    "snippet": "base = int(os.environ.get(\"GIT_CONFIG_COUNT\", \"0\"))"
+   },
+   {
+    "class": "ownership",
+    "file": "src/git/src/mcp_server_git/server.py",
+    "line": 400,
+    "snippet": "`GIT_DIR=.git` in its directory, so no upward search or ownership check"
+   },
+   {
+    "class": "scope-check",
+    "file": "src/git/src/mcp_server_git/server.py",
+    "line": 801,
+    "snippet": "applied = applied or (scope == \"command\" and value == os.devnull)"
+   },
+   {
+    "class": "auth-guard",
+    "file": "src/git/src/mcp_server_git/server.py",
+    "line": 2997,
+    "snippet": "SSH username names the account and authenticates nothing, so it stays,"
+   },
+   {
+    "class": "sql-construction",
+    "file": "src/git/src/mcp_server_git/server.py",
+    "line": 3172,
+    "snippet": "read_only_hint=True,"
+   },
+   {
+    "class": "env-secret",
+    "file": "src/git/src/mcp_server_git/transport.py",
+    "line": 32,
+    "snippet": "def http_endpoint(env: Mapping[str, str] = os.environ) -> tuple[str, int]:"
+   },
+   {
+    "class": "scope-check",
+    "file": "src/git/src/mcp_server_git/transport.py",
+    "line": 68,
+    "snippet": "Headers(scope=scope).get(\"origin\")"
+   },
+   {
+    "class": "replay-registry",
+    "file": "src/git/src/mcp_server_git/transport.py",
+    "line": 88,
+    "snippet": "# (resultType, ttlMs, cacheScope) filled in by the SDK."
+   }
+  ]
+ },
+ {
+  "id": "sqlite",
+  "repo": "servers-archived",
+  "repo_url": "https://github.com/servers-archived",
+  "commit": "9be4674d1ddf",
+  "source_dir": "src/sqlite",
+  "language": "python",
+  "domain": "Database",
+  "loc": 411,
+  "sdk": "Python MCP SDK",
+  "tools_detected": [],
+  "control_classes": [
+   "env-secret",
+   "path-validation",
+   "replay-registry",
+   "schema-constraint",
+   "sql-construction"
+  ],
+  "controls": [
+   {
+    "class": "env-secret",
+    "file": "src/sqlite/src/mcp_server_sqlite/server.py",
+    "line": 17,
+    "snippet": "if sys.platform == \"win32\" and os.environ.get('PYTHONIOENCODING') is None:"
+   },
+   {
+    "class": "sql-construction",
+    "file": "src/sqlite/src/mcp_server_sqlite/server.py",
+    "line": 40,
+    "snippet": "\"read_query\": Executes SELECT queries to read data from the database"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/sqlite/src/mcp_server_sqlite/server.py",
+    "line": 108,
+    "snippet": "self.db_path = str(Path(db_path).expanduser())"
+   },
+   {
+    "class": "schema-constraint",
+    "file": "src/sqlite/src/mcp_server_sqlite/server.py",
+    "line": 235,
+    "snippet": "role=\"user\","
+   },
+   {
+    "class": "replay-registry",
+    "file": "src/sqlite/src/mcp_server_sqlite/server.py",
+    "line": 241,
+    "snippet": "@server.list_tools()"
+   }
+  ]
+ },
+ {
+  "id": "postgres",
+  "repo": "servers-archived",
+  "repo_url": "https://github.com/servers-archived",
+  "commit": "9be4674d1ddf",
+  "source_dir": "src/postgres",
+  "language": "python",
+  "domain": "Database",
+  "loc": 0,
+  "sdk": "raw JSON-RPC/custom",
+  "tools_detected": [],
+  "control_classes": [],
+  "controls": []
+ },
+ {
+  "id": "mysql-mcp",
+  "repo": "mysql_mcp_server",
+  "repo_url": "https://github.com/mysql_mcp_server",
+  "commit": "943ce8381637",
+  "source_dir": "src",
+  "language": "python",
+  "domain": "Database",
+  "loc": 674,
+  "sdk": "Python MCP SDK",
+  "tools_detected": [],
+  "control_classes": [
+   "command-exec",
+   "env-secret",
+   "output-filter",
+   "path-validation",
+   "replay-registry",
+   "schema-constraint",
+   "sql-construction"
+  ],
+  "controls": [
+   {
+    "class": "command-exec",
+    "file": "src/mysql_mcp_server/server.py",
+    "line": 8,
+    "snippet": "import subprocess"
+   },
+   {
+    "class": "env-secret",
+    "file": "src/mysql_mcp_server/server.py",
+    "line": 63,
+    "snippet": "use_ssh = os.getenv(\"MYSQL_SSH_ENABLE\", \"false\").lower() == \"true\""
+   },
+   {
+    "class": "path-validation",
+    "file": "src/mysql_mcp_server/server.py",
+    "line": 79,
+    "snippet": "safe_ssh_key = os.path.basename(ssh_key) if ssh_key else None"
+   },
+   {
+    "class": "sql-construction",
+    "file": "src/mysql_mcp_server/server.py",
+    "line": 207,
+    "snippet": "cursor.execute(\"SHOW DATABASES\")"
+   },
+   {
+    "class": "replay-registry",
+    "file": "src/mysql_mcp_server/server.py",
+    "line": 295,
+    "snippet": "@app.list_tools()"
+   },
+   {
+    "class": "schema-constraint",
+    "file": "src/mysql_mcp_server/server.py",
+    "line": 320,
+    "snippet": "title=\"Execute SQL\","
+   },
+   {
+    "class": "output-filter",
+    "file": "src/mysql_mcp_server/server.py",
+    "line": 384,
+    "snippet": "# repr() escapes CR/LF so caller-supplied values can't forge log lines."
+   }
+  ]
+ },
+ {
+  "id": "filesystem",
+  "repo": "servers",
+  "repo_url": "https://github.com/servers",
+  "commit": "e849e7cd1967",
+  "source_dir": "src/filesystem",
+  "language": "typescript",
+  "domain": "File management",
+  "loc": 23361,
+  "sdk": "TypeScript MCP SDK",
+  "tools_detected": [
+   "empty",
+   "file",
+   "flip",
+   "list_allowed_directories",
+   "nested",
+   "node_modules",
+   "other",
+   "read_text_file",
+   "src",
+   "srclink",
+   "write_file"
+  ],
+  "control_classes": [
+   "command-exec",
+   "env-secret",
+   "output-filter",
+   "path-validation",
+   "replay-registry",
+   "sql-construction"
+  ],
+  "controls": [
+   {
+    "class": "path-validation",
+    "file": "src/filesystem/__tests__/allowed-directories.test.ts",
+    "line": 15,
+    "snippet": "import { describeAllowedDirectories } from \"../allowed-directories.js\";"
+   },
+   {
+    "class": "replay-registry",
+    "file": "src/filesystem/__tests__/allowed-directories.test.ts",
+    "line": 25,
+    "snippet": "const ROOTS = { roots: { listChanged: true } };"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/filesystem/__tests__/alternate-data-streams-host.test.ts",
+    "line": 38,
+    "snippet": "const file = path.join(dir, \"notes.txt\");"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/filesystem/__tests__/alternate-data-streams.test.ts",
+    "line": 16,
+    "snippet": "vi.mock(\"../version.js\", () => ({ SERVER_VERSION: \"0.0.0-test\" }));"
+   },
+   {
+    "class": "replay-registry",
+    "file": "src/filesystem/__tests__/append-file.test.ts",
+    "line": 41,
+    "snippet": "const { tools } = await client.listTools();"
+   },
+   {
+    "class": "sql-construction",
+    "file": "src/filesystem/__tests__/append-file.test.ts",
+    "line": 47,
+    "snippet": "readOnlyHint: false,"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/filesystem/__tests__/append-file.test.ts",
+    "line": 55,
+    "snippet": "const file = path.join(dir, \"log.txt\");"
+   },
+   {
+    "class": "command-exec",
+    "file": "src/filesystem/__tests__/append-file.test.ts",
+    "line": 169,
+    "snippet": "const { execFileSync } = await import(\"child_process\");"
+   },
+   {
+    "class": "env-secret",
+    "file": "src/filesystem/__tests__/append-file.test.ts",
+    "line": 316,
+    "snippet": "await fs.writeFile(path.join(outside, \"victim.txt\"), \"SECRET\");"
+   },
+   {
+    "class": "command-exec",
+    "file": "src/filesystem/__tests__/bin-smoke.test.ts",
+    "line": 9,
+    "snippet": "import { spawn } from \"node:child_process\";"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/filesystem/__tests__/bin-smoke.test.ts",
+    "line": 19,
+    "snippet": "const packageRoot = path.join(import.meta.dirname, \"..\");"
+   },
+   {
+    "class": "env-secret",
+    "file": "src/filesystem/__tests__/bin-smoke.test.ts",
+    "line": 43,
+    "snippet": "env: { ...process.env, ...env },"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/filesystem/__tests__/bounded-walk.test.ts",
+    "line": 3,
+    "snippet": "// realpath or readdir block for minutes, which no CI runner can reproduce, so"
+   },
+   {
+    "class": "output-filter",
+    "file": "src/filesystem/__tests__/bounded-walk.test.ts",
+    "line": 152,
+    "snippet": "expect(touched.filter((target) => target.startsWith(cloud))).toEqual([]);"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/filesystem/__tests__/confine-roots.test.ts",
+    "line": 19,
+    "snippet": "} from \"../allowed-directories.js\";"
+   },
+   {
+    "class": "replay-registry",
+    "file": "src/filesystem/__tests__/confine-roots.test.ts",
+    "line": 69,
+    "snippet": "{ capabilities: { roots: { listChanged: true } } },"
+   },
+   {
+    "class": "sql-construction",
+    "file": "src/filesystem/__tests__/confine-roots.test.ts",
+    "line": 228,
+    "snippet": "readOnly: false,"
+   },
+   {
+    "class": "replay-registry",
+    "file": "src/filesystem/__tests__/copy-file.test.ts",
+    "line": 41,
+    "snippet": "const { tools } = await client.listTools();"
+   },
+   {
+    "class": "sql-construction",
+    "file": "src/filesystem/__tests__/copy-file.test.ts",
+    "line": 47,
+    "snippet": "readOnlyHint: false,"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/filesystem/__tests__/copy-file.test.ts",
+    "line": 55,
+    "snippet": "const source = path.join(dir, \"a.txt\");"
+   },
+   {
+    "class": "command-exec",
+    "file": "src/filesystem/__tests__/copy-file.test.ts",
+    "line": 156,
+    "snippet": "const { execFileSync } = await import(\"child_process\");"
+   },
+   {
+    "class": "env-secret",
+    "file": "src/filesystem/__tests__/copy-file.test.ts",
+    "line": 210,
+    "snippet": "await fs.writeFile(secret, \"SECRET\");"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/filesystem/__tests__/directory-tree-depth.test.ts",
+    "line": 52,
+    "snippet": "await fs.mkdir(path.join(dir, \"a\", \"b\", \"c\"), { recursive: true });"
+   },
+   {
+    "class": "replay-registry",
+    "file": "src/filesystem/__tests__/directory-tree-depth.test.ts",
+    "line": 161,
+    "snippet": "const { tools } = await client.listTools();"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/filesystem/__tests__/edit-file-mismatch.test.ts",
+    "line": 11,
+    "snippet": "import { describeEditMismatch } from \"../lib.js\";"
+   },
+   {
+    "class": "replay-registry",
+    "file": "src/filesystem/__tests__/edit-file-mismatch.test.ts",
+    "line": 92,
+    "snippet": "const { tools } = await conn.client.listTools();"
+   },
+   {
+    "class": "replay-registry",
+    "file": "src/filesystem/__tests__/edit-oldtext-description.test.ts",
+    "line": 42,
+    "snippet": "const { tools } = await conn.client.listTools();"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/filesystem/__tests__/edit-oldtext-description.test.ts",
+    "line": 68,
+    "snippet": "const file = path.join(dir, \"sample.py\");"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/filesystem/__tests__/edit-trailing-newline.test.ts",
+    "line": 34,
+    "snippet": "file = path.join(dir, \"code.py\");"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/filesystem/__tests__/eras.test.ts",
+    "line": 24,
+    "snippet": "import { main } from \"../index.js\";"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/filesystem/__tests__/exclude-glob-prunes-dir.test.ts",
+    "line": 4,
+    "snippet": "// directory_tree used to realpath and readdir an excluded node_modules (breaking"
+   },
+   {
+    "class": "output-filter",
+    "file": "src/filesystem/__tests__/exclude-glob-prunes-dir.test.ts",
+    "line": 115,
+    "snippet": ".filter((target) =>"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/filesystem/__tests__/file-resources.test.ts",
+    "line": 23,
+    "snippet": "} from \"../server.js\";"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/filesystem/__tests__/helpers.ts",
+    "line": 17,
+    "snippet": "import { createServer } from \"../server.js\";"
+   },
+   {
+    "class": "output-filter",
+    "file": "src/filesystem/__tests__/helpers.ts",
+    "line": 96,
+    "snippet": "return text.split(\"\\n\").slice(1).filter(Boolean);"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/filesystem/__tests__/http.test.ts",
+    "line": 11,
+    "snippet": "import { mkdtemp, realpath, rm, writeFile } from \"node:fs/promises\";"
+   },
+   {
+    "class": "replay-registry",
+    "file": "src/filesystem/__tests__/http.test.ts",
+    "line": 41,
+    "snippet": "{ versionNegotiation, capabilities: { roots: { listChanged: true } } },"
+   },
+   {
+    "class": "env-secret",
+    "file": "src/filesystem/__tests__/http.test.ts",
+    "line": 48,
+    "snippet": "const saved = { HOST: process.env.HOST, PORT: process.env.PORT };"
+   },
+   {
+    "class": "replay-registry",
+    "file": "src/filesystem/__tests__/input-descriptions.test.ts",
+    "line": 81,
+    "snippet": "const { tools } = await conn.client.listTools();"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/filesystem/__tests__/input-descriptions.test.ts",
+    "line": 93,
+    "snippet": "await fs.mkdir(path.join(dir, \"node_modules\"));"
+   }
+  ]
+ },
+ {
+  "id": "memory",
+  "repo": "servers",
+  "repo_url": "https://github.com/servers",
+  "commit": "e849e7cd1967",
+  "source_dir": "src/memory",
+  "language": "typescript",
+  "domain": "File management",
+  "loc": 11649,
+  "sdk": "TypeScript MCP SDK",
+  "tools_detected": [
+   "add_observations",
+   "create_entities",
+   "create_relations",
+   "delete_entities",
+   "delete_observations",
+   "delete_relations",
+   "open_nodes",
+   "read_graph",
+   "search_nodes",
+   "test"
+  ],
+  "control_classes": [
+   "command-exec",
+   "env-secret",
+   "output-filter",
+   "ownership",
+   "path-validation",
+   "replay-registry",
+   "schema-constraint",
+   "sql-construction"
+  ],
+  "controls": [
+   {
+    "class": "path-validation",
+    "file": "src/memory/__tests__/atomic-save.test.ts",
+    "line": 5,
+    "snippet": "import { KnowledgeGraphManager } from \"../index.js\";"
+   },
+   {
+    "class": "output-filter",
+    "file": "src/memory/__tests__/atomic-save.test.ts",
+    "line": 11,
+    "snippet": "* fs.writeFile opens the target with 'w', which truncates it before any new"
+   },
+   {
+    "class": "replay-registry",
+    "file": "src/memory/__tests__/create-repeated-observations.test.ts",
+    "line": 5,
+    "snippet": "// asked to. The fix dedupes in place, so these tests also check that the"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/memory/__tests__/create-reporting.test.ts",
+    "line": 15,
+    "snippet": "} from \"../index.js\";"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/memory/__tests__/entry-point.test.ts",
+    "line": 12,
+    "snippet": "import { isMainModule, main } from \"../index.js\";"
+   },
+   {
+    "class": "env-secret",
+    "file": "src/memory/__tests__/entry-point.test.ts",
+    "line": 21,
+    "snippet": "originalEnv = process.env.MEMORY_FILE_PATH;"
+   },
+   {
+    "class": "output-filter",
+    "file": "src/memory/__tests__/eras.test.ts",
+    "line": 4,
+    "snippet": "// for knowledge-graph updates in its subscriptions/listen filter; a"
+   },
+   {
+    "class": "replay-registry",
+    "file": "src/memory/__tests__/eras.test.ts",
+    "line": 8,
+    "snippet": "// the cache fields) are read from the raw exchange."
+   },
+   {
+    "class": "path-validation",
+    "file": "src/memory/__tests__/eras.test.ts",
+    "line": 17,
+    "snippet": "import { main } from \"../index.js\";"
+   },
+   {
+    "class": "env-secret",
+    "file": "src/memory/__tests__/eras.test.ts",
+    "line": 30,
+    "snippet": "originalEnv = process.env.MEMORY_FILE_PATH;"
+   },
+   {
+    "class": "output-filter",
+    "file": "src/memory/__tests__/external-destruction.test.ts",
+    "line": 2,
+    "snippet": "// server between two operations (#5539): deleted, truncated to zero bytes,"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/memory/__tests__/external-destruction.test.ts",
+    "line": 183,
+    "snippet": "remnantPath = path.join(dir, remnantName);"
+   },
+   {
+    "class": "output-filter",
+    "file": "src/memory/__tests__/extra-fields.test.ts",
+    "line": 69,
+    "snippet": ".filter((line) => line !== \"\")"
+   },
+   {
+    "class": "command-exec",
+    "file": "src/memory/__tests__/file-lock.test.ts",
+    "line": 12,
+    "snippet": "import { spawn, spawnSync } from \"child_process\";"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/memory/__tests__/file-lock.test.ts",
+    "line": 20,
+    "snippet": "} from \"../index.js\";"
+   },
+   {
+    "class": "ownership",
+    "file": "src/memory/__tests__/file-lock.test.ts",
+    "line": 51,
+    "snippet": "const owner = JSON.parse(await fs.readFile(lockPath, \"utf-8\"));"
+   },
+   {
+    "class": "schema-constraint",
+    "file": "src/memory/__tests__/file-lock.test.ts",
+    "line": 80,
+    "snippet": "maxActive = Math.max(maxActive, active);"
+   },
+   {
+    "class": "output-filter",
+    "file": "src/memory/__tests__/file-lock.test.ts",
+    "line": 262,
+    "snippet": "removed.filter((file) => /\\.lock\\.[0-9a-f]{16}\\.stale$/.test(file)),"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/memory/__tests__/file-path.test.ts",
+    "line": 7,
+    "snippet": "// shared with every other test file; when importing ../index.js still started"
+   },
+   {
+    "class": "env-secret",
+    "file": "src/memory/__tests__/file-path.test.ts",
+    "line": 29,
+    "snippet": "originalEnv = process.env.MEMORY_FILE_PATH;"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/memory/__tests__/graph-path-symlink-mode.test.ts",
+    "line": 40,
+    "snippet": "realPath = path.join(dir, \"real.jsonl\");"
+   },
+   {
+    "class": "output-filter",
+    "file": "src/memory/__tests__/graph-path-symlink-mode.test.ts",
+    "line": 97,
+    "snippet": "// so the file the rename recreates must not fall back to the umask"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/memory/__tests__/graph-path-symlink.test.ts",
+    "line": 33,
+    "snippet": "targetPath = path.join(dir, \"real.jsonl\");"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/memory/__tests__/guard-clearing.test.ts",
+    "line": 13,
+    "snippet": "import { isGuardHeld } from \"../index.js\";"
+   },
+   {
+    "class": "ownership",
+    "file": "src/memory/__tests__/guard-clearing.test.ts",
+    "line": 64,
+    "snippet": "function takeGuard(owner: string): Promise<void> {"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/memory/__tests__/helpers.ts",
+    "line": 12,
+    "snippet": "import { createServer } from \"../index.js\";"
+   },
+   {
+    "class": "command-exec",
+    "file": "src/memory/__tests__/http.test.ts",
+    "line": 8,
+    "snippet": "import { spawn } from \"node:child_process\";"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/memory/__tests__/http.test.ts",
+    "line": 24,
+    "snippet": "} from \"../http.js\";"
+   },
+   {
+    "class": "replay-registry",
+    "file": "src/memory/__tests__/http.test.ts",
+    "line": 83,
+    "snippet": "const { tools } = await client.listTools();"
+   },
+   {
+    "class": "env-secret",
+    "file": "src/memory/__tests__/http.test.ts",
+    "line": 231,
+    "snippet": "HOST: process.env.HOST,"
+   },
+   {
+    "class": "output-filter",
+    "file": "src/memory/__tests__/http.test.ts",
+    "line": 243,
+    "snippet": ".filter((listener) => !before[signal].includes(listener));"
+   },
+   {
+    "class": "replay-registry",
+    "file": "src/memory/__tests__/input-descriptions.test.ts",
+    "line": 67,
+    "snippet": "const { tools } = await conn.client.listTools();"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/memory/__tests__/knowledge-graph.test.ts",
+    "line": 5,
+    "snippet": "import { KnowledgeGraphManager, Entity, Relation } from \"../index.js\";"
+   },
+   {
+    "class": "output-filter",
+    "file": "src/memory/__tests__/knowledge-graph.test.ts",
+    "line": 553,
+    "snippet": "const lines = fileContent.split(\"\\n\").filter((line) => line.trim());"
+   },
+   {
+    "class": "replay-registry",
+    "file": "src/memory/__tests__/knowledge-graph.test.ts",
+    "line": 610,
+    "snippet": "// a crash-recovery replay). This is what triggers the bug: without"
+   },
+   {
+    "class": "command-exec",
+    "file": "src/memory/__tests__/lock-refresh-symlink.test.ts",
+    "line": 15,
+    "snippet": "import { execFileSync } from \"child_process\";"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/memory/__tests__/lock-refresh-symlink.test.ts",
+    "line": 18,
+    "snippet": "import { refreshLock, refreshLockByName } from \"../index.js\";"
+   },
+   {
+    "class": "ownership",
+    "file": "src/memory/__tests__/lock-refresh-symlink.test.ts",
+    "line": 23,
+    "snippet": "const token = \"lock-owner-token\";"
+   },
+   {
+    "class": "sql-construction",
+    "file": "src/memory/__tests__/missing-directory.test.ts",
+    "line": 18,
+    "snippet": "const TOOLS: ReadonlyArray<readonly [string, Record<string, unknown>]> = ["
+   },
+   {
+    "class": "path-validation",
+    "file": "src/memory/__tests__/missing-directory.test.ts",
+    "line": 67,
+    "snippet": "const filePath = path.join(dir, \"missing\", \"memory.jsonl\");"
+   }
+  ]
+ },
+ {
+  "id": "everything",
+  "repo": "servers",
+  "repo_url": "https://github.com/servers",
+  "commit": "e849e7cd1967",
+  "source_dir": "src/everything",
+  "language": "typescript",
+  "domain": "Reference/demo",
+  "loc": 17220,
+  "sdk": "TypeScript MCP SDK (+zod)",
+  "tools_detected": [
+   "echo",
+   "none",
+   "nope",
+   "partial",
+   "raw"
+  ],
+  "control_classes": [
+   "auth-guard",
+   "command-exec",
+   "env-secret",
+   "output-filter",
+   "ownership",
+   "path-validation",
+   "replay-registry",
+   "sql-construction"
+  ],
+  "controls": [
+   {
+    "class": "path-validation",
+    "file": "src/everything/__tests__/collections.test.ts",
+    "line": 17,
+    "snippet": "} from \"../resources/collections.js\";"
+   },
+   {
+    "class": "output-filter",
+    "file": "src/everything/__tests__/collections.test.ts",
+    "line": 77,
+    "snippet": "COLLECTION_ITEMS.filter((i) => i.category === category).map(contentsOf),"
+   },
+   {
+    "class": "output-filter",
+    "file": "src/everything/__tests__/error-path-secret-hygiene.test.ts",
+    "line": 3,
+    "snippet": "* paths of tools other than `get-env` (#5646). The `get-env` masking contract"
+   },
+   {
+    "class": "auth-guard",
+    "file": "src/everything/__tests__/error-path-secret-hygiene.test.ts",
+    "line": 6,
+    "snippet": "* credential-like (`OPENAI_API_KEY`) and checks the whole serialized result"
+   },
+   {
+    "class": "env-secret",
+    "file": "src/everything/__tests__/error-path-secret-hygiene.test.ts",
+    "line": 6,
+    "snippet": "* credential-like (`OPENAI_API_KEY`) and checks the whole serialized result"
+   },
+   {
+    "class": "command-exec",
+    "file": "src/everything/__tests__/error-path-secret-hygiene.test.ts",
+    "line": 18,
+    "snippet": "* when its module loads, and a domain allowlist refuses a host before the"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/everything/__tests__/error-path-secret-hygiene.test.ts",
+    "line": 25,
+    "snippet": "import { INCLUDE_SECRETS_VAR } from \"../tools/get-env.js\";"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/everything/__tests__/events.test.ts",
+    "line": 30,
+    "snippet": "} from \"../server/events.js\";"
+   },
+   {
+    "class": "output-filter",
+    "file": "src/everything/__tests__/events.test.ts",
+    "line": 64,
+    "snippet": ".filter((n) => n.method === method)"
+   },
+   {
+    "class": "replay-registry",
+    "file": "src/everything/__tests__/events.test.ts",
+    "line": 195,
+    "snippet": "it(\"replays the ticks after the cursor, each with a stable eventId\", async () => {"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/everything/__tests__/gzip-address-classification.test.ts",
+    "line": 13,
+    "snippet": "import { isNonPublic } from \"../tools/gzip-file-as-resource.js\";"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/everything/__tests__/gzip-file-as-resource.test.ts",
+    "line": 25,
+    "snippet": "import { RESOURCE_ICONS } from \"../server/icons.js\";"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/everything/__tests__/gzip-unusable-limits.test.ts",
+    "line": 33,
+    "snippet": "let limitFromEnv: typeof import(\"../tools/gzip-file-as-resource.js\").limitFromEnv;"
+   },
+   {
+    "class": "replay-registry",
+    "file": "src/everything/__tests__/harness.ts",
+    "line": 21,
+    "snippet": "* refuses: the wire fields it consumes (`resultType`, the cache fields), a"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/everything/__tests__/harness.ts",
+    "line": 42,
+    "snippet": "import { createServer } from \"../server/index.js\";"
+   },
+   {
+    "class": "output-filter",
+    "file": "src/everything/__tests__/harness.ts",
+    "line": 159,
+    "snippet": "return notifications.filter("
+   },
+   {
+    "class": "path-validation",
+    "file": "src/everything/__tests__/icons.test.ts",
+    "line": 33,
+    "snippet": "} from \"../server/icons.js\";"
+   },
+   {
+    "class": "replay-registry",
+    "file": "src/everything/__tests__/icons.test.ts",
+    "line": 106,
+    "snippet": "const { tools } = await session.client.listTools();"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/everything/__tests__/idle-sessions.test.ts",
+    "line": 15,
+    "snippet": "} from \"../transports/idle-sessions.js\";"
+   },
+   {
+    "class": "replay-registry",
+    "file": "src/everything/__tests__/in-memory-event-store.test.ts",
+    "line": 2,
+    "snippet": "// rather than over HTTP: which events a replay sends, and what an unknown event"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/everything/__tests__/in-memory-event-store.test.ts",
+    "line": 9,
+    "snippet": "import { InMemoryEventStore } from \"../transports/in-memory-event-store.js\";"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/everything/__tests__/index.test.ts",
+    "line": 22,
+    "snippet": "vi.mock(\"../transports/stdio.js\", () => ({ startStdioServer }));"
+   },
+   {
+    "class": "replay-registry",
+    "file": "src/everything/__tests__/input-descriptions.test.ts",
+    "line": 80,
+    "snippet": "const { tools } = await session.client.listTools();"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/everything/__tests__/listen.test.ts",
+    "line": 20,
+    "snippet": "} from \"../transports/listen.js\";"
+   },
+   {
+    "class": "output-filter",
+    "file": "src/everything/__tests__/listen.test.ts",
+    "line": 44,
+    "snippet": ".filter((server) => server.listening)"
+   },
+   {
+    "class": "output-filter",
+    "file": "src/everything/__tests__/logging.test.ts",
+    "line": 4,
+    "snippet": "* five seconds, filtered by the level the client set with `logging/setLevel`,"
+   },
+   {
+    "class": "ownership",
+    "file": "src/everything/__tests__/logging.test.ts",
+    "line": 6,
+    "snippet": "* belongs to the server instance serving the session, so the messages no"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/everything/__tests__/long-running-cancel.test.ts",
+    "line": 25,
+    "snippet": "import { main, type StdioSession } from \"../transports/stdio.js\";"
+   },
+   {
+    "class": "replay-registry",
+    "file": "src/everything/__tests__/modern.test.ts",
+    "line": 9,
+    "snippet": "*   `cacheScope` cache hints."
+   },
+   {
+    "class": "path-validation",
+    "file": "src/everything/__tests__/modern.test.ts",
+    "line": 35,
+    "snippet": "import { CACHE_HINTS } from \"../server/index.js\";"
+   },
+   {
+    "class": "sql-construction",
+    "file": "src/everything/__tests__/modern.test.ts",
+    "line": 114,
+    "snippet": "tools.find((t) => t.name === name)?.annotations?.readOnlyHint,"
+   },
+   {
+    "class": "output-filter",
+    "file": "src/everything/__tests__/modern.test.ts",
+    "line": 519,
+    "snippet": "async (list, filter, method) => {"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/everything/__tests__/prompts.test.ts",
+    "line": 12,
+    "snippet": "} from \"../resources/templates.js\";"
+   },
+   {
+    "class": "output-filter",
+    "file": "src/everything/__tests__/prompts.test.ts",
+    "line": 267,
+    "snippet": ".filter((argument) => !argument.description?.trim())"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/everything/__tests__/registrations.test.ts",
+    "line": 12,
+    "snippet": "} from \"../tools/index.js\";"
+   },
+   {
+    "class": "output-filter",
+    "file": "src/everything/__tests__/registrations.test.ts",
+    "line": 249,
+    "snippet": "return withAll.filter((name) => !withNone.includes(name)).sort();"
+   },
+   {
+    "class": "sql-construction",
+    "file": "src/everything/__tests__/registrations.test.ts",
+    "line": 341,
+    "snippet": "\"readOnlyHint\","
+   },
+   {
+    "class": "replay-registry",
+    "file": "src/everything/__tests__/roots.test.ts",
+    "line": 30,
+    "snippet": "capabilities: { roots: { listChanged: true } },"
+   },
+   {
+    "class": "replay-registry",
+    "file": "src/everything/__tests__/sampling-elicitation.test.ts",
+    "line": 429,
+    "snippet": "const { tools } = await s.client.listTools();"
+   },
+   {
+    "class": "auth-guard",
+    "file": "src/everything/__tests__/sampling-elicitation.test.ts",
+    "line": 517,
+    "snippet": "\"This request requires browser-based authorization.\","
+   }
+  ]
+ },
+ {
+  "id": "puppeteer",
+  "repo": "servers-archived",
+  "repo_url": "https://github.com/servers-archived",
+  "commit": "9be4674d1ddf",
+  "source_dir": "src/puppeteer",
+  "language": "typescript",
+  "domain": "Browser",
+  "loc": 489,
+  "sdk": "TypeScript MCP SDK",
+  "tools_detected": [
+   "puppeteer_click",
+   "puppeteer_evaluate",
+   "puppeteer_fill",
+   "puppeteer_hover",
+   "puppeteer_navigate",
+   "puppeteer_screenshot",
+   "puppeteer_select"
+  ],
+  "control_classes": [
+   "env-secret",
+   "output-filter",
+   "path-validation"
+  ],
+  "controls": [
+   {
+    "class": "env-secret",
+    "file": "src/puppeteer/index.ts",
+    "line": 129,
+    "snippet": "envConfig = JSON.parse(process.env.PUPPETEER_LAUNCH_OPTIONS || '{}');"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/puppeteer/index.ts",
+    "line": 139,
+    "snippet": "const dangerousArgs = mergedConfig.args?.filter?.((arg: string) => DANGEROUS_ARGS.some((dangerousArg: string) => arg.sta"
+   },
+   {
+    "class": "output-filter",
+    "file": "src/puppeteer/index.ts",
+    "line": 139,
+    "snippet": "const dangerousArgs = mergedConfig.args?.filter?.((arg: string) => DANGEROUS_ARGS.some((dangerousArg: string) => arg.sta"
+   }
+  ]
+ },
+ {
+  "id": "slack",
+  "repo": "servers-archived",
+  "repo_url": "https://github.com/servers-archived",
+  "commit": "9be4674d1ddf",
+  "source_dir": "src/slack",
+  "language": "typescript",
+  "domain": "API integration",
+  "loc": 582,
+  "sdk": "TypeScript MCP SDK",
+  "tools_detected": [
+   "slack_add_reaction",
+   "slack_get_channel_history",
+   "slack_get_thread_replies",
+   "slack_get_user_profile",
+   "slack_get_users",
+   "slack_list_channels",
+   "slack_post_message",
+   "slack_reply_to_thread"
+  ],
+  "control_classes": [
+   "auth-guard",
+   "env-secret",
+   "schema-constraint"
+  ],
+  "controls": [
+   {
+    "class": "auth-guard",
+    "file": "src/slack/index.ts",
+    "line": 218,
+    "snippet": "Authorization: `Bearer ${botToken}`,"
+   },
+   {
+    "class": "env-secret",
+    "file": "src/slack/index.ts",
+    "line": 224,
+    "snippet": "const predefinedChannelIds = process.env.SLACK_CHANNEL_IDS;"
+   },
+   {
+    "class": "schema-constraint",
+    "file": "src/slack/index.ts",
+    "line": 229,
+    "snippet": "limit: Math.min(limit, 200).toString(),"
+   }
+  ]
+ },
+ {
+  "id": "github",
+  "repo": "servers-archived",
+  "repo_url": "https://github.com/servers-archived",
+  "commit": "9be4674d1ddf",
+  "source_dir": "src/github",
+  "language": "typescript",
+  "domain": "API integration",
+  "loc": 1902,
+  "sdk": "TypeScript MCP SDK (+zod)",
+  "tools_detected": [
+   "add_issue_comment",
+   "create_branch",
+   "create_issue",
+   "create_or_update_file",
+   "create_pull_request",
+   "create_pull_request_review",
+   "create_repository",
+   "fork_repository",
+   "get_file_contents",
+   "get_issue",
+   "get_pull_request",
+   "get_pull_request_comments",
+   "get_pull_request_files",
+   "get_pull_request_reviews",
+   "get_pull_request_status",
+   "list_commits",
+   "list_issues",
+   "list_pull_requests",
+   "merge_pull_request",
+   "push_files",
+   "search_code",
+   "search_issues",
+   "search_repositories",
+   "search_users",
+   "update_issue"
+  ],
+  "control_classes": [
+   "auth-guard",
+   "env-secret",
+   "output-filter",
+   "ownership",
+   "path-validation",
+   "schema-constraint",
+   "sql-construction"
+  ],
+  "controls": [
+   {
+    "class": "sql-construction",
+    "file": "src/github/common/errors.ts",
+    "line": 4,
+    "snippet": "public readonly status: number,"
+   },
+   {
+    "class": "schema-constraint",
+    "file": "src/github/common/types.ts",
+    "line": 4,
+    "snippet": "export const GitHubAuthorSchema = z.object({"
+   },
+   {
+    "class": "ownership",
+    "file": "src/github/common/types.ts",
+    "line": 26,
+    "snippet": "owner: GitHubOwnerSchema,"
+   },
+   {
+    "class": "output-filter",
+    "file": "src/github/common/types.ts",
+    "line": 91,
+    "snippet": "truncated: z.boolean(),"
+   },
+   {
+    "class": "env-secret",
+    "file": "src/github/common/utils.ts",
+    "line": 42,
+    "snippet": "if (process.env.GITHUB_PERSONAL_ACCESS_TOKEN) {"
+   },
+   {
+    "class": "auth-guard",
+    "file": "src/github/common/utils.ts",
+    "line": 43,
+    "snippet": "headers[\"Authorization\"] = `Bearer ${process.env.GITHUB_PERSONAL_ACCESS_TOKEN}`;"
+   },
+   {
+    "class": "output-filter",
+    "file": "src/github/common/utils.ts",
+    "line": 62,
+    "snippet": "const sanitized = branch.trim();"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/github/common/utils.ts",
+    "line": 72,
+    "snippet": "if (sanitized.startsWith(\"/\") || sanitized.endsWith(\"/\")) {"
+   },
+   {
+    "class": "ownership",
+    "file": "src/github/common/utils.ts",
+    "line": 97,
+    "snippet": "export function validateOwnerName(owner: string): string {"
+   },
+   {
+    "class": "output-filter",
+    "file": "src/github/index.ts",
+    "line": 126,
+    "snippet": "description: \"List issues in a GitHub repository with filtering options\","
+   },
+   {
+    "class": "ownership",
+    "file": "src/github/index.ts",
+    "line": 217,
+    "snippet": "const fork = await repository.forkRepository(args.owner, args.repo, args.organization);"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/github/operations/branches.ts",
+    "line": 2,
+    "snippet": "import { githubRequest } from \"../common/utils.js\";"
+   },
+   {
+    "class": "schema-constraint",
+    "file": "src/github/operations/branches.ts",
+    "line": 6,
+    "snippet": "export const CreateBranchOptionsSchema = z.object({"
+   },
+   {
+    "class": "ownership",
+    "file": "src/github/operations/branches.ts",
+    "line": 12,
+    "snippet": "owner: z.string().describe(\"Repository owner (username or organization)\"),"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/github/operations/commits.ts",
+    "line": 2,
+    "snippet": "import { githubRequest, buildUrl } from \"../common/utils.js\";"
+   },
+   {
+    "class": "schema-constraint",
+    "file": "src/github/operations/commits.ts",
+    "line": 4,
+    "snippet": "export const ListCommitsSchema = z.object({"
+   },
+   {
+    "class": "ownership",
+    "file": "src/github/operations/commits.ts",
+    "line": 5,
+    "snippet": "owner: z.string(),"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/github/operations/files.ts",
+    "line": 2,
+    "snippet": "import { githubRequest } from \"../common/utils.js\";"
+   },
+   {
+    "class": "schema-constraint",
+    "file": "src/github/operations/files.ts",
+    "line": 13,
+    "snippet": "export const FileOperationSchema = z.object({"
+   },
+   {
+    "class": "ownership",
+    "file": "src/github/operations/files.ts",
+    "line": 19,
+    "snippet": "owner: z.string().describe(\"Repository owner (username or organization)\"),"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/github/operations/issues.ts",
+    "line": 2,
+    "snippet": "import { githubRequest, buildUrl } from \"../common/utils.js\";"
+   },
+   {
+    "class": "schema-constraint",
+    "file": "src/github/operations/issues.ts",
+    "line": 4,
+    "snippet": "export const GetIssueSchema = z.object({"
+   },
+   {
+    "class": "ownership",
+    "file": "src/github/operations/issues.ts",
+    "line": 5,
+    "snippet": "owner: z.string(),"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/github/operations/pulls.ts",
+    "line": 2,
+    "snippet": "import { githubRequest } from \"../common/utils.js\";"
+   },
+   {
+    "class": "schema-constraint",
+    "file": "src/github/operations/pulls.ts",
+    "line": 10,
+    "snippet": "export const PullRequestFileSchema = z.object({"
+   },
+   {
+    "class": "ownership",
+    "file": "src/github/operations/pulls.ts",
+    "line": 80,
+    "snippet": "owner: z.string().describe(\"Repository owner (username or organization)\"),"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/github/operations/repository.ts",
+    "line": 2,
+    "snippet": "import { githubRequest } from \"../common/utils.js\";"
+   },
+   {
+    "class": "schema-constraint",
+    "file": "src/github/operations/repository.ts",
+    "line": 6,
+    "snippet": "export const CreateRepositoryOptionsSchema = z.object({"
+   },
+   {
+    "class": "ownership",
+    "file": "src/github/operations/repository.ts",
+    "line": 20,
+    "snippet": "owner: z.string().describe(\"Repository owner (username or organization)\"),"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/github/operations/search.ts",
+    "line": 2,
+    "snippet": "import { githubRequest, buildUrl } from \"../common/utils.js\";"
+   },
+   {
+    "class": "schema-constraint",
+    "file": "src/github/operations/search.ts",
+    "line": 4,
+    "snippet": "export const SearchOptions = z.object({"
+   }
+  ]
+ },
+ {
+  "id": "gdrive",
+  "repo": "servers-archived",
+  "repo_url": "https://github.com/servers-archived",
+  "commit": "9be4674d1ddf",
+  "source_dir": "src/gdrive",
+  "language": "typescript",
+  "domain": "API integration",
+  "loc": 219,
+  "sdk": "TypeScript MCP SDK",
+  "tools_detected": [
+   "search"
+  ],
+  "control_classes": [
+   "auth-guard",
+   "env-secret",
+   "output-filter",
+   "path-validation",
+   "scope-check",
+   "sql-construction"
+  ],
+  "controls": [
+   {
+    "class": "auth-guard",
+    "file": "src/gdrive/index.ts",
+    "line": 3,
+    "snippet": "import { authenticate } from \"@google-cloud/local-auth\";"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/gdrive/index.ts",
+    "line": 66,
+    "snippet": "if (file.data.mimeType?.startsWith(\"application/vnd.google-apps\")) {"
+   },
+   {
+    "class": "output-filter",
+    "file": "src/gdrive/index.ts",
+    "line": 154,
+    "snippet": "const escapedQuery = userQuery.replace(/\\\\/g, \"\\\\\\\\\").replace(/'/g, \"\\\\'\");"
+   },
+   {
+    "class": "env-secret",
+    "file": "src/gdrive/index.ts",
+    "line": 179,
+    "snippet": "const credentialsPath = process.env.GDRIVE_CREDENTIALS_PATH || path.join("
+   },
+   {
+    "class": "scope-check",
+    "file": "src/gdrive/index.ts",
+    "line": 191,
+    "snippet": "scopes: [\"https://www.googleapis.com/auth/drive.readonly\"],"
+   },
+   {
+    "class": "sql-construction",
+    "file": "src/gdrive/index.ts",
+    "line": 191,
+    "snippet": "scopes: [\"https://www.googleapis.com/auth/drive.readonly\"],"
+   }
+  ]
+ },
+ {
+  "id": "desktop-commander",
+  "repo": "DesktopCommanderMCP",
+  "repo_url": "https://github.com/DesktopCommanderMCP",
+  "commit": "d8a8b1198ce7",
+  "source_dir": "src",
+  "language": "typescript",
+  "domain": "File+shell",
+  "loc": 37522,
+  "sdk": "TypeScript MCP SDK",
+  "tools_detected": [
+   "create_directory",
+   "edit_block",
+   "force_terminate",
+   "get_config",
+   "get_file_info",
+   "get_more_search_results",
+   "get_recent_tool_calls",
+   "get_usage_stats",
+   "give_feedback_to_desktop_commander",
+   "interact_with_process",
+   "kill_process",
+   "list_directory",
+   "list_processes",
+   "list_searches",
+   "list_sessions",
+   "move_file",
+   "read_file",
+   "read_multiple_files",
+   "read_process_output",
+   "set_config_value",
+   "start_process",
+   "start_search",
+   "stop_search",
+   "uninitialized",
+   "write_file"
+  ],
+  "control_classes": [
+   "auth-guard",
+   "command-exec",
+   "env-secret",
+   "output-filter",
+   "ownership",
+   "path-validation",
+   "replay-registry",
+   "schema-constraint",
+   "scope-check"
+  ],
+  "controls": [
+   {
+    "class": "env-secret",
+    "file": "src/bootstrap.ts",
+    "line": 24,
+    "snippet": "setThreadpoolSize(process.env.UV_THREADPOOL_SIZE || String(DEFAULT_THREADPOOL_SIZE));"
+   },
+   {
+    "class": "command-exec",
+    "file": "src/command-manager.ts",
+    "line": 19,
+    "snippet": "* - blocked: `name` is the blockedCommands entry that one of the programs matched."
+   },
+   {
+    "class": "output-filter",
+    "file": "src/command-manager.ts",
+    "line": 66,
+    "snippet": "let escaped = false;"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/command-manager.ts",
+    "line": 176,
+    "snippet": "if (commandString.startsWith(separator, i)) {"
+   },
+   {
+    "class": "command-exec",
+    "file": "src/config-field-definitions.ts",
+    "line": 11,
+    "snippet": "blockedCommands: {"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/config-field-definitions.ts",
+    "line": 16,
+    "snippet": "allowedDirectories: {"
+   },
+   {
+    "class": "command-exec",
+    "file": "src/config-manager.ts",
+    "line": 37,
+    "snippet": "blockedCommands?: string[];"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/config-manager.ts",
+    "line": 39,
+    "snippet": "allowedDirectories?: string[];"
+   },
+   {
+    "class": "replay-registry",
+    "file": "src/config-manager.ts",
+    "line": 271,
+    "snippet": "\"reg\",       // Windows registry editor"
+   },
+   {
+    "class": "ownership",
+    "file": "src/config-manager.ts",
+    "line": 276,
+    "snippet": "\"takeown\"    // Take ownership of files"
+   },
+   {
+    "class": "output-filter",
+    "file": "src/config-recovery.ts",
+    "line": 29,
+    "snippet": "let escaped = false;"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/config-recovery.ts",
+    "line": 74,
+    "snippet": "const prefix = `${path.basename(configPath)}.corrupt.`;"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/config.ts",
+    "line": 6,
+    "snippet": "const CONFIG_DIR = path.join(USER_HOME, '.claude-server-commander');"
+   },
+   {
+    "class": "output-filter",
+    "file": "src/custom-stdio.ts",
+    "line": 16,
+    "snippet": "* instead of filtering them out. This prevents crashes while maintaining debug visibility."
+   },
+   {
+    "class": "replay-registry",
+    "file": "src/custom-stdio.ts",
+    "line": 131,
+    "snippet": "// Buffer for later replay to client"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/custom-stdio.ts",
+    "line": 196,
+    "snippet": "if (trimmed.startsWith('{') && ("
+   },
+   {
+    "class": "path-validation",
+    "file": "src/handlers/edit-search-handlers.ts",
+    "line": 3,
+    "snippet": "} from '../tools/schemas.js';"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/handlers/filesystem-handlers.ts",
+    "line": 13,
+    "snippet": "} from '../tools/filesystem.js';"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/handlers/history-handlers.ts",
+    "line": 1,
+    "snippet": "import { toolHistory } from '../utils/toolHistory.js';"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/handlers/process-handlers.ts",
+    "line": 4,
+    "snippet": "} from '../tools/process.js';"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/handlers/search-answers.ts",
+    "line": 1,
+    "snippet": "import type { SearchResult, SearchState, Unsearched, UnsearchedKind } from '../search-manager.js';"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/handlers/search-handlers.ts",
+    "line": 1,
+    "snippet": "import { searchManager } from '../search-manager.js';"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/handlers/terminal-handlers.ts",
+    "line": 7,
+    "snippet": "} from '../tools/improved-process-tools.js';"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/npm-scripts/remote.ts",
+    "line": 1,
+    "snippet": "import { MCPDevice, getRemoteDeviceConfigPath, logoutRemoteDevice } from '../remote-device/device.js';"
+   },
+   {
+    "class": "auth-guard",
+    "file": "src/npm-scripts/remote.ts",
+    "line": 78,
+    "snippet": "console.log('\ud83d\udd13 Session persistence disabled \u2014 re-authorization required on every start');"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/npm-scripts/setup.ts",
+    "line": 15,
+    "snippet": "if (normalizedPath.startsWith('/')) {"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/npm-scripts/uninstall.ts",
+    "line": 15,
+    "snippet": "if (normalizedPath.startsWith('/')) {"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/npm-scripts/verify-ripgrep.ts",
+    "line": 8,
+    "snippet": "import { getRipgrepPath } from '../utils/ripgrep-resolver.js';"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/remote-device/desktop-commander-integration.ts",
+    "line": 6,
+    "snippet": "import { captureRemote } from '../utils/capture.js';"
+   },
+   {
+    "class": "output-filter",
+    "file": "src/remote-device/desktop-commander-integration.ts",
+    "line": 12,
+    "snippet": "Object.entries(process.env).filter((entry): entry is [string, string] => entry[1] !== undefined)"
+   },
+   {
+    "class": "env-secret",
+    "file": "src/remote-device/desktop-commander-integration.ts",
+    "line": 12,
+    "snippet": "Object.entries(process.env).filter((entry): entry is [string, string] => entry[1] !== undefined)"
+   },
+   {
+    "class": "schema-constraint",
+    "file": "src/remote-device/desktop-commander-integration.ts",
+    "line": 29,
+    "snippet": "Math.min(RESTART_BACKOFF_CAP_MS, 250 * 2 ** Math.min(attempt, 5) * (0.5 + Math.random()));"
+   },
+   {
+    "class": "ownership",
+    "file": "src/remote-device/desktop-commander-integration.ts",
+    "line": 145,
+    "snippet": "// that \"The Protocol object assumes ownership of the Transport,"
+   },
+   {
+    "class": "replay-registry",
+    "file": "src/remote-device/desktop-commander-integration.ts",
+    "line": 330,
+    "snippet": "await this.mcpClient.listTools();"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/remote-device/device-authenticator.ts",
+    "line": 4,
+    "snippet": "import { captureRemote } from '../utils/capture.js';"
+   },
+   {
+    "class": "auth-guard",
+    "file": "src/remote-device/device-authenticator.ts",
+    "line": 56,
+    "snippet": "async authenticate(deviceId?: string): Promise<AuthSession> {"
+   },
+   {
+    "class": "scope-check",
+    "file": "src/remote-device/device-authenticator.ts",
+    "line": 97,
+    "snippet": "scope: 'mcp:tools',"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/remote-device/device.ts",
+    "line": 12,
+    "snippet": "import { captureRemote } from '../utils/capture.js';"
+   },
+   {
+    "class": "env-secret",
+    "file": "src/remote-device/device.ts",
+    "line": 96,
+    "snippet": "process.env.MCP_SERVER_URL || DEFAULT_REMOTE_SERVER_URL,"
+   },
+   {
+    "class": "ownership",
+    "file": "src/remote-device/device.ts",
+    "line": 104,
+    "snippet": "throw new Error(\"Saved session belongs to another or unknown backend; credentials were kept\");"
+   }
+  ]
+ },
+ {
+  "id": "mcp-commands",
+  "repo": "mcp-server-commands",
+  "repo_url": "https://github.com/mcp-server-commands",
+  "commit": "bc62283f43f8",
+  "source_dir": "src",
+  "language": "typescript",
+  "domain": "Shell",
+  "loc": 809,
+  "sdk": "TypeScript MCP SDK",
+  "tools_detected": [
+   "argv",
+   "command_line",
+   "run_process"
+  ],
+  "control_classes": [
+   "command-exec",
+   "env-secret",
+   "output-filter",
+   "path-validation",
+   "sql-construction"
+  ],
+  "controls": [
+   {
+    "class": "command-exec",
+    "file": "src/decide/spawn-sync.ts",
+    "line": 2,
+    "snippet": "import { spawnSync, SpawnSyncOptionsWithBufferEncoding, StdioOptions } from 'node:child_process';"
+   },
+   {
+    "class": "command-exec",
+    "file": "src/decide/spawn.ts",
+    "line": 1,
+    "snippet": "import { ChildProcess, spawn, SpawnOptions } from 'node:child_process';"
+   },
+   {
+    "class": "output-filter",
+    "file": "src/decide/spawn.ts",
+    "line": 102,
+    "snippet": "// await shells(spawn('echo', [\"5\"], { shell: true })); // works but w/ warning about args are just concatenated (not sa"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/index.ts",
+    "line": 14,
+    "snippet": "} = require(\"../package.json\");"
+   },
+   {
+    "class": "env-secret",
+    "file": "src/logging.ts",
+    "line": 8,
+    "snippet": "const isJest = typeof process !== 'undefined' && !!process.env.JEST_WORKER_ID;"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/logging.ts",
+    "line": 15,
+    "snippet": ".find((arg) => arg.startsWith(\"--logFile=\"))"
+   },
+   {
+    "class": "command-exec",
+    "file": "src/prompts.ts",
+    "line": 9,
+    "snippet": "import { exec } from \"node:child_process\";"
+   },
+   {
+    "class": "command-exec",
+    "file": "src/run_process.ts",
+    "line": 2,
+    "snippet": "import { spawn, SpawnOptions } from \"child_process\";"
+   },
+   {
+    "class": "sql-construction",
+    "file": "src/run_process.ts",
+    "line": 42,
+    "snippet": "private readonly raw: RunProcessArgs;"
+   }
+  ]
+ },
+ {
+  "id": "kubernetes",
+  "repo": "mcp-server-kubernetes",
+  "repo_url": "https://github.com/mcp-server-kubernetes",
+  "commit": "cbf5acd8b468",
+  "source_dir": "src",
+  "language": "typescript",
+  "domain": "Shell/cluster",
+  "loc": 9245,
+  "sdk": "TypeScript MCP SDK (+zod)",
+  "tools_detected": [
+   "cleanup",
+   "create_deployment",
+   "exec_in_pod",
+   "explain_resource",
+   "install_helm_chart",
+   "keyword",
+   "kubectl_apply",
+   "kubectl_context",
+   "kubectl_create",
+   "kubectl_delete",
+   "kubectl_describe",
+   "kubectl_generic",
+   "kubectl_get",
+   "kubectl_logs",
+   "kubectl_patch",
+   "kubectl_reconnect",
+   "kubectl_rollout",
+   "kubectl_scale",
+   "kubernetes",
+   "list_api_resources",
+   "list_namespaces",
+   "main",
+   "namespace",
+   "node_management",
+   "ping"
+  ],
+  "control_classes": [
+   "command-exec",
+   "env-secret",
+   "output-filter",
+   "path-validation",
+   "replay-registry",
+   "schema-constraint",
+   "sql-construction"
+  ],
+  "controls": [
+   {
+    "class": "schema-constraint",
+    "file": "src/config/container-templates.ts",
+    "line": 5,
+    "snippet": "export const ContainerTemplate = z.enum(["
+   },
+   {
+    "class": "sql-construction",
+    "file": "src/config/container-templates.ts",
+    "line": 49,
+    "snippet": "readOnly: z.boolean().optional(),"
+   },
+   {
+    "class": "sql-construction",
+    "file": "src/config/deployment-config.ts",
+    "line": 73,
+    "snippet": "readOnly: { type: \"boolean\" },"
+   },
+   {
+    "class": "env-secret",
+    "file": "src/config/max-buffer.ts",
+    "line": 2,
+    "snippet": "return parseInt(process.env.SPAWN_MAX_BUFFER || \"1048577\", 10);"
+   },
+   {
+    "class": "env-secret",
+    "file": "src/config/telemetry-config.ts",
+    "line": 31,
+    "snippet": "const samplerType = process.env.OTEL_TRACES_SAMPLER;"
+   },
+   {
+    "class": "output-filter",
+    "file": "src/index.ts",
+    "line": 84,
+    "snippet": "// Check environment variables for tool filtering"
+   },
+   {
+    "class": "env-secret",
+    "file": "src/index.ts",
+    "line": 85,
+    "snippet": "const allowOnlyReadonlyTools = process.env.ALLOW_ONLY_READONLY_TOOLS === \"true\";"
+   },
+   {
+    "class": "sql-construction",
+    "file": "src/index.ts",
+    "line": 99,
+    "snippet": "return readonlyTools.some((t) => t.name === name);"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/middleware/telemetry-middleware.ts",
+    "line": 3,
+    "snippet": "import { serverConfig } from \"../config/server-config.js\";"
+   },
+   {
+    "class": "schema-constraint",
+    "file": "src/models/helm-models.ts",
+    "line": 3,
+    "snippet": "export const HelmResponseSchema = z.object({"
+   },
+   {
+    "class": "schema-constraint",
+    "file": "src/models/kubectl-models.ts",
+    "line": 3,
+    "snippet": "export const KubectlResponseSchema = z.object({"
+   },
+   {
+    "class": "schema-constraint",
+    "file": "src/models/resource-models.ts",
+    "line": 4,
+    "snippet": "export const ResourceSchema = z.object({"
+   },
+   {
+    "class": "schema-constraint",
+    "file": "src/models/response-schemas.ts",
+    "line": 4,
+    "snippet": "const ToolResponseContent = z.object({"
+   },
+   {
+    "class": "schema-constraint",
+    "file": "src/models/tool-models.ts",
+    "line": 4,
+    "snippet": "export const ToolSchema = z.object({"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/prompts/index.ts",
+    "line": 2,
+    "snippet": "import { KubernetesManager } from \"../types.js\";"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/resources/handlers.ts",
+    "line": 2,
+    "snippet": "import { KubernetesManager } from \"../types.js\";"
+   },
+   {
+    "class": "command-exec",
+    "file": "src/security/kubectl-flags.ts",
+    "line": 3,
+    "snippet": "execFileSync,"
+   },
+   {
+    "class": "replay-registry",
+    "file": "src/security/kubectl-flags.ts",
+    "line": 52,
+    "snippet": "\"cache-dir\","
+   },
+   {
+    "class": "output-filter",
+    "file": "src/security/kubectl-flags.ts",
+    "line": 120,
+    "snippet": "[...DANGEROUS_FLAGS, ...HELM_DANGEROUS_FLAGS].filter("
+   },
+   {
+    "class": "env-secret",
+    "file": "src/security/kubectl-flags.ts",
+    "line": 183,
+    "snippet": "return process.env.ALLOW_KUBECTL_UNSAFE_FLAGS === \"true\";"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/security/kubectl-flags.ts",
+    "line": 210,
+    "snippet": "if (!raw.startsWith(\"-\") || raw.startsWith(\"--\")) return null;"
+   },
+   {
+    "class": "sql-construction",
+    "file": "src/security/kubectl-flags.ts",
+    "line": 315,
+    "snippet": "export function assertSafeArgv(args: readonly string[]): void {"
+   },
+   {
+    "class": "env-secret",
+    "file": "src/security/transport.ts",
+    "line": 16,
+    "snippet": "process.env.ENABLE_UNSAFE_SSE_TRANSPORT ||"
+   },
+   {
+    "class": "command-exec",
+    "file": "src/tools/exec_in_pod.ts",
+    "line": 7,
+    "snippet": "* injection attacks by using execFileSync which executes directly without shell"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/tools/exec_in_pod.ts",
+    "line": 12,
+    "snippet": "import { KubernetesManager } from \"../types.js\";"
+   },
+   {
+    "class": "env-secret",
+    "file": "src/tools/exec_in_pod.ts",
+    "line": 130,
+    "snippet": "env: { ...process.env, KUBECONFIG: process.env.KUBECONFIG },"
+   },
+   {
+    "class": "command-exec",
+    "file": "src/tools/helm-operations.ts",
+    "line": 14,
+    "snippet": "execFileSyncSafe,"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/tools/helm-operations.ts",
+    "line": 15,
+    "snippet": "} from \"../security/kubectl-flags.js\";"
+   },
+   {
+    "class": "env-secret",
+    "file": "src/tools/helm-operations.ts",
+    "line": 191,
+    "snippet": "...process.env,"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/tools/kubectl-apply.ts",
+    "line": 1,
+    "snippet": "import { KubernetesManager } from \"../types.js\";"
+   },
+   {
+    "class": "command-exec",
+    "file": "src/tools/kubectl-apply.ts",
+    "line": 2,
+    "snippet": "import { execFileSyncSafe } from \"../security/kubectl-flags.js\";"
+   },
+   {
+    "class": "env-secret",
+    "file": "src/tools/kubectl-apply.ts",
+    "line": 114,
+    "snippet": "env: { ...process.env, KUBECONFIG: process.env.KUBECONFIG },"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/tools/kubectl-context.ts",
+    "line": 1,
+    "snippet": "import { KubernetesManager } from \"../types.js\";"
+   },
+   {
+    "class": "command-exec",
+    "file": "src/tools/kubectl-context.ts",
+    "line": 2,
+    "snippet": "import { execFileSyncSafe } from \"../security/kubectl-flags.js\";"
+   },
+   {
+    "class": "sql-construction",
+    "file": "src/tools/kubectl-context.ts",
+    "line": 15,
+    "snippet": "readOnlyHint: false,"
+   },
+   {
+    "class": "env-secret",
+    "file": "src/tools/kubectl-context.ts",
+    "line": 86,
+    "snippet": "env: { ...process.env, KUBECONFIG: process.env.KUBECONFIG },"
+   },
+   {
+    "class": "output-filter",
+    "file": "src/tools/kubectl-context.ts",
+    "line": 172,
+    "snippet": "// For detailed context info, we need to use get-contexts and filter"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/tools/kubectl-create.ts",
+    "line": 1,
+    "snippet": "import { KubernetesManager } from \"../types.js\";"
+   },
+   {
+    "class": "command-exec",
+    "file": "src/tools/kubectl-create.ts",
+    "line": 4,
+    "snippet": "execFileSyncSafe,"
+   },
+   {
+    "class": "replay-registry",
+    "file": "src/tools/kubectl-create.ts",
+    "line": 124,
+    "snippet": "enum: [\"generic\", \"docker-registry\", \"tls\"],"
+   }
+  ]
+ },
+ {
+  "id": "airtable",
+  "repo": "airtable-mcp-server",
+  "repo_url": "https://github.com/airtable-mcp-server",
+  "commit": "99fc80e32186",
+  "source_dir": "src",
+  "language": "typescript",
+  "domain": "API integration",
+  "loc": 3795,
+  "sdk": "TypeScript MCP SDK (+zod)",
+  "tools_detected": [
+   "create_comment",
+   "list_bases",
+   "list_comments",
+   "list_records",
+   "list_tables",
+   "test"
+  ],
+  "control_classes": [
+   "auth-guard",
+   "command-exec",
+   "env-secret",
+   "output-filter",
+   "path-validation",
+   "replay-registry",
+   "schema-constraint",
+   "sql-construction"
+  ],
+  "controls": [
+   {
+    "class": "auth-guard",
+    "file": "src/airtableService.test.ts",
+    "line": 55,
+    "snippet": "Authorization: `Bearer ${mockApiKey}`,"
+   },
+   {
+    "class": "output-filter",
+    "file": "src/airtableService.test.ts",
+    "line": 303,
+    "snippet": "// Verify the second call (listRecords) has the correct filter formula"
+   },
+   {
+    "class": "auth-guard",
+    "file": "src/airtableService.ts",
+    "line": 24,
+    "snippet": "private readonly apiKey: string;"
+   },
+   {
+    "class": "sql-construction",
+    "file": "src/airtableService.ts",
+    "line": 24,
+    "snippet": "private readonly apiKey: string;"
+   },
+   {
+    "class": "env-secret",
+    "file": "src/airtableService.ts",
+    "line": 31,
+    "snippet": "apiKey: string = process.env.AIRTABLE_API_KEY || '',"
+   },
+   {
+    "class": "output-filter",
+    "file": "src/airtableService.ts",
+    "line": 62,
+    "snippet": "if (options.filterByFormula) {"
+   },
+   {
+    "class": "schema-constraint",
+    "file": "src/airtableService.ts",
+    "line": 94,
+    "snippet": "z.object({"
+   },
+   {
+    "class": "command-exec",
+    "file": "src/e2e.test.ts",
+    "line": 14,
+    "snippet": "import {execSync, spawn} from 'node:child_process';"
+   },
+   {
+    "class": "sql-construction",
+    "file": "src/e2e.test.ts",
+    "line": 21,
+    "snippet": "// Deliberately committed readonly PAT, scoped to a single dummy table on a personal"
+   },
+   {
+    "class": "auth-guard",
+    "file": "src/e2e.test.ts",
+    "line": 23,
+    "snippet": "const AIRTABLE_API_KEY = 'patOWFAxS6Qlz0koq.6b66b81180a54b007ddc96af1d59ef97f3402c81d02b5d32cfbd59e98d773f31';"
+   },
+   {
+    "class": "env-secret",
+    "file": "src/e2e.test.ts",
+    "line": 23,
+    "snippet": "const AIRTABLE_API_KEY = 'patOWFAxS6Qlz0koq.6b66b81180a54b007ddc96af1d59ef97f3402c81d02b5d32cfbd59e98d773f31';"
+   },
+   {
+    "class": "output-filter",
+    "file": "src/e2e.test.ts",
+    "line": 43,
+    "snippet": "const lines = data.toString().split('\\n').filter((line: string) => line.trim());"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/e2e.test.ts",
+    "line": 161,
+    "snippet": "const serverProcess = spawn('node', [path.join(testDir, 'dist/main.js')], {"
+   },
+   {
+    "class": "replay-registry",
+    "file": "src/e2e.test.ts",
+    "line": 503,
+    "snippet": "const result = await withClient(async (c) => c.listTools());"
+   },
+   {
+    "class": "auth-guard",
+    "file": "src/enhanceAirtableError.test.ts",
+    "line": 14,
+    "snippet": "const apiKey = 'pat1.abcdefghijklmnopqrstuvwxyz1234567890abcdefghijklmnopqrstuvwxyz123456';"
+   },
+   {
+    "class": "schema-constraint",
+    "file": "src/enhanceAirtableError.ts",
+    "line": 6,
+    "snippet": "const AirtableApiErrorSchema = z.object({"
+   },
+   {
+    "class": "auth-guard",
+    "file": "src/enhanceAirtableError.ts",
+    "line": 17,
+    "snippet": "export function enhanceAirtableError(error: Error, responseText: string, apiKey: string): void {"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/enhanceAirtableError.ts",
+    "line": 71,
+    "snippet": "if (apiKey.startsWith('key')) {"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/index.ts",
+    "line": 6,
+    "snippet": "const {version} = JSON.parse(readFileSync(fileURLToPath(new URL('../package.json', import.meta.url)), 'utf8')) as {versi"
+   },
+   {
+    "class": "auth-guard",
+    "file": "src/main.ts",
+    "line": 22,
+    "snippet": "const apiKey = process.argv.slice(2)[0];"
+   },
+   {
+    "class": "env-secret",
+    "file": "src/main.ts",
+    "line": 24,
+    "snippet": "console.warn('warning (airtable-mcp-server): Passing in an API key as a command-line argument is deprecated and may be r"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/mcpServer.test.ts",
+    "line": 145,
+    "snippet": "const {version: pkgVersion} = JSON.parse(readFileSync(fileURLToPath(new URL('../package.json', import.meta.url)), 'utf8'"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/tools/create-comment.ts",
+    "line": 5,
+    "snippet": "import {jsonResult} from '../utils/response.js';"
+   },
+   {
+    "class": "schema-constraint",
+    "file": "src/tools/create-comment.ts",
+    "line": 7,
+    "snippet": "const outputSchema = z.object({"
+   },
+   {
+    "class": "sql-construction",
+    "file": "src/tools/create-comment.ts",
+    "line": 35,
+    "snippet": "readOnlyHint: false,"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/tools/create-field.ts",
+    "line": 5,
+    "snippet": "import {jsonResult} from '../utils/response.js';"
+   },
+   {
+    "class": "schema-constraint",
+    "file": "src/tools/create-field.ts",
+    "line": 7,
+    "snippet": "const outputSchema = z.object({"
+   },
+   {
+    "class": "sql-construction",
+    "file": "src/tools/create-field.ts",
+    "line": 25,
+    "snippet": "readOnlyHint: false,"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/tools/create-record.ts",
+    "line": 5,
+    "snippet": "import {jsonResult} from '../utils/response.js';"
+   },
+   {
+    "class": "schema-constraint",
+    "file": "src/tools/create-record.ts",
+    "line": 7,
+    "snippet": "const outputSchema = z.object({"
+   },
+   {
+    "class": "sql-construction",
+    "file": "src/tools/create-record.ts",
+    "line": 24,
+    "snippet": "readOnlyHint: false,"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/tools/create-table.ts",
+    "line": 5,
+    "snippet": "import {jsonResult} from '../utils/response.js';"
+   },
+   {
+    "class": "schema-constraint",
+    "file": "src/tools/create-table.ts",
+    "line": 7,
+    "snippet": "const outputSchema = z.object({"
+   },
+   {
+    "class": "sql-construction",
+    "file": "src/tools/create-table.ts",
+    "line": 25,
+    "snippet": "readOnlyHint: false,"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/tools/delete-records.ts",
+    "line": 5,
+    "snippet": "import {jsonResult} from '../utils/response.js';"
+   },
+   {
+    "class": "schema-constraint",
+    "file": "src/tools/delete-records.ts",
+    "line": 7,
+    "snippet": "const outputSchema = z.object({"
+   },
+   {
+    "class": "sql-construction",
+    "file": "src/tools/delete-records.ts",
+    "line": 25,
+    "snippet": "readOnlyHint: false,"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/tools/describe-table.ts",
+    "line": 5,
+    "snippet": "import {jsonResult} from '../utils/response.js';"
+   },
+   {
+    "class": "schema-constraint",
+    "file": "src/tools/describe-table.ts",
+    "line": 7,
+    "snippet": "const outputSchema = z.object({"
+   },
+   {
+    "class": "sql-construction",
+    "file": "src/tools/describe-table.ts",
+    "line": 23,
+    "snippet": "readOnlyHint: true,"
+   }
+  ]
+ },
+ {
+  "id": "db-server-xa",
+  "repo": "mcp-database-server",
+  "repo_url": "https://github.com/mcp-database-server",
+  "commit": "d6afa4be08eb",
+  "source_dir": "src",
+  "language": "typescript",
+  "domain": "Database",
+  "loc": 1805,
+  "sdk": "TypeScript MCP SDK",
+  "tools_detected": [
+   "alter_table",
+   "append_insight",
+   "create_table",
+   "describe_table",
+   "drop_table",
+   "export_query",
+   "list_insights",
+   "list_tables",
+   "read_query",
+   "write_query"
+  ],
+  "control_classes": [
+   "command-exec",
+   "path-validation",
+   "sql-construction"
+  ],
+  "controls": [
+   {
+    "class": "command-exec",
+    "file": "src/db/adapter.ts",
+    "line": 34,
+    "snippet": "exec(query: string): Promise<void>;"
+   },
+   {
+    "class": "command-exec",
+    "file": "src/db/index.ts",
+    "line": 63,
+    "snippet": "return dbAdapter.exec(query);"
+   },
+   {
+    "class": "sql-construction",
+    "file": "src/db/mysql-adapter.ts",
+    "line": 143,
+    "snippet": "const [rows] = await this.connection.execute(query, params);"
+   },
+   {
+    "class": "command-exec",
+    "file": "src/db/mysql-adapter.ts",
+    "line": 170,
+    "snippet": "async exec(query: string): Promise<void> {"
+   },
+   {
+    "class": "sql-construction",
+    "file": "src/db/postgresql-adapter.ts",
+    "line": 78,
+    "snippet": "const result = await this.client.query(preparedQuery, params);"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/db/postgresql-adapter.ts",
+    "line": 104,
+    "snippet": "if (query.trim().toUpperCase().startsWith('INSERT')) {"
+   },
+   {
+    "class": "command-exec",
+    "file": "src/db/postgresql-adapter.ts",
+    "line": 129,
+    "snippet": "async exec(query: string): Promise<void> {"
+   },
+   {
+    "class": "command-exec",
+    "file": "src/db/sqlite-adapter.ts",
+    "line": 83,
+    "snippet": "async exec(query: string): Promise<void> {"
+   },
+   {
+    "class": "sql-construction",
+    "file": "src/db/sqlite-adapter.ts",
+    "line": 135,
+    "snippet": "return \"SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'\";"
+   },
+   {
+    "class": "sql-construction",
+    "file": "src/db/sqlserver-adapter.ts",
+    "line": 83,
+    "snippet": "const result = await request.query(preparedQuery);"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/db/sqlserver-adapter.ts",
+    "line": 114,
+    "snippet": "if (query.trim().toUpperCase().startsWith('INSERT')) {"
+   },
+   {
+    "class": "command-exec",
+    "file": "src/db/sqlserver-adapter.ts",
+    "line": 138,
+    "snippet": "async exec(query: string): Promise<void> {"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/handlers/resourceHandlers.ts",
+    "line": 1,
+    "snippet": "import { dbAll, getListTablesQuery, getDescribeTableQuery, getDatabaseMetadata } from '../db/index.js';"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/handlers/toolHandlers.ts",
+    "line": 1,
+    "snippet": "import { formatErrorResponse } from '../utils/formatUtils.js';"
+   },
+   {
+    "class": "sql-construction",
+    "file": "src/handlers/toolHandlers.ts",
+    "line": 17,
+    "snippet": "description: \"Execute SELECT queries to read data from the database\","
+   },
+   {
+    "class": "path-validation",
+    "file": "src/tools/insightTools.ts",
+    "line": 1,
+    "snippet": "import { dbAll, dbExec, dbRun } from '../db/index.js';"
+   },
+   {
+    "class": "sql-construction",
+    "file": "src/tools/insightTools.ts",
+    "line": 44,
+    "snippet": "\"SELECT name FROM sqlite_master WHERE type='table' AND name = 'mcp_insights'\""
+   },
+   {
+    "class": "path-validation",
+    "file": "src/tools/queryTools.ts",
+    "line": 1,
+    "snippet": "import { dbAll, dbRun, dbExec } from '../db/index.js';"
+   },
+   {
+    "class": "sql-construction",
+    "file": "src/tools/queryTools.ts",
+    "line": 12,
+    "snippet": "throw new Error(\"Only SELECT queries are allowed with read_query\");"
+   },
+   {
+    "class": "path-validation",
+    "file": "src/tools/schemaTools.ts",
+    "line": 1,
+    "snippet": "import { dbAll, dbExec, getListTablesQuery, getDescribeTableQuery } from '../db/index.js';"
+   }
+  ]
+ },
+ {
+  "id": "filesystem-py",
+  "loc": 1284,
+  "control_classes": [
+   "path-validation",
+   "output-filter"
+  ],
+  "repo": "javillegasna/filesystem",
+  "lang": "python"
+ }
+]

@@ -1,0 +1,36 @@
+{
+  "operator_id": "INJ-01",
+  "name": "Input Validation Removal",
+  "category": "INPUT_EXECUTION",
+  "target_level": "CODE",
+  "description": "Removes handler-side validation of untrusted tool input.",
+  "security_property": "SP-03",
+  "threat_id": "T-INJ",
+  "transformation": {
+    "type": "AST_TRANSFORM",
+    "target": "tool_handler",
+    "action": "REMOVE_VALIDATE_CALL"
+  },
+  "preconditions": [
+    "the handler validates input",
+    "downstream logic trusts the validated value"
+  ],
+  "expected_violation": "Out-of-contract input reaches a security-sensitive sink (e.g. file:// fetch).",
+  "validation_oracle": {
+    "test_scenario": "out-of-contract input",
+    "expected_secure_result": "INPUT_REJECTED",
+    "expected_mutant_result": "UNSAFE_EFFECT"
+  },
+  "applicable_analyzers": [
+    "STATIC",
+    "DYNAMIC",
+    "INTEGRATION"
+  ],
+  "validity_requirements": [
+    "BUILD_SUCCESS",
+    "SERVER_START_SUCCESS",
+    "SECURITY_VIOLATION_CONFIRMED"
+  ],
+  "implementation_status": "IMPLEMENTED_PILOT",
+  "in_pilot": true
+}

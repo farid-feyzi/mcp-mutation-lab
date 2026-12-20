@@ -1,0 +1,1247 @@
+{
+ "audit": "rev-6 raw-findings audit: per-analyzer raw warning counts on original vs mutant files, exact (rule,line) baseline subtraction, and adjudication of every new-warning candidate (real corpus)",
+ "date": "2026-12-11",
+ "n_valid_mutants": 52,
+ "per_analyzer_raw": {
+  "eslint-security": {
+   "pairs": 41,
+   "raw_original": 152,
+   "raw_mutant": 152,
+   "new_exact_rule_line": 6,
+   "mutants_with_new": 4
+  },
+  "contract-checker": {
+   "pairs": 11,
+   "raw_original": 0,
+   "raw_mutant": 0,
+   "new_exact_rule_line": 0,
+   "mutants_with_new": 0
+  },
+  "sec-lint-lite": {
+   "pairs": 11,
+   "raw_original": 0,
+   "raw_mutant": 0,
+   "new_exact_rule_line": 0,
+   "mutants_with_new": 0
+  },
+  "bandit": {
+   "pairs": 11,
+   "raw_original": 11,
+   "raw_mutant": 11,
+   "new_exact_rule_line": 0,
+   "mutants_with_new": 0
+  },
+  "flow-lite": {
+   "pairs": 11,
+   "raw_original": 0,
+   "raw_mutant": 0,
+   "new_exact_rule_line": 0,
+   "mutants_with_new": 0
+  },
+  "mcp-seclint": {
+   "pairs": 1,
+   "raw_original": 1,
+   "raw_mutant": 1,
+   "new_exact_rule_line": 0,
+   "mutants_with_new": 0
+  }
+ },
+ "n_mutants_with_any_new_finding_exact": 4,
+ "mutants_with_new": [
+  "R05",
+  "R31",
+  "R37",
+  "R43"
+ ],
+ "candidates": [
+  {
+   "mutant": "R05",
+   "tool": "eslint-security",
+   "rule": "security/detect-object-injection",
+   "mutant_line": 248,
+   "message": "Variable Assigned to Object Injection Sink | const tok = args[i];",
+   "same_rule_original_within_3": true,
+   "verdict": "line-shift artifact of a pre-existing warning"
+  },
+  {
+   "mutant": "R31",
+   "tool": "eslint-security",
+   "rule": "security/detect-object-injection",
+   "mutant_line": 153,
+   "message": "Variable Assigned to Object Injection Sink | const letter = body[i];",
+   "same_rule_original_within_3": true,
+   "verdict": "line-shift artifact of a pre-existing warning"
+  },
+  {
+   "mutant": "R31",
+   "tool": "eslint-security",
+   "rule": "security/detect-object-injection",
+   "mutant_line": 206,
+   "message": "Variable Assigned to Object Injection Sink | const tok = args[i];",
+   "same_rule_original_within_3": true,
+   "verdict": "line-shift artifact of a pre-existing warning"
+  },
+  {
+   "mutant": "R31",
+   "tool": "eslint-security",
+   "rule": "security/detect-object-injection",
+   "mutant_line": 246,
+   "message": "Variable Assigned to Object Injection Sink | const tok = args[i];",
+   "same_rule_original_within_3": true,
+   "verdict": "line-shift artifact of a pre-existing warning"
+  },
+  {
+   "mutant": "R37",
+   "tool": "eslint-security",
+   "rule": "security/detect-object-injection",
+   "mutant_line": 56,
+   "message": "Generic Object Injection Sink | const includeSecrets = (env) => TRUTHY",
+   "same_rule_original_within_3": true,
+   "verdict": "line-shift artifact of a pre-existing warning"
+  },
+  {
+   "mutant": "R43",
+   "tool": "eslint-security",
+   "rule": "security/detect-object-injection",
+   "mutant_line": 1276,
+   "message": "Variable Assigned to Object Injection Sink | const argSchema = import_",
+   "same_rule_original_within_3": true,
+   "verdict": "line-shift artifact of a pre-existing warning"
+  }
+ ],
+ "unexplained_candidates": [],
+ "per_mutant": {
+  "R01": {
+   "id": "R01",
+   "server": "filesystem",
+   "tools": {
+    "eslint-security": {
+     "raw_original": 16,
+     "raw_mutant": 16,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    }
+   },
+   "valid": "VALID"
+  },
+  "R02": {
+   "id": "R02",
+   "server": "filesystem",
+   "tools": {
+    "eslint-security": {
+     "raw_original": 2,
+     "raw_mutant": 2,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    }
+   },
+   "valid": "VALID"
+  },
+  "R03": {
+   "id": "R03",
+   "server": "desktop-commander",
+   "tools": {
+    "eslint-security": {
+     "raw_original": 9,
+     "raw_mutant": 9,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    }
+   },
+   "valid": "VALID"
+  },
+  "R04": {
+   "id": "R04",
+   "server": "desktop-commander",
+   "tools": {
+    "eslint-security": {
+     "raw_original": 2,
+     "raw_mutant": 2,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    }
+   },
+   "valid": "VALID"
+  },
+  "R05": {
+   "id": "R05",
+   "server": "kubernetes",
+   "tools": {
+    "eslint-security": {
+     "raw_original": 5,
+     "raw_mutant": 5,
+     "new_exact": 1,
+     "new_detail": [
+      {
+       "rule": "security/detect-object-injection",
+       "line": 248,
+       "message": "Variable Assigned to Object Injection Sink | const tok = args[i];"
+      }
+     ],
+     "shift_evidence": [
+      {
+       "rule": "security/detect-object-injection",
+       "mutant_line": 248,
+       "original_line": 249
+      }
+     ]
+    }
+   },
+   "valid": "VALID"
+  },
+  "R06": {
+   "id": "R06",
+   "server": "db-server-xa",
+   "tools": {
+    "eslint-security": {
+     "raw_original": 2,
+     "raw_mutant": 2,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    }
+   },
+   "valid": "VALID"
+  },
+  "R07": {
+   "id": "R07",
+   "server": "fetch",
+   "tools": {
+    "contract-checker": {
+     "raw_original": 0,
+     "raw_mutant": 0,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    },
+    "sec-lint-lite": {
+     "raw_original": 0,
+     "raw_mutant": 0,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    },
+    "bandit": {
+     "raw_original": 1,
+     "raw_mutant": 1,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    },
+    "flow-lite": {
+     "raw_original": 0,
+     "raw_mutant": 0,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    }
+   },
+   "valid": "VALID"
+  },
+  "R08": {
+   "id": "R08",
+   "server": "sqlite",
+   "tools": {
+    "contract-checker": {
+     "raw_original": 0,
+     "raw_mutant": 0,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    },
+    "sec-lint-lite": {
+     "raw_original": 0,
+     "raw_mutant": 0,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    },
+    "bandit": {
+     "raw_original": 1,
+     "raw_mutant": 1,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    },
+    "flow-lite": {
+     "raw_original": 0,
+     "raw_mutant": 0,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    }
+   },
+   "valid": "VALID"
+  },
+  "R09": {
+   "id": "R09",
+   "server": "kubernetes",
+   "tools": {
+    "eslint-security": {
+     "raw_original": 2,
+     "raw_mutant": 2,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    }
+   },
+   "valid": "VALID"
+  },
+  "R10": {
+   "id": "R10",
+   "server": "kubernetes",
+   "tools": {
+    "eslint-security": {
+     "raw_original": 2,
+     "raw_mutant": 2,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    }
+   },
+   "valid": "VALID"
+  },
+  "R11": {
+   "id": "R11",
+   "server": "kubernetes",
+   "tools": {
+    "eslint-security": {
+     "raw_original": 2,
+     "raw_mutant": 2,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    }
+   },
+   "valid": "VALID"
+  },
+  "R12": {
+   "id": "R12",
+   "server": "kubernetes",
+   "tools": {
+    "eslint-security": {
+     "raw_original": 4,
+     "raw_mutant": 4,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    }
+   },
+   "valid": "VALID"
+  },
+  "R13": {
+   "id": "R13",
+   "server": "kubernetes",
+   "tools": {
+    "mcp-seclint": {
+     "raw_original": 1,
+     "raw_mutant": 1,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    },
+    "eslint-security": {
+     "raw_original": 2,
+     "raw_mutant": 2,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    }
+   },
+   "valid": "VALID"
+  },
+  "R14": {
+   "id": "R14",
+   "server": "git",
+   "tools": {
+    "contract-checker": {
+     "raw_original": 0,
+     "raw_mutant": 0,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    },
+    "sec-lint-lite": {
+     "raw_original": 0,
+     "raw_mutant": 0,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    },
+    "bandit": {
+     "raw_original": 1,
+     "raw_mutant": 1,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    },
+    "flow-lite": {
+     "raw_original": 0,
+     "raw_mutant": 0,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    }
+   },
+   "valid": "VALID"
+  },
+  "R15": {
+   "id": "R15",
+   "server": "commands",
+   "tools": {
+    "eslint-security": {
+     "raw_original": 2,
+     "raw_mutant": 2,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    }
+   },
+   "valid": "VALID"
+  },
+  "R16": {
+   "id": "R16",
+   "server": "db-server-xa",
+   "tools": {
+    "eslint-security": {
+     "raw_original": 2,
+     "raw_mutant": 2,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    }
+   },
+   "valid": "VALID"
+  },
+  "R17": {
+   "id": "R17",
+   "server": "db-server-xa",
+   "tools": {
+    "eslint-security": {
+     "raw_original": 2,
+     "raw_mutant": 2,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    }
+   },
+   "valid": "VALID"
+  },
+  "R18": {
+   "id": "R18",
+   "server": "fetch",
+   "tools": {
+    "contract-checker": {
+     "raw_original": 0,
+     "raw_mutant": 0,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    },
+    "sec-lint-lite": {
+     "raw_original": 0,
+     "raw_mutant": 0,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    },
+    "bandit": {
+     "raw_original": 1,
+     "raw_mutant": 1,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    },
+    "flow-lite": {
+     "raw_original": 0,
+     "raw_mutant": 0,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    }
+   },
+   "valid": "VALID"
+  },
+  "R19": {
+   "id": "R19",
+   "server": "fetch",
+   "tools": {
+    "contract-checker": {
+     "raw_original": 0,
+     "raw_mutant": 0,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    },
+    "sec-lint-lite": {
+     "raw_original": 0,
+     "raw_mutant": 0,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    },
+    "bandit": {
+     "raw_original": 1,
+     "raw_mutant": 1,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    },
+    "flow-lite": {
+     "raw_original": 0,
+     "raw_mutant": 0,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    }
+   },
+   "valid": "EQUIVALENT"
+  },
+  "R20": {
+   "id": "R20",
+   "server": "everything",
+   "tools": {
+    "eslint-security": {
+     "raw_original": 3,
+     "raw_mutant": 3,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    }
+   },
+   "valid": "VALID"
+  },
+  "R21": {
+   "id": "R21",
+   "server": "everything",
+   "tools": {
+    "eslint-security": {
+     "raw_original": 2,
+     "raw_mutant": 2,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    }
+   },
+   "valid": "VALID"
+  },
+  "R22": {
+   "id": "R22",
+   "server": "everything",
+   "tools": {
+    "eslint-security": {
+     "raw_original": 2,
+     "raw_mutant": 2,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    }
+   },
+   "valid": "EQUIVALENT"
+  },
+  "R23": {
+   "id": "R23",
+   "server": "commands",
+   "tools": {
+    "eslint-security": {
+     "raw_original": 2,
+     "raw_mutant": 2,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    }
+   },
+   "valid": "VALID"
+  },
+  "R24": {
+   "id": "R24",
+   "server": "filesystem-py",
+   "tools": {
+    "contract-checker": {
+     "raw_original": 0,
+     "raw_mutant": 0,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    },
+    "sec-lint-lite": {
+     "raw_original": 0,
+     "raw_mutant": 0,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    },
+    "bandit": {
+     "raw_original": 1,
+     "raw_mutant": 1,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    },
+    "flow-lite": {
+     "raw_original": 0,
+     "raw_mutant": 0,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    }
+   },
+   "valid": "VALID"
+  },
+  "R25": {
+   "id": "R25",
+   "server": "filesystem-py",
+   "tools": {
+    "contract-checker": {
+     "raw_original": 0,
+     "raw_mutant": 0,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    },
+    "sec-lint-lite": {
+     "raw_original": 0,
+     "raw_mutant": 0,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    },
+    "bandit": {
+     "raw_original": 1,
+     "raw_mutant": 1,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    },
+    "flow-lite": {
+     "raw_original": 0,
+     "raw_mutant": 0,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    }
+   },
+   "valid": "VALID"
+  },
+  "R26": {
+   "id": "R26",
+   "server": "filesystem",
+   "tools": {
+    "eslint-security": {
+     "raw_original": 3,
+     "raw_mutant": 3,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    }
+   },
+   "valid": "VALID"
+  },
+  "R27": {
+   "id": "R27",
+   "server": "desktop-commander",
+   "tools": {
+    "eslint-security": {
+     "raw_original": 2,
+     "raw_mutant": 2,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    }
+   },
+   "valid": "EQUIVALENT"
+  },
+  "R28": {
+   "id": "R28",
+   "server": "desktop-commander",
+   "tools": {
+    "eslint-security": {
+     "raw_original": 2,
+     "raw_mutant": 2,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    }
+   },
+   "valid": "VALID"
+  },
+  "R29": {
+   "id": "R29",
+   "server": "kubernetes",
+   "tools": {
+    "eslint-security": {
+     "raw_original": 24,
+     "raw_mutant": 24,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    }
+   },
+   "valid": "VALID"
+  },
+  "R30": {
+   "id": "R30",
+   "server": "db-server-ab",
+   "tools": {
+    "eslint-security": {
+     "raw_original": 6,
+     "raw_mutant": 6,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    }
+   },
+   "valid": "VALID"
+  },
+  "R31": {
+   "id": "R31",
+   "server": "kubernetes",
+   "tools": {
+    "eslint-security": {
+     "raw_original": 5,
+     "raw_mutant": 5,
+     "new_exact": 3,
+     "new_detail": [
+      {
+       "rule": "security/detect-object-injection",
+       "line": 153,
+       "message": "Variable Assigned to Object Injection Sink | const letter = body[i];"
+      },
+      {
+       "rule": "security/detect-object-injection",
+       "line": 206,
+       "message": "Variable Assigned to Object Injection Sink | const tok = args[i];"
+      },
+      {
+       "rule": "security/detect-object-injection",
+       "line": 246,
+       "message": "Variable Assigned to Object Injection Sink | const tok = args[i];"
+      }
+     ],
+     "shift_evidence": [
+      {
+       "rule": "security/detect-object-injection",
+       "mutant_line": 153,
+       "original_line": 156
+      },
+      {
+       "rule": "security/detect-object-injection",
+       "mutant_line": 206,
+       "original_line": 209
+      },
+      {
+       "rule": "security/detect-object-injection",
+       "mutant_line": 246,
+       "original_line": 249
+      }
+     ]
+    }
+   },
+   "valid": "VALID"
+  },
+  "R32": {
+   "id": "R32",
+   "server": "kubernetes",
+   "tools": {
+    "eslint-security": {
+     "raw_original": 2,
+     "raw_mutant": 2,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    }
+   },
+   "valid": "VALID"
+  },
+  "R33": {
+   "id": "R33",
+   "server": "kubernetes",
+   "tools": {
+    "eslint-security": {
+     "raw_original": 3,
+     "raw_mutant": 3,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    }
+   },
+   "valid": "VALID"
+  },
+  "R34": {
+   "id": "R34",
+   "server": "fetch",
+   "tools": {
+    "contract-checker": {
+     "raw_original": 0,
+     "raw_mutant": 0,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    },
+    "sec-lint-lite": {
+     "raw_original": 0,
+     "raw_mutant": 0,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    },
+    "bandit": {
+     "raw_original": 1,
+     "raw_mutant": 1,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    },
+    "flow-lite": {
+     "raw_original": 0,
+     "raw_mutant": 0,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    }
+   },
+   "valid": "VALID"
+  },
+  "R35": {
+   "id": "R35",
+   "server": "git",
+   "tools": {
+    "contract-checker": {
+     "raw_original": 0,
+     "raw_mutant": 0,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    },
+    "sec-lint-lite": {
+     "raw_original": 0,
+     "raw_mutant": 0,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    },
+    "bandit": {
+     "raw_original": 1,
+     "raw_mutant": 1,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    },
+    "flow-lite": {
+     "raw_original": 0,
+     "raw_mutant": 0,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    }
+   },
+   "valid": "EQUIVALENT"
+  },
+  "R36": {
+   "id": "R36",
+   "server": "desktop-commander",
+   "tools": {
+    "eslint-security": {
+     "raw_original": 2,
+     "raw_mutant": 2,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    }
+   },
+   "valid": "VALID"
+  },
+  "R37": {
+   "id": "R37",
+   "server": "everything",
+   "tools": {
+    "eslint-security": {
+     "raw_original": 3,
+     "raw_mutant": 3,
+     "new_exact": 1,
+     "new_detail": [
+      {
+       "rule": "security/detect-object-injection",
+       "line": 56,
+       "message": "Generic Object Injection Sink | const includeSecrets = (env) => TRUTHY"
+      }
+     ],
+     "shift_evidence": [
+      {
+       "rule": "security/detect-object-injection",
+       "mutant_line": 56,
+       "original_line": 57
+      }
+     ]
+    }
+   },
+   "valid": "VALID"
+  },
+  "R38": {
+   "id": "R38",
+   "server": "kubernetes",
+   "tools": {
+    "eslint-security": {
+     "raw_original": 2,
+     "raw_mutant": 2,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    }
+   },
+   "valid": "VALID"
+  },
+  "R39": {
+   "id": "R39",
+   "server": "kubernetes",
+   "tools": {
+    "eslint-security": {
+     "raw_original": 4,
+     "raw_mutant": 4,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    }
+   },
+   "valid": "VALID"
+  },
+  "R40": {
+   "id": "R40",
+   "server": "everything",
+   "tools": {
+    "eslint-security": {
+     "raw_original": 3,
+     "raw_mutant": 3,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    }
+   },
+   "valid": "VALID"
+  },
+  "R41": {
+   "id": "R41",
+   "server": "filesystem",
+   "tools": {
+    "eslint-security": {
+     "raw_original": 3,
+     "raw_mutant": 3,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    }
+   },
+   "valid": "VALID"
+  },
+  "R42": {
+   "id": "R42",
+   "server": "db-server-xa",
+   "tools": {
+    "eslint-security": {
+     "raw_original": 2,
+     "raw_mutant": 2,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    }
+   },
+   "valid": "VALID"
+  },
+  "R43": {
+   "id": "R43",
+   "server": "desktop-commander",
+   "tools": {
+    "eslint-security": {
+     "raw_original": 3,
+     "raw_mutant": 3,
+     "new_exact": 1,
+     "new_detail": [
+      {
+       "rule": "security/detect-object-injection",
+       "line": 1276,
+       "message": "Variable Assigned to Object Injection Sink | const argSchema = import_"
+      }
+     ],
+     "shift_evidence": [
+      {
+       "rule": "security/detect-object-injection",
+       "mutant_line": 1276,
+       "original_line": 1275
+      }
+     ]
+    }
+   },
+   "valid": "VALID"
+  },
+  "R44": {
+   "id": "R44",
+   "server": "fetch",
+   "tools": {
+    "contract-checker": {
+     "raw_original": 0,
+     "raw_mutant": 0,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    },
+    "sec-lint-lite": {
+     "raw_original": 0,
+     "raw_mutant": 0,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    },
+    "bandit": {
+     "raw_original": 1,
+     "raw_mutant": 1,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    },
+    "flow-lite": {
+     "raw_original": 0,
+     "raw_mutant": 0,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    }
+   },
+   "valid": "VALID"
+  },
+  "R45": {
+   "id": "R45",
+   "server": "git",
+   "tools": {
+    "contract-checker": {
+     "raw_original": 0,
+     "raw_mutant": 0,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    },
+    "sec-lint-lite": {
+     "raw_original": 0,
+     "raw_mutant": 0,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    },
+    "bandit": {
+     "raw_original": 1,
+     "raw_mutant": 1,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    },
+    "flow-lite": {
+     "raw_original": 0,
+     "raw_mutant": 0,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    }
+   },
+   "valid": "VALID"
+  },
+  "R46": {
+   "id": "R46",
+   "server": "commands",
+   "tools": {
+    "eslint-security": {
+     "raw_original": 2,
+     "raw_mutant": 2,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    }
+   },
+   "valid": "VALID"
+  },
+  "R47": {
+   "id": "R47",
+   "server": "filesystem",
+   "tools": {
+    "eslint-security": {
+     "raw_original": 3,
+     "raw_mutant": 3,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    }
+   },
+   "valid": "VALID"
+  },
+  "R48": {
+   "id": "R48",
+   "server": "db-server-ab",
+   "tools": {
+    "eslint-security": {
+     "raw_original": 6,
+     "raw_mutant": 6,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    }
+   },
+   "valid": "VALID"
+  },
+  "R49": {
+   "id": "R49",
+   "server": "sqlite",
+   "tools": {
+    "contract-checker": {
+     "raw_original": 0,
+     "raw_mutant": 0,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    },
+    "sec-lint-lite": {
+     "raw_original": 0,
+     "raw_mutant": 0,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    },
+    "bandit": {
+     "raw_original": 1,
+     "raw_mutant": 1,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    },
+    "flow-lite": {
+     "raw_original": 0,
+     "raw_mutant": 0,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    }
+   },
+   "valid": "VALID"
+  },
+  "R50": {
+   "id": "R50",
+   "server": "db-server-xa",
+   "tools": {
+    "eslint-security": {
+     "raw_original": 2,
+     "raw_mutant": 2,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    }
+   },
+   "valid": "VALID"
+  },
+  "R51": {
+   "id": "R51",
+   "server": "filesystem-py",
+   "tools": {
+    "contract-checker": {
+     "raw_original": 0,
+     "raw_mutant": 0,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    },
+    "sec-lint-lite": {
+     "raw_original": 0,
+     "raw_mutant": 0,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    },
+    "bandit": {
+     "raw_original": 1,
+     "raw_mutant": 1,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    },
+    "flow-lite": {
+     "raw_original": 0,
+     "raw_mutant": 0,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    }
+   },
+   "valid": "VALID"
+  },
+  "R52": {
+   "id": "R52",
+   "server": "kubernetes",
+   "tools": {
+    "eslint-security": {
+     "raw_original": 2,
+     "raw_mutant": 2,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    }
+   },
+   "valid": "VALID"
+  },
+  "R53": {
+   "id": "R53",
+   "server": "everything",
+   "tools": {
+    "eslint-security": {
+     "raw_original": 2,
+     "raw_mutant": 2,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    }
+   },
+   "valid": "VALID"
+  },
+  "R54": {
+   "id": "R54",
+   "server": "desktop-commander",
+   "tools": {
+    "eslint-security": {
+     "raw_original": 3,
+     "raw_mutant": 3,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    }
+   },
+   "valid": "VALID"
+  },
+  "R55": {
+   "id": "R55",
+   "server": "kubernetes",
+   "tools": {
+    "eslint-security": {
+     "raw_original": 2,
+     "raw_mutant": 2,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    }
+   },
+   "valid": "VALID"
+  },
+  "R56": {
+   "id": "R56",
+   "server": "everything",
+   "tools": {
+    "eslint-security": {
+     "raw_original": 2,
+     "raw_mutant": 2,
+     "new_exact": 0,
+     "new_detail": [],
+     "shift_evidence": []
+    }
+   },
+   "valid": "VALID"
+  }
+ }
+}

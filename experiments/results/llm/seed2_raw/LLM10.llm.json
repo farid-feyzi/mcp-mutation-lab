@@ -1,0 +1,22 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "{\"find\": \"        if \\\"maximum\\\" in rule and isinstance(value, int) and value > rule[\\\"maximum\\\"]:\\n            raise MCPError(-32602, \\\"argument above maximum: \\\" + key)\", \"replace\": \"        if \\\"maximum\\\" in rule and isinstance(value, int) and value > rule[\\\"maximum\\\"]:\\n            pass\", \"rationale\": \"Removes the maximum check for integer parameters, allowing values above the defined schema limit.\"}",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796982778,
+  "id": "2026121117525726eb8d44fb724663",
+  "model": "glm-4-plus",
+  "object": "chat.completion",
+  "request_id": "2026121117525726eb8d44fb724663",
+  "usage": {
+    "completion_tokens": 99,
+    "prompt_tokens": 2720,
+    "total_tokens": 2819
+  }
+}

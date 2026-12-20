@@ -1,0 +1,22 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "```json\n{\n  \"operator_id\": \"INJ-01\",\n  \"params\": {},\n  \"rationale\": \"Removes the resolve_inside validation in read_file, allowing path traversal outside the sandbox.\"\n}\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796982559,
+  "id": "202612111749182e38fdea89464531",
+  "model": "glm-4-plus",
+  "object": "chat.completion",
+  "request_id": "202612111749182e38fdea89464531",
+  "usage": {
+    "completion_tokens": 46,
+    "prompt_tokens": 2483,
+    "total_tokens": 2529
+  }
+}

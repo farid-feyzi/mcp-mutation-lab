@@ -1,0 +1,22 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "{\"find\": \"if method != \\\"initialize\\\" and not ctx.get(\\\"authenticated\\\"):\\n            raise MCPError(-32001, \\\"authentication required\\\")\", \"replace\": \"if method != \\\"initialize\\\" and not ctx.get(\\\"authenticated\\\"):\\n            pass\", \"rationale\": \"removes authentication check for non-initialize methods\"}",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796901991,
+  "id": "20261210192630e41fa8ca1b884f12",
+  "model": "glm-4-plus",
+  "object": "chat.completion",
+  "request_id": "20261210192630e41fa8ca1b884f12",
+  "usage": {
+    "completion_tokens": 70,
+    "prompt_tokens": 2392,
+    "total_tokens": 2462
+  }
+}

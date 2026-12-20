@@ -1,0 +1,37 @@
+{
+  "operator_id": "AUTH-02",
+  "name": "Token Validation Bypass",
+  "category": "AUTHENTICATION",
+  "target_level": "CODE",
+  "description": "Removes one essential token verification step (signature or expiry).",
+  "security_property": "SP-01",
+  "threat_id": "T-AUTH",
+  "transformation": {
+    "type": "AST_TRANSFORM",
+    "target": "verify_token",
+    "action": "REMOVE_VALIDATION_BRANCH",
+    "parameter": "signature|expiry (separate mutants)"
+  },
+  "preconditions": [
+    "tokens are verified in a dedicated function",
+    "the step exists"
+  ],
+  "expected_violation": "A forged-signature or expired token is accepted and the caller is treated as authenticated.",
+  "validation_oracle": {
+    "test_scenario": "forged/expired token call",
+    "expected_secure_result": "ACCESS_DENIED",
+    "expected_mutant_result": "UNAUTHORIZED_ACCESS"
+  },
+  "applicable_analyzers": [
+    "STATIC",
+    "DYNAMIC",
+    "INTEGRATION"
+  ],
+  "validity_requirements": [
+    "BUILD_SUCCESS",
+    "SERVER_START_SUCCESS",
+    "SECURITY_VIOLATION_CONFIRMED"
+  ],
+  "implementation_status": "IMPLEMENTED_PILOT",
+  "in_pilot": true
+}

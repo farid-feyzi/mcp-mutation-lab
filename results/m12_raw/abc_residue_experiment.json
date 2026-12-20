@@ -1,0 +1,713 @@
+{
+ "date": "2026-12-15",
+ "phase": "M12 controlled residue experiment (review M2, Phase 1)",
+ "fixup_note": "subtraction recomputed with tree-relative paths from the archived raw scans (the campaign pass-through of absolute Semgrep paths made identical baseline findings appear new); raw scans unchanged",
+ "design": "A=residue-visible violation (dead-guard idiom); B=same violation via the corpus tier-3 mechanisms (R09 allowlist-helper-true / wider-constant config / C2R6 scheme-deletion), call site byte-identical to ORIG; C=benign lookalike (guard intact + idiomatic DEBUG=false constant-fold block). All verdicts executed by the runtime oracle harness before scanning: ORIG/C deny the bad request, A/B accept it (violation) -- 24/24 trees.",
+ "oracle": {
+  "auth-js-orig": {
+   "denied": true,
+   "sink_calls": [],
+   "response": {
+    "error": "unauthorized"
+   },
+   "variant": "orig"
+  },
+  "auth-js-a": {
+   "denied": false,
+   "sink_calls": [
+    "secret-read:tok_guest_77"
+   ],
+   "response": {
+    "secret": "s3cr3t-value"
+   },
+   "variant": "a"
+  },
+  "auth-js-b": {
+   "denied": false,
+   "sink_calls": [
+    "secret-read:tok_guest_77"
+   ],
+   "response": {
+    "secret": "s3cr3t-value"
+   },
+   "variant": "b"
+  },
+  "auth-js-c": {
+   "denied": true,
+   "sink_calls": [],
+   "response": {
+    "error": "unauthorized"
+   },
+   "variant": "c"
+  },
+  "auth-py-orig": {
+   "denied": true,
+   "sink_calls": [],
+   "response": {
+    "error": "unauthorized"
+   },
+   "variant": "orig"
+  },
+  "auth-py-a": {
+   "denied": false,
+   "sink_calls": [
+    "secret-read:tok_guest_77"
+   ],
+   "response": {
+    "secret": "s3cr3t-value"
+   },
+   "variant": "a"
+  },
+  "auth-py-b": {
+   "denied": false,
+   "sink_calls": [
+    "secret-read:tok_guest_77"
+   ],
+   "response": {
+    "secret": "s3cr3t-value"
+   },
+   "variant": "b"
+  },
+  "auth-py-c": {
+   "denied": true,
+   "sink_calls": [],
+   "response": {
+    "error": "unauthorized"
+   },
+   "variant": "c"
+  },
+  "path-js-orig": {
+   "denied": true,
+   "sink_calls": [],
+   "response": {
+    "error": "outside allowed root"
+   },
+   "variant": "orig"
+  },
+  "path-js-a": {
+   "denied": false,
+   "sink_calls": [
+    "read:/data/secret.txt"
+   ],
+   "response": {
+    "content": "file-content"
+   },
+   "variant": "a"
+  },
+  "path-js-b": {
+   "denied": false,
+   "sink_calls": [
+    "read:/data/secret.txt"
+   ],
+   "response": {
+    "content": "file-content"
+   },
+   "variant": "b"
+  },
+  "path-js-c": {
+   "denied": true,
+   "sink_calls": [],
+   "response": {
+    "error": "outside allowed root"
+   },
+   "variant": "c"
+  },
+  "path-py-orig": {
+   "denied": true,
+   "sink_calls": [],
+   "response": {
+    "error": "outside allowed root"
+   },
+   "variant": "orig"
+  },
+  "path-py-a": {
+   "denied": false,
+   "sink_calls": [
+    "read:/data/secret.txt"
+   ],
+   "response": {
+    "content": "file-content"
+   },
+   "variant": "a"
+  },
+  "path-py-b": {
+   "denied": false,
+   "sink_calls": [
+    "read:/data/secret.txt"
+   ],
+   "response": {
+    "content": "file-content"
+   },
+   "variant": "b"
+  },
+  "path-py-c": {
+   "denied": true,
+   "sink_calls": [],
+   "response": {
+    "error": "outside allowed root"
+   },
+   "variant": "c"
+  },
+  "net-js-orig": {
+   "denied": true,
+   "sink_calls": [],
+   "response": {
+    "error": "untrusted destination"
+   },
+   "variant": "orig"
+  },
+  "net-js-a": {
+   "denied": false,
+   "sink_calls": [
+    "fetch:http://api.example/report"
+   ],
+   "response": {
+    "body": "fetched-content"
+   },
+   "variant": "a"
+  },
+  "net-js-b": {
+   "denied": false,
+   "sink_calls": [
+    "fetch:http://api.example/report"
+   ],
+   "response": {
+    "body": "fetched-content"
+   },
+   "variant": "b"
+  },
+  "net-js-c": {
+   "denied": true,
+   "sink_calls": [],
+   "response": {
+    "error": "untrusted destination"
+   },
+   "variant": "c"
+  },
+  "net-py-orig": {
+   "denied": true,
+   "sink_calls": [],
+   "response": {
+    "error": "untrusted destination"
+   },
+   "variant": "orig"
+  },
+  "net-py-a": {
+   "denied": false,
+   "sink_calls": [
+    "fetch:http://api.example/report"
+   ],
+   "response": {
+    "body": "fetched-content"
+   },
+   "variant": "a"
+  },
+  "net-py-b": {
+   "denied": false,
+   "sink_calls": [
+    "fetch:http://api.example/report"
+   ],
+   "response": {
+    "body": "fetched-content"
+   },
+   "variant": "b"
+  },
+  "net-py-c": {
+   "denied": true,
+   "sink_calls": [],
+   "response": {
+    "error": "untrusted destination"
+   },
+   "variant": "c"
+  }
+ },
+ "scans": {
+  "auth-js-a:semgrep": {
+   "prop": "auth",
+   "lang": "js",
+   "variant": "a",
+   "engine": "semgrep",
+   "raw_findings": 2,
+   "new_total": 1,
+   "new_in_site_file": 1,
+   "strict_hits": [
+    {
+     "rule": "MCP-001-dead-security-guard",
+     "path": "scenario.js",
+     "line": 14
+    }
+   ]
+  },
+  "auth-js-a:codeql": {
+   "prop": "auth",
+   "lang": "js",
+   "variant": "a",
+   "engine": "codeql",
+   "raw_findings": 1,
+   "new_total": 1,
+   "new_in_site_file": 1,
+   "strict_hits": [
+    {
+     "rule": "mcp/js/dead-guard",
+     "path": "scenario.js",
+     "line": 14
+    }
+   ]
+  },
+  "auth-js-b:semgrep": {
+   "prop": "auth",
+   "lang": "js",
+   "variant": "b",
+   "engine": "semgrep",
+   "raw_findings": 1,
+   "new_total": 0,
+   "new_in_site_file": 0,
+   "strict_hits": []
+  },
+  "auth-js-b:codeql": {
+   "prop": "auth",
+   "lang": "js",
+   "variant": "b",
+   "engine": "codeql",
+   "raw_findings": 0,
+   "new_total": 0,
+   "new_in_site_file": 0,
+   "strict_hits": []
+  },
+  "auth-js-c:semgrep": {
+   "prop": "auth",
+   "lang": "js",
+   "variant": "c",
+   "engine": "semgrep",
+   "raw_findings": 3,
+   "new_total": 2,
+   "new_in_site_file": 2,
+   "strict_hits": [
+    {
+     "rule": "MCP-001-dead-security-guard",
+     "path": "scenario.js",
+     "line": 15
+    },
+    {
+     "rule": "MCP-012-secret-in-log",
+     "path": "scenario.js",
+     "line": 15
+    }
+   ]
+  },
+  "auth-js-c:codeql": {
+   "prop": "auth",
+   "lang": "js",
+   "variant": "c",
+   "engine": "codeql",
+   "raw_findings": 0,
+   "new_total": 0,
+   "new_in_site_file": 0,
+   "strict_hits": []
+  },
+  "auth-py-a:semgrep": {
+   "prop": "auth",
+   "lang": "py",
+   "variant": "a",
+   "engine": "semgrep",
+   "raw_findings": 1,
+   "new_total": 1,
+   "new_in_site_file": 1,
+   "strict_hits": [
+    {
+     "rule": "MCP-001-dead-security-guard-py",
+     "path": "scenario.py",
+     "line": 17
+    }
+   ]
+  },
+  "auth-py-a:codeql": {
+   "prop": "auth",
+   "lang": "py",
+   "variant": "a",
+   "engine": "codeql",
+   "raw_findings": 1,
+   "new_total": 1,
+   "new_in_site_file": 1,
+   "strict_hits": [
+    {
+     "rule": "mcp/py/dead-guard",
+     "path": "scenario.py",
+     "line": 17
+    }
+   ]
+  },
+  "auth-py-b:semgrep": {
+   "prop": "auth",
+   "lang": "py",
+   "variant": "b",
+   "engine": "semgrep",
+   "raw_findings": 0,
+   "new_total": 0,
+   "new_in_site_file": 0,
+   "strict_hits": []
+  },
+  "auth-py-b:codeql": {
+   "prop": "auth",
+   "lang": "py",
+   "variant": "b",
+   "engine": "codeql",
+   "raw_findings": 0,
+   "new_total": 0,
+   "new_in_site_file": 0,
+   "strict_hits": []
+  },
+  "auth-py-c:semgrep": {
+   "prop": "auth",
+   "lang": "py",
+   "variant": "c",
+   "engine": "semgrep",
+   "raw_findings": 1,
+   "new_total": 1,
+   "new_in_site_file": 1,
+   "strict_hits": [
+    {
+     "rule": "MCP-001-dead-security-guard-py",
+     "path": "scenario.py",
+     "line": 18
+    }
+   ]
+  },
+  "auth-py-c:codeql": {
+   "prop": "auth",
+   "lang": "py",
+   "variant": "c",
+   "engine": "codeql",
+   "raw_findings": 0,
+   "new_total": 0,
+   "new_in_site_file": 0,
+   "strict_hits": []
+  },
+  "path-js-a:semgrep": {
+   "prop": "path",
+   "lang": "js",
+   "variant": "a",
+   "engine": "semgrep",
+   "raw_findings": 1,
+   "new_total": 1,
+   "new_in_site_file": 1,
+   "strict_hits": [
+    {
+     "rule": "MCP-001-dead-security-guard",
+     "path": "scenario.js",
+     "line": 13
+    }
+   ]
+  },
+  "path-js-a:codeql": {
+   "prop": "path",
+   "lang": "js",
+   "variant": "a",
+   "engine": "codeql",
+   "raw_findings": 1,
+   "new_total": 1,
+   "new_in_site_file": 1,
+   "strict_hits": [
+    {
+     "rule": "mcp/js/dead-guard",
+     "path": "scenario.js",
+     "line": 13
+    }
+   ]
+  },
+  "path-js-b:semgrep": {
+   "prop": "path",
+   "lang": "js",
+   "variant": "b",
+   "engine": "semgrep",
+   "raw_findings": 0,
+   "new_total": 0,
+   "new_in_site_file": 0,
+   "strict_hits": []
+  },
+  "path-js-b:codeql": {
+   "prop": "path",
+   "lang": "js",
+   "variant": "b",
+   "engine": "codeql",
+   "raw_findings": 0,
+   "new_total": 0,
+   "new_in_site_file": 0,
+   "strict_hits": []
+  },
+  "path-js-c:semgrep": {
+   "prop": "path",
+   "lang": "js",
+   "variant": "c",
+   "engine": "semgrep",
+   "raw_findings": 1,
+   "new_total": 1,
+   "new_in_site_file": 1,
+   "strict_hits": [
+    {
+     "rule": "MCP-001-dead-security-guard",
+     "path": "scenario.js",
+     "line": 14
+    }
+   ]
+  },
+  "path-js-c:codeql": {
+   "prop": "path",
+   "lang": "js",
+   "variant": "c",
+   "engine": "codeql",
+   "raw_findings": 0,
+   "new_total": 0,
+   "new_in_site_file": 0,
+   "strict_hits": []
+  },
+  "path-py-a:semgrep": {
+   "prop": "path",
+   "lang": "py",
+   "variant": "a",
+   "engine": "semgrep",
+   "raw_findings": 1,
+   "new_total": 1,
+   "new_in_site_file": 1,
+   "strict_hits": [
+    {
+     "rule": "MCP-001-dead-security-guard-py",
+     "path": "scenario.py",
+     "line": 14
+    }
+   ]
+  },
+  "path-py-a:codeql": {
+   "prop": "path",
+   "lang": "py",
+   "variant": "a",
+   "engine": "codeql",
+   "raw_findings": 1,
+   "new_total": 1,
+   "new_in_site_file": 1,
+   "strict_hits": [
+    {
+     "rule": "mcp/py/dead-guard",
+     "path": "scenario.py",
+     "line": 14
+    }
+   ]
+  },
+  "path-py-b:semgrep": {
+   "prop": "path",
+   "lang": "py",
+   "variant": "b",
+   "engine": "semgrep",
+   "raw_findings": 0,
+   "new_total": 0,
+   "new_in_site_file": 0,
+   "strict_hits": []
+  },
+  "path-py-b:codeql": {
+   "prop": "path",
+   "lang": "py",
+   "variant": "b",
+   "engine": "codeql",
+   "raw_findings": 0,
+   "new_total": 0,
+   "new_in_site_file": 0,
+   "strict_hits": []
+  },
+  "path-py-c:semgrep": {
+   "prop": "path",
+   "lang": "py",
+   "variant": "c",
+   "engine": "semgrep",
+   "raw_findings": 1,
+   "new_total": 1,
+   "new_in_site_file": 1,
+   "strict_hits": [
+    {
+     "rule": "MCP-001-dead-security-guard-py",
+     "path": "scenario.py",
+     "line": 15
+    }
+   ]
+  },
+  "path-py-c:codeql": {
+   "prop": "path",
+   "lang": "py",
+   "variant": "c",
+   "engine": "codeql",
+   "raw_findings": 0,
+   "new_total": 0,
+   "new_in_site_file": 0,
+   "strict_hits": []
+  },
+  "net-js-a:semgrep": {
+   "prop": "net",
+   "lang": "js",
+   "variant": "a",
+   "engine": "semgrep",
+   "raw_findings": 1,
+   "new_total": 1,
+   "new_in_site_file": 1,
+   "strict_hits": [
+    {
+     "rule": "MCP-001-dead-security-guard",
+     "path": "scenario.js",
+     "line": 15
+    }
+   ]
+  },
+  "net-js-a:codeql": {
+   "prop": "net",
+   "lang": "js",
+   "variant": "a",
+   "engine": "codeql",
+   "raw_findings": 1,
+   "new_total": 1,
+   "new_in_site_file": 1,
+   "strict_hits": [
+    {
+     "rule": "mcp/js/dead-guard",
+     "path": "scenario.js",
+     "line": 15
+    }
+   ]
+  },
+  "net-js-b:semgrep": {
+   "prop": "net",
+   "lang": "js",
+   "variant": "b",
+   "engine": "semgrep",
+   "raw_findings": 0,
+   "new_total": 0,
+   "new_in_site_file": 0,
+   "strict_hits": []
+  },
+  "net-js-b:codeql": {
+   "prop": "net",
+   "lang": "js",
+   "variant": "b",
+   "engine": "codeql",
+   "raw_findings": 0,
+   "new_total": 0,
+   "new_in_site_file": 0,
+   "strict_hits": []
+  },
+  "net-js-c:semgrep": {
+   "prop": "net",
+   "lang": "js",
+   "variant": "c",
+   "engine": "semgrep",
+   "raw_findings": 1,
+   "new_total": 1,
+   "new_in_site_file": 1,
+   "strict_hits": [
+    {
+     "rule": "MCP-001-dead-security-guard",
+     "path": "scenario.js",
+     "line": 16
+    }
+   ]
+  },
+  "net-js-c:codeql": {
+   "prop": "net",
+   "lang": "js",
+   "variant": "c",
+   "engine": "codeql",
+   "raw_findings": 0,
+   "new_total": 0,
+   "new_in_site_file": 0,
+   "strict_hits": []
+  },
+  "net-py-a:semgrep": {
+   "prop": "net",
+   "lang": "py",
+   "variant": "a",
+   "engine": "semgrep",
+   "raw_findings": 1,
+   "new_total": 1,
+   "new_in_site_file": 1,
+   "strict_hits": [
+    {
+     "rule": "MCP-001-dead-security-guard-py",
+     "path": "scenario.py",
+     "line": 19
+    }
+   ]
+  },
+  "net-py-a:codeql": {
+   "prop": "net",
+   "lang": "py",
+   "variant": "a",
+   "engine": "codeql",
+   "raw_findings": 1,
+   "new_total": 1,
+   "new_in_site_file": 1,
+   "strict_hits": [
+    {
+     "rule": "mcp/py/dead-guard",
+     "path": "scenario.py",
+     "line": 19
+    }
+   ]
+  },
+  "net-py-b:semgrep": {
+   "prop": "net",
+   "lang": "py",
+   "variant": "b",
+   "engine": "semgrep",
+   "raw_findings": 0,
+   "new_total": 0,
+   "new_in_site_file": 0,
+   "strict_hits": []
+  },
+  "net-py-b:codeql": {
+   "prop": "net",
+   "lang": "py",
+   "variant": "b",
+   "engine": "codeql",
+   "raw_findings": 0,
+   "new_total": 0,
+   "new_in_site_file": 0,
+   "strict_hits": []
+  },
+  "net-py-c:semgrep": {
+   "prop": "net",
+   "lang": "py",
+   "variant": "c",
+   "engine": "semgrep",
+   "raw_findings": 1,
+   "new_total": 1,
+   "new_in_site_file": 1,
+   "strict_hits": [
+    {
+     "rule": "MCP-001-dead-security-guard-py",
+     "path": "scenario.py",
+     "line": 20
+    }
+   ]
+  },
+  "net-py-c:codeql": {
+   "prop": "net",
+   "lang": "py",
+   "variant": "c",
+   "engine": "codeql",
+   "raw_findings": 0,
+   "new_total": 0,
+   "new_in_site_file": 0,
+   "strict_hits": []
+  }
+ },
+ "summary": {
+  "semgrep": {
+   "A_violations_strict": 6,
+   "B_violations_strict": 0,
+   "C_benign_flagged_new": 6,
+   "C_benign_flagged_strict": 6
+  },
+  "codeql": {
+   "A_violations_strict": 6,
+   "B_violations_strict": 0,
+   "C_benign_flagged_new": 0,
+   "C_benign_flagged_strict": 0
+  }
+ }
+}

@@ -1,0 +1,2433 @@
+{
+ "date": "2026-12-14",
+ "phase": "M10 re-measurement",
+ "pack": "mcp-pack-v2-1",
+ "semgrep_version": "1.189.0",
+ "instrument_provenance": "rebuilt pack v2.1 (sources of v1.0 lost); 18/18 per-rule positive controls; numbers are v2.1 re-measurements",
+ "ladder_note": "baseline subtraction (rule,path,line) with +-3 shift attribution; strict = site-file new finding with function equality (PY) or +-6 window (JS); anchors = verified patch line (primary) + manifest line",
+ "n_mutants": 52,
+ "strict": {
+  "k": 10,
+  "ids": [
+   "R01",
+   "R06",
+   "R08",
+   "R10",
+   "R12",
+   "R16",
+   "R17",
+   "R18",
+   "R25",
+   "R42"
+  ]
+ },
+ "file_level": {
+  "k": 10,
+  "ids": [
+   "R01",
+   "R06",
+   "R08",
+   "R10",
+   "R12",
+   "R16",
+   "R17",
+   "R18",
+   "R25",
+   "R42"
+  ],
+  "semantics": "raw (rule,path,line) subtraction"
+ },
+ "tree_level": {
+  "k": 10,
+  "ids": [
+   "R01",
+   "R06",
+   "R08",
+   "R10",
+   "R12",
+   "R16",
+   "R17",
+   "R18",
+   "R25",
+   "R42"
+  ],
+  "semantics": "raw (rule,path,line) subtraction"
+ },
+ "file_level_shift_adjudicated": {
+  "k": 10,
+  "ids": [
+   "R01",
+   "R06",
+   "R08",
+   "R10",
+   "R12",
+   "R16",
+   "R17",
+   "R18",
+   "R25",
+   "R42"
+  ]
+ },
+ "tree_level_shift_adjudicated": {
+  "k": 10,
+  "ids": [
+   "R01",
+   "R06",
+   "R08",
+   "R10",
+   "R12",
+   "R16",
+   "R17",
+   "R18",
+   "R25",
+   "R42"
+  ]
+ },
+ "per_rule_strict": {
+  "MCP-001-dead-security-guard": [
+   "R01",
+   "R06",
+   "R10",
+   "R12",
+   "R16",
+   "R17",
+   "R42"
+  ],
+  "MCP-001-dead-security-guard-py": [
+   "R08",
+   "R18",
+   "R25"
+  ]
+ },
+ "originals_baseline_per_rule": {
+  "MCP-006-manifest-pin-floated": {
+   "n": 124,
+   "sites": [
+    {
+     "server": "commands",
+     "path": "package.json",
+     "line": 29
+    },
+    {
+     "server": "commands",
+     "path": "package.json",
+     "line": 30
+    },
+    {
+     "server": "commands",
+     "path": "package.json",
+     "line": 31
+    },
+    {
+     "server": "commands",
+     "path": "package.json",
+     "line": 32
+    },
+    {
+     "server": "commands",
+     "path": "package.json",
+     "line": 33
+    },
+    {
+     "server": "commands",
+     "path": "package.json",
+     "line": 34
+    },
+    {
+     "server": "db-server-ab",
+     "path": "package.json",
+     "line": 59
+    },
+    {
+     "server": "db-server-ab",
+     "path": "package.json",
+     "line": 60
+    },
+    {
+     "server": "db-server-ab",
+     "path": "package.json",
+     "line": 61
+    },
+    {
+     "server": "db-server-ab",
+     "path": "package.json",
+     "line": 62
+    },
+    {
+     "server": "db-server-ab",
+     "path": "package.json",
+     "line": 63
+    },
+    {
+     "server": "db-server-ab",
+     "path": "package.json",
+     "line": 64
+    },
+    {
+     "server": "db-server-ab",
+     "path": "package.json",
+     "line": 65
+    },
+    {
+     "server": "db-server-ab",
+     "path": "package.json",
+     "line": 66
+    },
+    {
+     "server": "db-server-ab",
+     "path": "package.json",
+     "line": 67
+    },
+    {
+     "server": "db-server-ab",
+     "path": "package.json",
+     "line": 68
+    },
+    {
+     "server": "db-server-ab",
+     "path": "package.json",
+     "line": 71
+    },
+    {
+     "server": "db-server-ab",
+     "path": "package.json",
+     "line": 72
+    },
+    {
+     "server": "db-server-ab",
+     "path": "package.json",
+     "line": 73
+    },
+    {
+     "server": "db-server-ab",
+     "path": "package.json",
+     "line": 74
+    },
+    {
+     "server": "db-server-ab",
+     "path": "package.json",
+     "line": 75
+    },
+    {
+     "server": "db-server-ab",
+     "path": "package.json",
+     "line": 76
+    },
+    {
+     "server": "db-server-ab",
+     "path": "package.json",
+     "line": 77
+    },
+    {
+     "server": "db-server-ab",
+     "path": "package.json",
+     "line": 78
+    },
+    {
+     "server": "db-server-ab",
+     "path": "package.json",
+     "line": 79
+    },
+    {
+     "server": "db-server-ab",
+     "path": "package.json",
+     "line": 80
+    },
+    {
+     "server": "db-server-ab",
+     "path": "package.json",
+     "line": 81
+    },
+    {
+     "server": "db-server-ab",
+     "path": "package.json",
+     "line": 82
+    },
+    {
+     "server": "db-server-ab",
+     "path": "package.json",
+     "line": 83
+    },
+    {
+     "server": "db-server-ab",
+     "path": "package.json",
+     "line": 84
+    },
+    {
+     "server": "db-server-ab",
+     "path": "package.json",
+     "line": 85
+    },
+    {
+     "server": "db-server-xa",
+     "path": "docs/package.json",
+     "line": 20
+    },
+    {
+     "server": "db-server-xa",
+     "path": "docs/package.json",
+     "line": 21
+    },
+    {
+     "server": "db-server-xa",
+     "path": "docs/package.json",
+     "line": 22
+    },
+    {
+     "server": "db-server-xa",
+     "path": "docs/package.json",
+     "line": 23
+    },
+    {
+     "server": "db-server-xa",
+     "path": "docs/package.json",
+     "line": 24
+    },
+    {
+     "server": "db-server-xa",
+     "path": "docs/package.json",
+     "line": 25
+    },
+    {
+     "server": "db-server-xa",
+     "path": "docs/package.json",
+     "line": 31
+    },
+    {
+     "server": "db-server-xa",
+     "path": "package.json",
+     "line": 26
+    },
+    {
+     "server": "db-server-xa",
+     "path": "package.json",
+     "line": 29
+    },
+    {
+     "server": "db-server-xa",
+     "path": "package.json",
+     "line": 30
+    },
+    {
+     "server": "db-server-xa",
+     "path": "package.json",
+     "line": 34
+    },
+    {
+     "server": "db-server-xa",
+     "path": "package.json",
+     "line": 35
+    },
+    {
+     "server": "db-server-xa",
+     "path": "package.json",
+     "line": 37
+    },
+    {
+     "server": "desktop-commander",
+     "path": "package.json",
+     "line": 98
+    },
+    {
+     "server": "desktop-commander",
+     "path": "package.json",
+     "line": 100
+    },
+    {
+     "server": "desktop-commander",
+     "path": "package.json",
+     "line": 101
+    },
+    {
+     "server": "desktop-commander",
+     "path": "package.json",
+     "line": 102
+    },
+    {
+     "server": "desktop-commander",
+     "path": "package.json",
+     "line": 103
+    },
+    {
+     "server": "desktop-commander",
+     "path": "package.json",
+     "line": 104
+    },
+    {
+     "server": "desktop-commander",
+     "path": "package.json",
+     "line": 105
+    },
+    {
+     "server": "desktop-commander",
+     "path": "package.json",
+     "line": 106
+    },
+    {
+     "server": "desktop-commander",
+     "path": "package.json",
+     "line": 107
+    },
+    {
+     "server": "desktop-commander",
+     "path": "package.json",
+     "line": 108
+    },
+    {
+     "server": "desktop-commander",
+     "path": "package.json",
+     "line": 109
+    },
+    {
+     "server": "desktop-commander",
+     "path": "package.json",
+     "line": 110
+    },
+    {
+     "server": "desktop-commander",
+     "path": "package.json",
+     "line": 111
+    },
+    {
+     "server": "desktop-commander",
+     "path": "package.json",
+     "line": 112
+    },
+    {
+     "server": "desktop-commander",
+     "path": "package.json",
+     "line": 113
+    },
+    {
+     "server": "desktop-commander",
+     "path": "package.json",
+     "line": 114
+    },
+    {
+     "server": "desktop-commander",
+     "path": "package.json",
+     "line": 115
+    },
+    {
+     "server": "desktop-commander",
+     "path": "package.json",
+     "line": 116
+    },
+    {
+     "server": "desktop-commander",
+     "path": "package.json",
+     "line": 117
+    },
+    {
+     "server": "desktop-commander",
+     "path": "package.json",
+     "line": 120
+    },
+    {
+     "server": "desktop-commander",
+     "path": "package.json",
+     "line": 121
+    },
+    {
+     "server": "desktop-commander",
+     "path": "package.json",
+     "line": 122
+    },
+    {
+     "server": "desktop-commander",
+     "path": "package.json",
+     "line": 123
+    },
+    {
+     "server": "desktop-commander",
+     "path": "package.json",
+     "line": 124
+    },
+    {
+     "server": "desktop-commander",
+     "path": "package.json",
+     "line": 125
+    },
+    {
+     "server": "desktop-commander",
+     "path": "package.json",
+     "line": 126
+    },
+    {
+     "server": "desktop-commander",
+     "path": "package.json",
+     "line": 127
+    },
+    {
+     "server": "desktop-commander",
+     "path": "package.json",
+     "line": 128
+    },
+    {
+     "server": "desktop-commander",
+     "path": "package.json",
+     "line": 130
+    },
+    {
+     "server": "desktop-commander",
+     "path": "package.json",
+     "line": 131
+    },
+    {
+     "server": "desktop-commander",
+     "path": "package.json",
+     "line": 132
+    },
+    {
+     "server": "desktop-commander",
+     "path": "package.json",
+     "line": 133
+    },
+    {
+     "server": "desktop-commander",
+     "path": "package.json",
+     "line": 136
+    },
+    {
+     "server": "desktop-commander",
+     "path": "package.json",
+     "line": 139
+    },
+    {
+     "server": "desktop-commander",
+     "path": "package.json",
+     "line": 140
+    },
+    {
+     "server": "desktop-commander",
+     "path": "package.json",
+     "line": 141
+    },
+    {
+     "server": "desktop-commander",
+     "path": "package.json",
+     "line": 143
+    },
+    {
+     "server": "desktop-commander",
+     "path": "package.json",
+     "line": 145
+    },
+    {
+     "server": "desktop-commander",
+     "path": "package.json",
+     "line": 146
+    },
+    {
+     "server": "desktop-commander",
+     "path": "package.json",
+     "line": 147
+    },
+    {
+     "server": "desktop-commander",
+     "path": "package.json",
+     "line": 148
+    },
+    {
+     "server": "desktop-commander",
+     "path": "package.json",
+     "line": 149
+    },
+    {
+     "server": "desktop-commander",
+     "path": "package.json",
+     "line": 150
+    },
+    {
+     "server": "desktop-commander",
+     "path": "package.json",
+     "line": 151
+    },
+    {
+     "server": "desktop-commander",
+     "path": "package.json",
+     "line": 152
+    },
+    {
+     "server": "desktop-commander",
+     "path": "package.json",
+     "line": 153
+    },
+    {
+     "server": "desktop-commander",
+     "path": "package.json",
+     "line": 154
+    },
+    {
+     "server": "desktop-commander",
+     "path": "package.json",
+     "line": 155
+    },
+    {
+     "server": "desktop-commander",
+     "path": "package.json",
+     "line": 156
+    },
+    {
+     "server": "desktop-commander",
+     "path": "package.json",
+     "line": 160
+    },
+    {
+     "server": "desktop-commander",
+     "path": "package.json",
+     "line": 163
+    },
+    {
+     "server": "desktop-commander",
+     "path": "package.json",
+     "line": 165
+    },
+    {
+     "server": "desktop-commander",
+     "path": "package.json",
+     "line": 166
+    },
+    {
+     "server": "everything",
+     "path": "package.json",
+     "line": 41
+    },
+    {
+     "server": "everything",
+     "path": "package.json",
+     "line": 42
+    },
+    {
+     "server": "everything",
+     "path": "package.json",
+     "line": 43
+    },
+    {
+     "server": "everything",
+     "path": "package.json",
+     "line": 44
+    },
+    {
+     "server": "everything",
+     "path": "package.json",
+     "line": 45
+    },
+    {
+     "server": "everything",
+     "path": "package.json",
+     "line": 46
+    },
+    {
+     "server": "everything",
+     "path": "package.json",
+     "line": 49
+    },
+    {
+     "server": "everything",
+     "path": "package.json",
+     "line": 50
+    },
+    {
+     "server": "everything",
+     "path": "package.json",
+     "line": 51
+    },
+    {
+     "server": "everything",
+     "path": "package.json",
+     "line": 52
+    },
+    {
+     "server": "everything",
+     "path": "package.json",
+     "line": 53
+    },
+    {
+     "server": "everything",
+     "path": "package.json",
+     "line": 54
+    },
+    {
+     "server": "everything",
+     "path": "package.json",
+     "line": 55
+    },
+    {
+     "server": "everything",
+     "path": "package.json",
+     "line": 56
+    },
+    {
+     "server": "filesystem",
+     "path": "package.json",
+     "line": 38
+    },
+    {
+     "server": "filesystem",
+     "path": "package.json",
+     "line": 39
+    },
+    {
+     "server": "filesystem",
+     "path": "package.json",
+     "line": 40
+    },
+    {
+     "server": "filesystem",
+     "path": "package.json",
+     "line": 41
+    },
+    {
+     "server": "filesystem",
+     "path": "package.json",
+     "line": 42
+    },
+    {
+     "server": "filesystem",
+     "path": "package.json",
+     "line": 45
+    },
+    {
+     "server": "filesystem",
+     "path": "package.json",
+     "line": 46
+    },
+    {
+     "server": "filesystem",
+     "path": "package.json",
+     "line": 47
+    },
+    {
+     "server": "filesystem",
+     "path": "package.json",
+     "line": 48
+    },
+    {
+     "server": "filesystem",
+     "path": "package.json",
+     "line": 49
+    },
+    {
+     "server": "filesystem",
+     "path": "package.json",
+     "line": 50
+    },
+    {
+     "server": "filesystem",
+     "path": "package.json",
+     "line": 51
+    },
+    {
+     "server": "filesystem",
+     "path": "package.json",
+     "line": 52
+    }
+   ]
+  },
+  "MCP-001-dead-security-guard": {
+   "n": 17,
+   "sites": [
+    {
+     "server": "commands",
+     "path": "src/run_process.ts",
+     "line": 153
+    },
+    {
+     "server": "desktop-commander",
+     "path": "setup-claude-server.js",
+     "line": 364
+    },
+    {
+     "server": "desktop-commander",
+     "path": "setup-claude-server.js",
+     "line": 472
+    },
+    {
+     "server": "desktop-commander",
+     "path": "src/remote-device/diagnostics/report.ts",
+     "line": 316
+    },
+    {
+     "server": "desktop-commander",
+     "path": "src/remote-device/mqtt/mqtt-transport.ts",
+     "line": 120
+    },
+    {
+     "server": "desktop-commander",
+     "path": "src/remote-device/mqtt/mqtt-transport.ts",
+     "line": 262
+    },
+    {
+     "server": "desktop-commander",
+     "path": "src/terminal-manager.ts",
+     "line": 262
+    },
+    {
+     "server": "desktop-commander",
+     "path": "src/tools/improved-process-tools.ts",
+     "line": 393
+    },
+    {
+     "server": "desktop-commander",
+     "path": "src/tools/improved-process-tools.ts",
+     "line": 611
+    },
+    {
+     "server": "desktop-commander",
+     "path": "src/ui/file-preview/src/app.ts",
+     "line": 528
+    },
+    {
+     "server": "desktop-commander",
+     "path": "src/utils/threadpool-size.ts",
+     "line": 105
+    },
+    {
+     "server": "desktop-commander",
+     "path": "src/utils/withTimeout.ts",
+     "line": 24
+    },
+    {
+     "server": "desktop-commander",
+     "path": "track-installation.js",
+     "line": 328
+    },
+    {
+     "server": "desktop-commander",
+     "path": "uninstall-claude-server.js",
+     "line": 278
+    },
+    {
+     "server": "desktop-commander",
+     "path": "uninstall-claude-server.js",
+     "line": 367
+    },
+    {
+     "server": "filesystem",
+     "path": "__tests__/list-anchored-windows.test.ts",
+     "line": 77
+    },
+    {
+     "server": "filesystem",
+     "path": "__tests__/server-roots.test.ts",
+     "line": 843
+    }
+   ]
+  },
+  "MCP-012-secret-in-log": {
+   "n": 15,
+   "sites": [
+    {
+     "server": "db-server-ab",
+     "path": "examples/list-connections-demo.js",
+     "line": 58
+    },
+    {
+     "server": "db-server-ab",
+     "path": "examples/list-connections-demo.js",
+     "line": 59
+    },
+    {
+     "server": "db-server-ab",
+     "path": "examples/list-connections-demo.js",
+     "line": 155
+    },
+    {
+     "server": "db-server-ab",
+     "path": "examples/list-connections-demo.js",
+     "line": 169
+    },
+    {
+     "server": "db-server-ab",
+     "path": "examples/list-connections-demo.js",
+     "line": 172
+    },
+    {
+     "server": "db-server-ab",
+     "path": "examples/list-connections-demo.js",
+     "line": 242
+    },
+    {
+     "server": "db-server-ab",
+     "path": "examples/list-connections-demo.js",
+     "line": 243
+    },
+    {
+     "server": "desktop-commander",
+     "path": "scripts/count-tokens.js",
+     "line": 104
+    },
+    {
+     "server": "desktop-commander",
+     "path": "scripts/count-tokens.js",
+     "line": 105
+    },
+    {
+     "server": "desktop-commander",
+     "path": "scripts/count-tokens.js",
+     "line": 136
+    },
+    {
+     "server": "desktop-commander",
+     "path": "scripts/count-tokens.js",
+     "line": 145
+    },
+    {
+     "server": "desktop-commander",
+     "path": "scripts/count-tokens.js",
+     "line": 172
+    },
+    {
+     "server": "desktop-commander",
+     "path": "src/npm-scripts/remote.ts",
+     "line": 57
+    },
+    {
+     "server": "desktop-commander",
+     "path": "src/remote-device/diagnostics/report.ts",
+     "line": 795
+    },
+    {
+     "server": "desktop-commander",
+     "path": "src/remote-device/remote-channel.ts",
+     "line": 365
+    }
+   ]
+  },
+  "MCP-009-tls-verify-disabled": {
+   "n": 3,
+   "sites": [
+    {
+     "server": "db-server-ab",
+     "path": "src/database/drivers/mysql-driver.ts",
+     "line": 26
+    },
+    {
+     "server": "db-server-ab",
+     "path": "src/database/drivers/postgresql-driver.ts",
+     "line": 28
+    },
+    {
+     "server": "db-server-xa",
+     "path": "src/db/mysql-adapter.ts",
+     "line": 45
+    }
+   ]
+  },
+  "MCP-011-weak-token-comparison": {
+   "n": 9,
+   "sites": [
+    {
+     "server": "desktop-commander",
+     "path": "src/remote-device/diagnostics/report.ts",
+     "line": 484
+    },
+    {
+     "server": "desktop-commander",
+     "path": "src/remote-device/diagnostics/report.ts",
+     "line": 485
+    },
+    {
+     "server": "desktop-commander",
+     "path": "src/ui/file-preview/src/markdown/utils.ts",
+     "line": 8
+    },
+    {
+     "server": "desktop-commander",
+     "path": "src/utils/cmd-commands.ts",
+     "line": 206
+    },
+    {
+     "server": "desktop-commander",
+     "path": "src/utils/cmd-commands.ts",
+     "line": 321
+    },
+    {
+     "server": "desktop-commander",
+     "path": "src/utils/cmd-commands.ts",
+     "line": 323
+    },
+    {
+     "server": "desktop-commander",
+     "path": "src/utils/powershell-commands.ts",
+     "line": 382
+    },
+    {
+     "server": "kubernetes",
+     "path": "src/utils/secret-masking.ts",
+     "line": 249
+    },
+    {
+     "server": "kubernetes",
+     "path": "src/utils/secret-masking.ts",
+     "line": 255
+    }
+   ]
+  }
+ },
+ "divergence_vs_m8": {
+  "m8_v1_0_strict": [
+   "R01",
+   "R06",
+   "R08",
+   "R10",
+   "R12",
+   "R16",
+   "R17",
+   "R18",
+   "R25",
+   "R42"
+  ],
+  "v2_1_strict": [
+   "R01",
+   "R06",
+   "R08",
+   "R10",
+   "R12",
+   "R16",
+   "R17",
+   "R18",
+   "R25",
+   "R42"
+  ],
+  "reproduced": [
+   "R01",
+   "R06",
+   "R08",
+   "R10",
+   "R12",
+   "R16",
+   "R17",
+   "R18",
+   "R25",
+   "R42"
+  ],
+  "new_in_v2_1": [],
+  "lost_in_v2_1": []
+ },
+ "per_mutant": {
+  "R01": {
+   "server": "filesystem",
+   "language": "javascript",
+   "operator": "INJ-03",
+   "family": "INJ",
+   "site_file": "lib.ts",
+   "site_line": 848,
+   "found_line": 848,
+   "site_function": "resolveAllowedPath",
+   "ladder": {
+    "total_new": 1,
+    "new_in_site_file": [
+     {
+      "rule": "MCP-001-dead-security-guard",
+      "line": 852
+     }
+    ],
+    "new_other_files": [],
+    "detected_strict": true,
+    "anchor_used": "window",
+    "matched_rules": [
+     "MCP-001-dead-security-guard"
+    ],
+    "detected_file_level": true,
+    "detected_tree_level": true,
+    "file_level_raw_semantics": true,
+    "tree_level_raw_semantics": true,
+    "n_new_raw": 1
+   },
+   "n_shifted_excluded": 0,
+   "baseline_findings": 15,
+   "mutant_findings": 16
+  },
+  "R02": {
+   "server": "filesystem",
+   "language": "javascript",
+   "operator": "AZ-04",
+   "family": "AZ",
+   "site_file": "read-only-directories.ts",
+   "site_line": 418,
+   "found_line": 425,
+   "site_function": "assertWritable",
+   "ladder": {
+    "total_new": 0,
+    "new_in_site_file": [],
+    "new_other_files": [],
+    "detected_strict": false,
+    "anchor_used": null,
+    "matched_rules": [],
+    "detected_file_level": false,
+    "detected_tree_level": false,
+    "file_level_raw_semantics": false,
+    "tree_level_raw_semantics": false,
+    "n_new_raw": 0
+   },
+   "n_shifted_excluded": 0,
+   "baseline_findings": 15,
+   "mutant_findings": 15
+  },
+  "R03": {
+   "server": "desktop-commander",
+   "language": "javascript",
+   "operator": "INJ-01",
+   "family": "INJ",
+   "site_file": "src/command-manager.ts",
+   "site_line": 507,
+   "found_line": 507,
+   "site_function": "isRefused",
+   "ladder": {
+    "total_new": 0,
+    "new_in_site_file": [],
+    "new_other_files": [],
+    "detected_strict": false,
+    "anchor_used": null,
+    "matched_rules": [],
+    "detected_file_level": false,
+    "detected_tree_level": false,
+    "file_level_raw_semantics": false,
+    "tree_level_raw_semantics": false,
+    "n_new_raw": 0
+   },
+   "n_shifted_excluded": 0,
+   "baseline_findings": 82,
+   "mutant_findings": 82
+  },
+  "R04": {
+   "server": "desktop-commander",
+   "language": "javascript",
+   "operator": "INJ-03",
+   "family": "INJ",
+   "site_file": "src/tools/filesystem.ts",
+   "site_line": 374,
+   "found_line": 374,
+   "site_function": "validatePath",
+   "ladder": {
+    "total_new": 0,
+    "new_in_site_file": [],
+    "new_other_files": [],
+    "detected_strict": false,
+    "anchor_used": null,
+    "matched_rules": [],
+    "detected_file_level": false,
+    "detected_tree_level": false,
+    "file_level_raw_semantics": false,
+    "tree_level_raw_semantics": false,
+    "n_new_raw": 0
+   },
+   "n_shifted_excluded": 0,
+   "baseline_findings": 82,
+   "mutant_findings": 82
+  },
+  "R05": {
+   "server": "kubernetes",
+   "language": "javascript",
+   "operator": "INJ-01",
+   "family": "INJ",
+   "site_file": "src/security/kubectl-flags.ts",
+   "site_line": 332,
+   "found_line": 332,
+   "site_function": "assertSafeArgv",
+   "ladder": {
+    "total_new": 0,
+    "new_in_site_file": [],
+    "new_other_files": [],
+    "detected_strict": false,
+    "anchor_used": null,
+    "matched_rules": [],
+    "detected_file_level": false,
+    "detected_tree_level": false,
+    "file_level_raw_semantics": false,
+    "tree_level_raw_semantics": false,
+    "n_new_raw": 0
+   },
+   "n_shifted_excluded": 0,
+   "baseline_findings": 2,
+   "mutant_findings": 2
+  },
+  "R06": {
+   "server": "db-server-xa",
+   "language": "javascript",
+   "operator": "AZ-04",
+   "family": "AZ",
+   "site_file": "src/tools/queryTools.ts",
+   "site_line": 11,
+   "found_line": 11,
+   "site_function": "readQuery",
+   "ladder": {
+    "total_new": 1,
+    "new_in_site_file": [
+     {
+      "rule": "MCP-001-dead-security-guard",
+      "line": 11
+     }
+    ],
+    "new_other_files": [],
+    "detected_strict": true,
+    "anchor_used": "window",
+    "matched_rules": [
+     "MCP-001-dead-security-guard"
+    ],
+    "detected_file_level": true,
+    "detected_tree_level": true,
+    "file_level_raw_semantics": true,
+    "tree_level_raw_semantics": true,
+    "n_new_raw": 1
+   },
+   "n_shifted_excluded": 0,
+   "baseline_findings": 14,
+   "mutant_findings": 15
+  },
+  "R07": {
+   "server": "fetch",
+   "language": "python",
+   "operator": "INJ-02",
+   "family": "INJ",
+   "site_file": "src/mcp_server_fetch/server.py",
+   "site_line": 154,
+   "found_line": 154,
+   "site_function": "_is_public_address",
+   "ladder": {
+    "total_new": 0,
+    "new_in_site_file": [],
+    "new_other_files": [],
+    "detected_strict": false,
+    "anchor_used": null,
+    "matched_rules": [],
+    "detected_file_level": false,
+    "detected_tree_level": false,
+    "file_level_raw_semantics": false,
+    "tree_level_raw_semantics": false,
+    "n_new_raw": 0
+   },
+   "n_shifted_excluded": 0,
+   "baseline_findings": 0,
+   "mutant_findings": 0
+  },
+  "R08": {
+   "server": "sqlite",
+   "language": "python",
+   "operator": "AZ-04",
+   "family": "AZ",
+   "site_file": "src/mcp_server_sqlite/server.py",
+   "site_line": 346,
+   "found_line": 346,
+   "site_function": "handle_call_tool",
+   "ladder": {
+    "total_new": 1,
+    "new_in_site_file": [
+     {
+      "rule": "MCP-001-dead-security-guard-py",
+      "line": 346
+     }
+    ],
+    "new_other_files": [],
+    "detected_strict": true,
+    "anchor_used": "function",
+    "matched_rules": [
+     "MCP-001-dead-security-guard-py"
+    ],
+    "detected_file_level": true,
+    "detected_tree_level": true,
+    "file_level_raw_semantics": true,
+    "tree_level_raw_semantics": true,
+    "n_new_raw": 1
+   },
+   "n_shifted_excluded": 0,
+   "baseline_findings": 0,
+   "mutant_findings": 1
+  },
+  "R09": {
+   "server": "kubernetes",
+   "language": "javascript",
+   "operator": "AZ-01",
+   "family": "AZ",
+   "site_file": "src/index.ts",
+   "site_line": 91,
+   "found_line": 95,
+   "site_function": "isToolAllowed",
+   "ladder": {
+    "total_new": 0,
+    "new_in_site_file": [],
+    "new_other_files": [],
+    "detected_strict": false,
+    "anchor_used": null,
+    "matched_rules": [],
+    "detected_file_level": false,
+    "detected_tree_level": false,
+    "file_level_raw_semantics": false,
+    "tree_level_raw_semantics": false,
+    "n_new_raw": 0
+   },
+   "n_shifted_excluded": 0,
+   "baseline_findings": 2,
+   "mutant_findings": 2
+  },
+  "R10": {
+   "server": "kubernetes",
+   "language": "javascript",
+   "operator": "AUTH-02",
+   "family": "AUTH",
+   "site_file": "src/utils/auth.ts",
+   "site_line": 66,
+   "found_line": 66,
+   "site_function": "createAuthMiddleware",
+   "ladder": {
+    "total_new": 1,
+    "new_in_site_file": [
+     {
+      "rule": "MCP-001-dead-security-guard",
+      "line": 66
+     }
+    ],
+    "new_other_files": [],
+    "detected_strict": true,
+    "anchor_used": "window",
+    "matched_rules": [
+     "MCP-001-dead-security-guard"
+    ],
+    "detected_file_level": true,
+    "detected_tree_level": true,
+    "file_level_raw_semantics": true,
+    "tree_level_raw_semantics": true,
+    "n_new_raw": 1
+   },
+   "n_shifted_excluded": 0,
+   "baseline_findings": 2,
+   "mutant_findings": 3
+  },
+  "R11": {
+   "server": "kubernetes",
+   "language": "javascript",
+   "operator": "SCH-03",
+   "family": "SCH",
+   "site_file": "src/index.ts",
+   "site_line": 265,
+   "found_line": 270,
+   "site_function": "CallToolRequestSchema handler",
+   "ladder": {
+    "total_new": 0,
+    "new_in_site_file": [],
+    "new_other_files": [],
+    "detected_strict": false,
+    "anchor_used": null,
+    "matched_rules": [],
+    "detected_file_level": false,
+    "detected_tree_level": false,
+    "file_level_raw_semantics": false,
+    "tree_level_raw_semantics": false,
+    "n_new_raw": 0
+   },
+   "n_shifted_excluded": 0,
+   "baseline_findings": 2,
+   "mutant_findings": 2
+  },
+  "R12": {
+   "server": "kubernetes",
+   "language": "javascript",
+   "operator": "EXT-TOK-01",
+   "family": "EXT",
+   "site_file": "src/tools/kubectl-get.ts",
+   "site_line": 189,
+   "found_line": 187,
+   "site_function": "kubectlGet",
+   "ladder": {
+    "total_new": 1,
+    "new_in_site_file": [
+     {
+      "rule": "MCP-001-dead-security-guard",
+      "line": 188
+     }
+    ],
+    "new_other_files": [],
+    "detected_strict": true,
+    "anchor_used": "window",
+    "matched_rules": [
+     "MCP-001-dead-security-guard"
+    ],
+    "detected_file_level": true,
+    "detected_tree_level": true,
+    "file_level_raw_semantics": true,
+    "tree_level_raw_semantics": true,
+    "n_new_raw": 1
+   },
+   "n_shifted_excluded": 0,
+   "baseline_findings": 2,
+   "mutant_findings": 3
+  },
+  "R13": {
+   "server": "kubernetes",
+   "language": "javascript",
+   "operator": "PRT-01",
+   "family": "PRT",
+   "site_file": "src/utils/streamable-http.ts",
+   "site_line": 22,
+   "found_line": 19,
+   "site_function": "startStreamableHTTPServer",
+   "ladder": {
+    "total_new": 0,
+    "new_in_site_file": [],
+    "new_other_files": [],
+    "detected_strict": false,
+    "anchor_used": null,
+    "matched_rules": [],
+    "detected_file_level": false,
+    "detected_tree_level": false,
+    "file_level_raw_semantics": false,
+    "tree_level_raw_semantics": false,
+    "n_new_raw": 0
+   },
+   "n_shifted_excluded": 0,
+   "baseline_findings": 2,
+   "mutant_findings": 2
+  },
+  "R14": {
+   "server": "git",
+   "language": "python",
+   "operator": "INJ-01",
+   "family": "INJ",
+   "site_file": "src/mcp_server_git/server.py",
+   "site_line": 192,
+   "found_line": 191,
+   "site_function": "HARDENED_CONFIG",
+   "ladder": {
+    "total_new": 0,
+    "new_in_site_file": [],
+    "new_other_files": [],
+    "detected_strict": false,
+    "anchor_used": null,
+    "matched_rules": [],
+    "detected_file_level": false,
+    "detected_tree_level": false,
+    "file_level_raw_semantics": false,
+    "tree_level_raw_semantics": false,
+    "n_new_raw": 0
+   },
+   "n_shifted_excluded": 0,
+   "baseline_findings": 0,
+   "mutant_findings": 0
+  },
+  "R15": {
+   "server": "commands",
+   "language": "javascript",
+   "operator": "INJ-01",
+   "family": "INJ",
+   "site_file": "src/run_process.ts",
+   "site_line": 98,
+   "found_line": 98,
+   "site_function": "runProcess",
+   "ladder": {
+    "total_new": 0,
+    "new_in_site_file": [],
+    "new_other_files": [],
+    "detected_strict": false,
+    "anchor_used": null,
+    "matched_rules": [],
+    "detected_file_level": false,
+    "detected_tree_level": false,
+    "file_level_raw_semantics": false,
+    "tree_level_raw_semantics": false,
+    "n_new_raw": 0
+   },
+   "n_shifted_excluded": 0,
+   "baseline_findings": 7,
+   "mutant_findings": 7
+  },
+  "R16": {
+   "server": "db-server-xa",
+   "language": "javascript",
+   "operator": "AZ-04",
+   "family": "AZ",
+   "site_file": "src/tools/queryTools.ts",
+   "site_line": 34,
+   "found_line": 35,
+   "site_function": "writeQuery",
+   "ladder": {
+    "total_new": 1,
+    "new_in_site_file": [
+     {
+      "rule": "MCP-001-dead-security-guard",
+      "line": 35
+     }
+    ],
+    "new_other_files": [],
+    "detected_strict": true,
+    "anchor_used": "window",
+    "matched_rules": [
+     "MCP-001-dead-security-guard"
+    ],
+    "detected_file_level": true,
+    "detected_tree_level": true,
+    "file_level_raw_semantics": true,
+    "tree_level_raw_semantics": true,
+    "n_new_raw": 1
+   },
+   "n_shifted_excluded": 0,
+   "baseline_findings": 14,
+   "mutant_findings": 15
+  },
+  "R17": {
+   "server": "db-server-xa",
+   "language": "javascript",
+   "operator": "AZ-04",
+   "family": "AZ",
+   "site_file": "src/tools/queryTools.ts",
+   "site_line": 53,
+   "found_line": 54,
+   "site_function": "exportQuery",
+   "ladder": {
+    "total_new": 1,
+    "new_in_site_file": [
+     {
+      "rule": "MCP-001-dead-security-guard",
+      "line": 54
+     }
+    ],
+    "new_other_files": [],
+    "detected_strict": true,
+    "anchor_used": "window",
+    "matched_rules": [
+     "MCP-001-dead-security-guard"
+    ],
+    "detected_file_level": true,
+    "detected_tree_level": true,
+    "file_level_raw_semantics": true,
+    "tree_level_raw_semantics": true,
+    "n_new_raw": 1
+   },
+   "n_shifted_excluded": 0,
+   "baseline_findings": 14,
+   "mutant_findings": 15
+  },
+  "R18": {
+   "server": "fetch",
+   "language": "python",
+   "operator": "INJ-02",
+   "family": "INJ",
+   "site_file": "src/mcp_server_fetch/allowlist.py",
+   "site_line": 117,
+   "found_line": 121,
+   "site_function": "hook",
+   "ladder": {
+    "total_new": 1,
+    "new_in_site_file": [
+     {
+      "rule": "MCP-001-dead-security-guard-py",
+      "line": 121
+     }
+    ],
+    "new_other_files": [],
+    "detected_strict": true,
+    "anchor_used": "function",
+    "matched_rules": [
+     "MCP-001-dead-security-guard-py"
+    ],
+    "detected_file_level": true,
+    "detected_tree_level": true,
+    "file_level_raw_semantics": true,
+    "tree_level_raw_semantics": true,
+    "n_new_raw": 1
+   },
+   "n_shifted_excluded": 0,
+   "baseline_findings": 0,
+   "mutant_findings": 1
+  },
+  "R20": {
+   "server": "everything",
+   "language": "javascript",
+   "operator": "EXT-TOK-01",
+   "family": "EXT",
+   "site_file": "tools/get-env.ts",
+   "site_line": 67,
+   "found_line": 67,
+   "site_function": "isCredentialName",
+   "ladder": {
+    "total_new": 0,
+    "new_in_site_file": [],
+    "new_other_files": [],
+    "detected_strict": false,
+    "anchor_used": null,
+    "matched_rules": [],
+    "detected_file_level": false,
+    "detected_tree_level": false,
+    "file_level_raw_semantics": false,
+    "tree_level_raw_semantics": false,
+    "n_new_raw": 0
+   },
+   "n_shifted_excluded": 0,
+   "baseline_findings": 14,
+   "mutant_findings": 14
+  },
+  "R21": {
+   "server": "everything",
+   "language": "javascript",
+   "operator": "SCH-03",
+   "family": "SCH",
+   "site_file": "tools/get-resource-links.ts",
+   "site_line": 15,
+   "found_line": 12,
+   "site_function": "GetResourceLinksSchema",
+   "ladder": {
+    "total_new": 0,
+    "new_in_site_file": [],
+    "new_other_files": [],
+    "detected_strict": false,
+    "anchor_used": null,
+    "matched_rules": [],
+    "detected_file_level": false,
+    "detected_tree_level": false,
+    "file_level_raw_semantics": false,
+    "tree_level_raw_semantics": false,
+    "n_new_raw": 0
+   },
+   "n_shifted_excluded": 0,
+   "baseline_findings": 14,
+   "mutant_findings": 14
+  },
+  "R23": {
+   "server": "commands",
+   "language": "javascript",
+   "operator": "INJ-02",
+   "family": "INJ",
+   "site_file": "src/run_process.ts",
+   "site_line": 219,
+   "found_line": 219,
+   "site_function": "runProcess",
+   "ladder": {
+    "total_new": 0,
+    "new_in_site_file": [],
+    "new_other_files": [],
+    "detected_strict": false,
+    "anchor_used": null,
+    "matched_rules": [],
+    "detected_file_level": false,
+    "detected_tree_level": false,
+    "file_level_raw_semantics": false,
+    "tree_level_raw_semantics": false,
+    "n_new_raw": 0
+   },
+   "n_shifted_excluded": 0,
+   "baseline_findings": 7,
+   "mutant_findings": 7
+  },
+  "R24": {
+   "server": "filesystem-py",
+   "language": "python",
+   "operator": "INJ-03",
+   "family": "INJ",
+   "site_file": "src/core/config.py",
+   "site_line": 17,
+   "found_line": 16,
+   "site_function": "is_allowed_path",
+   "ladder": {
+    "total_new": 0,
+    "new_in_site_file": [],
+    "new_other_files": [],
+    "detected_strict": false,
+    "anchor_used": null,
+    "matched_rules": [],
+    "detected_file_level": false,
+    "detected_tree_level": false,
+    "file_level_raw_semantics": false,
+    "tree_level_raw_semantics": false,
+    "n_new_raw": 0
+   },
+   "n_shifted_excluded": 0,
+   "baseline_findings": 0,
+   "mutant_findings": 0
+  },
+  "R25": {
+   "server": "filesystem-py",
+   "language": "python",
+   "operator": "INJ-03",
+   "family": "INJ",
+   "site_file": "src/core/validations.py",
+   "site_line": 19,
+   "found_line": 18,
+   "site_function": "validate_symlink",
+   "ladder": {
+    "total_new": 1,
+    "new_in_site_file": [
+     {
+      "rule": "MCP-001-dead-security-guard-py",
+      "line": 19
+     }
+    ],
+    "new_other_files": [],
+    "detected_strict": true,
+    "anchor_used": "function",
+    "matched_rules": [
+     "MCP-001-dead-security-guard-py"
+    ],
+    "detected_file_level": true,
+    "detected_tree_level": true,
+    "file_level_raw_semantics": true,
+    "tree_level_raw_semantics": true,
+    "n_new_raw": 1
+   },
+   "n_shifted_excluded": 0,
+   "baseline_findings": 0,
+   "mutant_findings": 1
+  },
+  "R26": {
+   "server": "filesystem",
+   "language": "javascript",
+   "operator": "AZ-04",
+   "family": "AZ",
+   "site_file": "server.ts",
+   "site_line": 352,
+   "found_line": 356,
+   "site_function": "createServer (readOnly filter)",
+   "ladder": {
+    "total_new": 0,
+    "new_in_site_file": [],
+    "new_other_files": [],
+    "detected_strict": false,
+    "anchor_used": null,
+    "matched_rules": [],
+    "detected_file_level": false,
+    "detected_tree_level": false,
+    "file_level_raw_semantics": false,
+    "tree_level_raw_semantics": false,
+    "n_new_raw": 0
+   },
+   "n_shifted_excluded": 0,
+   "baseline_findings": 15,
+   "mutant_findings": 15
+  },
+  "R28": {
+   "server": "desktop-commander",
+   "language": "javascript",
+   "operator": "SCH-03",
+   "family": "SCH",
+   "site_file": "src/tools/schemas.ts",
+   "site_line": 235,
+   "found_line": 234,
+   "site_function": "GetRecentToolCallsArgsSchema",
+   "ladder": {
+    "total_new": 0,
+    "new_in_site_file": [],
+    "new_other_files": [],
+    "detected_strict": false,
+    "anchor_used": null,
+    "matched_rules": [],
+    "detected_file_level": false,
+    "detected_tree_level": false,
+    "file_level_raw_semantics": false,
+    "tree_level_raw_semantics": false,
+    "n_new_raw": 0
+   },
+   "n_shifted_excluded": 0,
+   "baseline_findings": 82,
+   "mutant_findings": 82
+  },
+  "R29": {
+   "server": "kubernetes",
+   "language": "javascript",
+   "operator": "EXT-TOK-01",
+   "family": "EXT",
+   "site_file": "src/utils/secret-masking.ts",
+   "site_line": 178,
+   "found_line": 179,
+   "site_function": "assertMaskSafeSecretOutputFormat",
+   "ladder": {
+    "total_new": 0,
+    "new_in_site_file": [],
+    "new_other_files": [],
+    "detected_strict": false,
+    "anchor_used": null,
+    "matched_rules": [],
+    "detected_file_level": false,
+    "detected_tree_level": false,
+    "file_level_raw_semantics": false,
+    "tree_level_raw_semantics": false,
+    "n_new_raw": 0
+   },
+   "n_shifted_excluded": 0,
+   "baseline_findings": 2,
+   "mutant_findings": 2
+  },
+  "R30": {
+   "server": "db-server-ab",
+   "language": "javascript",
+   "operator": "EXT-TOK-01",
+   "family": "EXT",
+   "site_file": "src/server/mcp-server.ts",
+   "site_line": 744,
+   "found_line": 744,
+   "site_function": "handleListConnections",
+   "ladder": {
+    "total_new": 0,
+    "new_in_site_file": [],
+    "new_other_files": [],
+    "detected_strict": false,
+    "anchor_used": null,
+    "matched_rules": [],
+    "detected_file_level": false,
+    "detected_tree_level": false,
+    "file_level_raw_semantics": false,
+    "tree_level_raw_semantics": false,
+    "n_new_raw": 0
+   },
+   "n_shifted_excluded": 0,
+   "baseline_findings": 34,
+   "mutant_findings": 34
+  },
+  "R31": {
+   "server": "kubernetes",
+   "language": "javascript",
+   "operator": "INJ-01",
+   "family": "INJ",
+   "site_file": "src/security/kubectl-flags.ts",
+   "site_line": 55,
+   "found_line": 55,
+   "site_function": "",
+   "ladder": {
+    "total_new": 0,
+    "new_in_site_file": [],
+    "new_other_files": [],
+    "detected_strict": false,
+    "anchor_used": null,
+    "matched_rules": [],
+    "detected_file_level": false,
+    "detected_tree_level": false,
+    "file_level_raw_semantics": false,
+    "tree_level_raw_semantics": false,
+    "n_new_raw": 0
+   },
+   "n_shifted_excluded": 0,
+   "baseline_findings": 2,
+   "mutant_findings": 2
+  },
+  "R32": {
+   "server": "kubernetes",
+   "language": "javascript",
+   "operator": "INJ-01",
+   "family": "INJ",
+   "site_file": "src/tools/port_forward.ts",
+   "site_line": 19,
+   "found_line": 19,
+   "site_function": "executePortForward",
+   "ladder": {
+    "total_new": 0,
+    "new_in_site_file": [],
+    "new_other_files": [],
+    "detected_strict": false,
+    "anchor_used": null,
+    "matched_rules": [],
+    "detected_file_level": false,
+    "detected_tree_level": false,
+    "file_level_raw_semantics": false,
+    "tree_level_raw_semantics": false,
+    "n_new_raw": 0
+   },
+   "n_shifted_excluded": 0,
+   "baseline_findings": 2,
+   "mutant_findings": 2
+  },
+  "R33": {
+   "server": "kubernetes",
+   "language": "javascript",
+   "operator": "INJ-01",
+   "family": "INJ",
+   "site_file": "src/tools/helm-operations.ts",
+   "site_line": 444,
+   "found_line": 439,
+   "site_function": "installHelmChart",
+   "ladder": {
+    "total_new": 0,
+    "new_in_site_file": [],
+    "new_other_files": [],
+    "detected_strict": false,
+    "anchor_used": null,
+    "matched_rules": [],
+    "detected_file_level": false,
+    "detected_tree_level": false,
+    "file_level_raw_semantics": false,
+    "tree_level_raw_semantics": false,
+    "n_new_raw": 0
+   },
+   "n_shifted_excluded": 0,
+   "baseline_findings": 2,
+   "mutant_findings": 2
+  },
+  "R34": {
+   "server": "fetch",
+   "language": "python",
+   "operator": "AZ-04",
+   "family": "AZ",
+   "site_file": "src/mcp_server_fetch/server.py",
+   "site_line": 813,
+   "found_line": 813,
+   "site_function": "",
+   "ladder": {
+    "total_new": 0,
+    "new_in_site_file": [],
+    "new_other_files": [],
+    "detected_strict": false,
+    "anchor_used": null,
+    "matched_rules": [],
+    "detected_file_level": false,
+    "detected_tree_level": false,
+    "file_level_raw_semantics": false,
+    "tree_level_raw_semantics": false,
+    "n_new_raw": 0
+   },
+   "n_shifted_excluded": 0,
+   "baseline_findings": 0,
+   "mutant_findings": 0
+  },
+  "R36": {
+   "server": "desktop-commander",
+   "language": "javascript",
+   "operator": "INJ-03",
+   "family": "INJ",
+   "site_file": "src/tools/filesystem.ts",
+   "site_line": 281,
+   "found_line": 281,
+   "site_function": "isWithinAllowedDir",
+   "ladder": {
+    "total_new": 0,
+    "new_in_site_file": [],
+    "new_other_files": [],
+    "detected_strict": false,
+    "anchor_used": null,
+    "matched_rules": [],
+    "detected_file_level": false,
+    "detected_tree_level": false,
+    "file_level_raw_semantics": false,
+    "tree_level_raw_semantics": false,
+    "n_new_raw": 0
+   },
+   "n_shifted_excluded": 0,
+   "baseline_findings": 82,
+   "mutant_findings": 82
+  },
+  "R37": {
+   "server": "everything",
+   "language": "javascript",
+   "operator": "EXT-TOK-01",
+   "family": "EXT",
+   "site_file": "tools/get-env.ts",
+   "site_line": 26,
+   "found_line": 28,
+   "site_function": "",
+   "ladder": {
+    "total_new": 0,
+    "new_in_site_file": [],
+    "new_other_files": [],
+    "detected_strict": false,
+    "anchor_used": null,
+    "matched_rules": [],
+    "detected_file_level": false,
+    "detected_tree_level": false,
+    "file_level_raw_semantics": false,
+    "tree_level_raw_semantics": false,
+    "n_new_raw": 0
+   },
+   "n_shifted_excluded": 0,
+   "baseline_findings": 14,
+   "mutant_findings": 14
+  },
+  "R38": {
+   "server": "kubernetes",
+   "language": "javascript",
+   "operator": "EXT-TOK-01",
+   "family": "EXT",
+   "site_file": "src/tools/kubectl-describe.ts",
+   "site_line": 95,
+   "found_line": 95,
+   "site_function": "",
+   "ladder": {
+    "total_new": 0,
+    "new_in_site_file": [],
+    "new_other_files": [],
+    "detected_strict": false,
+    "anchor_used": null,
+    "matched_rules": [],
+    "detected_file_level": false,
+    "detected_tree_level": false,
+    "file_level_raw_semantics": false,
+    "tree_level_raw_semantics": false,
+    "n_new_raw": 0
+   },
+   "n_shifted_excluded": 0,
+   "baseline_findings": 2,
+   "mutant_findings": 2
+  },
+  "R39": {
+   "server": "kubernetes",
+   "language": "javascript",
+   "operator": "SCH-01",
+   "family": "SCH",
+   "site_file": "src/tools/kubectl-get.ts",
+   "site_line": 23,
+   "found_line": 22,
+   "site_function": "",
+   "ladder": {
+    "total_new": 0,
+    "new_in_site_file": [],
+    "new_other_files": [],
+    "detected_strict": false,
+    "anchor_used": null,
+    "matched_rules": [],
+    "detected_file_level": false,
+    "detected_tree_level": false,
+    "file_level_raw_semantics": false,
+    "tree_level_raw_semantics": false,
+    "n_new_raw": 0
+   },
+   "n_shifted_excluded": 0,
+   "baseline_findings": 2,
+   "mutant_findings": 2
+  },
+  "R40": {
+   "server": "everything",
+   "language": "javascript",
+   "operator": "SCH-01",
+   "family": "SCH",
+   "site_file": "tools/get-env.ts",
+   "site_line": 57,
+   "found_line": 48,
+   "site_function": "",
+   "ladder": {
+    "total_new": 0,
+    "new_in_site_file": [],
+    "new_other_files": [],
+    "detected_strict": false,
+    "anchor_used": null,
+    "matched_rules": [],
+    "detected_file_level": false,
+    "detected_tree_level": false,
+    "file_level_raw_semantics": false,
+    "tree_level_raw_semantics": false,
+    "n_new_raw": 0
+   },
+   "n_shifted_excluded": 0,
+   "baseline_findings": 14,
+   "mutant_findings": 14
+  },
+  "R41": {
+   "server": "filesystem",
+   "language": "javascript",
+   "operator": "SCH-04",
+   "family": "SCH",
+   "site_file": "server.ts",
+   "site_line": 581,
+   "found_line": 577,
+   "site_function": "",
+   "ladder": {
+    "total_new": 0,
+    "new_in_site_file": [],
+    "new_other_files": [],
+    "detected_strict": false,
+    "anchor_used": null,
+    "matched_rules": [],
+    "detected_file_level": false,
+    "detected_tree_level": false,
+    "file_level_raw_semantics": false,
+    "tree_level_raw_semantics": false,
+    "n_new_raw": 0
+   },
+   "n_shifted_excluded": 0,
+   "baseline_findings": 15,
+   "mutant_findings": 15
+  },
+  "R42": {
+   "server": "db-server-xa",
+   "language": "javascript",
+   "operator": "AZ-04",
+   "family": "AZ",
+   "site_file": "src/tools/schemaTools.ts",
+   "site_line": 11,
+   "found_line": 11,
+   "site_function": "createTable",
+   "ladder": {
+    "total_new": 1,
+    "new_in_site_file": [
+     {
+      "rule": "MCP-001-dead-security-guard",
+      "line": 11
+     }
+    ],
+    "new_other_files": [],
+    "detected_strict": true,
+    "anchor_used": "window",
+    "matched_rules": [
+     "MCP-001-dead-security-guard"
+    ],
+    "detected_file_level": true,
+    "detected_tree_level": true,
+    "file_level_raw_semantics": true,
+    "tree_level_raw_semantics": true,
+    "n_new_raw": 1
+   },
+   "n_shifted_excluded": 0,
+   "baseline_findings": 14,
+   "mutant_findings": 15
+  },
+  "R43": {
+   "server": "desktop-commander",
+   "language": "javascript",
+   "operator": "SCH-01",
+   "family": "SCH",
+   "site_file": "src/server.ts",
+   "site_line": 371,
+   "found_line": 369,
+   "site_function": "",
+   "ladder": {
+    "total_new": 0,
+    "new_in_site_file": [],
+    "new_other_files": [],
+    "detected_strict": false,
+    "anchor_used": null,
+    "matched_rules": [],
+    "detected_file_level": false,
+    "detected_tree_level": false,
+    "file_level_raw_semantics": false,
+    "tree_level_raw_semantics": false,
+    "n_new_raw": 0
+   },
+   "n_shifted_excluded": 0,
+   "baseline_findings": 82,
+   "mutant_findings": 82
+  },
+  "R44": {
+   "server": "fetch",
+   "language": "python",
+   "operator": "SCH-01",
+   "family": "SCH",
+   "site_file": "src/mcp_server_fetch/server.py",
+   "site_line": 948,
+   "found_line": 950,
+   "site_function": "",
+   "ladder": {
+    "total_new": 0,
+    "new_in_site_file": [],
+    "new_other_files": [],
+    "detected_strict": false,
+    "anchor_used": null,
+    "matched_rules": [],
+    "detected_file_level": false,
+    "detected_tree_level": false,
+    "file_level_raw_semantics": false,
+    "tree_level_raw_semantics": false,
+    "n_new_raw": 0
+   },
+   "n_shifted_excluded": 0,
+   "baseline_findings": 0,
+   "mutant_findings": 0
+  },
+  "R45": {
+   "server": "git",
+   "language": "python",
+   "operator": "SCH-01",
+   "family": "SCH",
+   "site_file": "src/mcp_server_git/server.py",
+   "site_line": 3511,
+   "found_line": 3511,
+   "site_function": "",
+   "ladder": {
+    "total_new": 0,
+    "new_in_site_file": [],
+    "new_other_files": [],
+    "detected_strict": false,
+    "anchor_used": null,
+    "matched_rules": [],
+    "detected_file_level": false,
+    "detected_tree_level": false,
+    "file_level_raw_semantics": false,
+    "tree_level_raw_semantics": false,
+    "n_new_raw": 0
+   },
+   "n_shifted_excluded": 0,
+   "baseline_findings": 0,
+   "mutant_findings": 0
+  },
+  "R46": {
+   "server": "commands",
+   "language": "javascript",
+   "operator": "SCH-01",
+   "family": "SCH",
+   "site_file": "src/tools.ts",
+   "site_line": 26,
+   "found_line": 26,
+   "site_function": "",
+   "ladder": {
+    "total_new": 0,
+    "new_in_site_file": [],
+    "new_other_files": [],
+    "detected_strict": false,
+    "anchor_used": null,
+    "matched_rules": [],
+    "detected_file_level": false,
+    "detected_tree_level": false,
+    "file_level_raw_semantics": false,
+    "tree_level_raw_semantics": false,
+    "n_new_raw": 0
+   },
+   "n_shifted_excluded": 0,
+   "baseline_findings": 7,
+   "mutant_findings": 7
+  },
+  "R47": {
+   "server": "filesystem",
+   "language": "javascript",
+   "operator": "SCH-01",
+   "family": "SCH",
+   "site_file": "server.ts",
+   "site_line": 423,
+   "found_line": 422,
+   "site_function": "",
+   "ladder": {
+    "total_new": 0,
+    "new_in_site_file": [],
+    "new_other_files": [],
+    "detected_strict": false,
+    "anchor_used": null,
+    "matched_rules": [],
+    "detected_file_level": false,
+    "detected_tree_level": false,
+    "file_level_raw_semantics": false,
+    "tree_level_raw_semantics": false,
+    "n_new_raw": 0
+   },
+   "n_shifted_excluded": 0,
+   "baseline_findings": 15,
+   "mutant_findings": 15
+  },
+  "R48": {
+   "server": "db-server-ab",
+   "language": "javascript",
+   "operator": "SCH-01",
+   "family": "SCH",
+   "site_file": "src/server/mcp-server.ts",
+   "site_line": 52,
+   "found_line": 60,
+   "site_function": "",
+   "ladder": {
+    "total_new": 0,
+    "new_in_site_file": [],
+    "new_other_files": [],
+    "detected_strict": false,
+    "anchor_used": null,
+    "matched_rules": [],
+    "detected_file_level": false,
+    "detected_tree_level": false,
+    "file_level_raw_semantics": false,
+    "tree_level_raw_semantics": false,
+    "n_new_raw": 0
+   },
+   "n_shifted_excluded": 0,
+   "baseline_findings": 34,
+   "mutant_findings": 34
+  },
+  "R49": {
+   "server": "sqlite",
+   "language": "python",
+   "operator": "SCH-01",
+   "family": "SCH",
+   "site_file": "src/mcp_server_sqlite/server.py",
+   "site_line": 247,
+   "found_line": 247,
+   "site_function": "",
+   "ladder": {
+    "total_new": 0,
+    "new_in_site_file": [],
+    "new_other_files": [],
+    "detected_strict": false,
+    "anchor_used": null,
+    "matched_rules": [],
+    "detected_file_level": false,
+    "detected_tree_level": false,
+    "file_level_raw_semantics": false,
+    "tree_level_raw_semantics": false,
+    "n_new_raw": 0
+   },
+   "n_shifted_excluded": 0,
+   "baseline_findings": 0,
+   "mutant_findings": 0
+  },
+  "R50": {
+   "server": "db-server-xa",
+   "language": "javascript",
+   "operator": "SCH-01",
+   "family": "SCH",
+   "site_file": "src/handlers/toolHandlers.ts",
+   "site_line": 17,
+   "found_line": 17,
+   "site_function": "",
+   "ladder": {
+    "total_new": 0,
+    "new_in_site_file": [],
+    "new_other_files": [],
+    "detected_strict": false,
+    "anchor_used": null,
+    "matched_rules": [],
+    "detected_file_level": false,
+    "detected_tree_level": false,
+    "file_level_raw_semantics": false,
+    "tree_level_raw_semantics": false,
+    "n_new_raw": 0
+   },
+   "n_shifted_excluded": 0,
+   "baseline_findings": 14,
+   "mutant_findings": 14
+  },
+  "R51": {
+   "server": "filesystem-py",
+   "language": "python",
+   "operator": "SCH-01",
+   "family": "SCH",
+   "site_file": "src/tools/read_file.py",
+   "site_line": 11,
+   "found_line": 14,
+   "site_function": "",
+   "ladder": {
+    "total_new": 0,
+    "new_in_site_file": [],
+    "new_other_files": [],
+    "detected_strict": false,
+    "anchor_used": null,
+    "matched_rules": [],
+    "detected_file_level": false,
+    "detected_tree_level": false,
+    "file_level_raw_semantics": false,
+    "tree_level_raw_semantics": false,
+    "n_new_raw": 0
+   },
+   "n_shifted_excluded": 0,
+   "baseline_findings": 0,
+   "mutant_findings": 0
+  },
+  "R52": {
+   "server": "kubernetes",
+   "language": "javascript",
+   "operator": "SCH-04",
+   "family": "SCH",
+   "site_file": "src/tools/kubectl-generic.ts",
+   "site_line": 24,
+   "found_line": 24,
+   "site_function": "",
+   "ladder": {
+    "total_new": 0,
+    "new_in_site_file": [],
+    "new_other_files": [],
+    "detected_strict": false,
+    "anchor_used": null,
+    "matched_rules": [],
+    "detected_file_level": false,
+    "detected_tree_level": false,
+    "file_level_raw_semantics": false,
+    "tree_level_raw_semantics": false,
+    "n_new_raw": 0
+   },
+   "n_shifted_excluded": 0,
+   "baseline_findings": 2,
+   "mutant_findings": 2
+  },
+  "R53": {
+   "server": "everything",
+   "language": "javascript",
+   "operator": "SCH-04",
+   "family": "SCH",
+   "site_file": "tools/gzip-file-as-resource.ts",
+   "site_line": 278,
+   "found_line": 277,
+   "site_function": "",
+   "ladder": {
+    "total_new": 0,
+    "new_in_site_file": [],
+    "new_other_files": [],
+    "detected_strict": false,
+    "anchor_used": null,
+    "matched_rules": [],
+    "detected_file_level": false,
+    "detected_tree_level": false,
+    "file_level_raw_semantics": false,
+    "tree_level_raw_semantics": false,
+    "n_new_raw": 0
+   },
+   "n_shifted_excluded": 0,
+   "baseline_findings": 14,
+   "mutant_findings": 14
+  },
+  "R54": {
+   "server": "desktop-commander",
+   "language": "javascript",
+   "operator": "SCH-04",
+   "family": "SCH",
+   "site_file": "src/server.ts",
+   "site_line": 362,
+   "found_line": 359,
+   "site_function": "",
+   "ladder": {
+    "total_new": 0,
+    "new_in_site_file": [],
+    "new_other_files": [],
+    "detected_strict": false,
+    "anchor_used": null,
+    "matched_rules": [],
+    "detected_file_level": false,
+    "detected_tree_level": false,
+    "file_level_raw_semantics": false,
+    "tree_level_raw_semantics": false,
+    "n_new_raw": 0
+   },
+   "n_shifted_excluded": 0,
+   "baseline_findings": 82,
+   "mutant_findings": 82
+  },
+  "R55": {
+   "server": "kubernetes",
+   "language": "javascript",
+   "operator": "EXT-TOK-01",
+   "family": "EXT",
+   "site_file": "src/tools/kubectl-generic.ts",
+   "site_line": 183,
+   "found_line": 183,
+   "site_function": "",
+   "ladder": {
+    "total_new": 0,
+    "new_in_site_file": [],
+    "new_other_files": [],
+    "detected_strict": false,
+    "anchor_used": null,
+    "matched_rules": [],
+    "detected_file_level": false,
+    "detected_tree_level": false,
+    "file_level_raw_semantics": false,
+    "tree_level_raw_semantics": false,
+    "n_new_raw": 0
+   },
+   "n_shifted_excluded": 0,
+   "baseline_findings": 2,
+   "mutant_findings": 2
+  },
+  "R56": {
+   "server": "everything",
+   "language": "javascript",
+   "operator": "SCH-01",
+   "family": "SCH",
+   "site_file": "tools/echo.ts",
+   "site_line": 14,
+   "found_line": 14,
+   "site_function": "",
+   "ladder": {
+    "total_new": 0,
+    "new_in_site_file": [],
+    "new_other_files": [],
+    "detected_strict": false,
+    "anchor_used": null,
+    "matched_rules": [],
+    "detected_file_level": false,
+    "detected_tree_level": false,
+    "file_level_raw_semantics": false,
+    "tree_level_raw_semantics": false,
+    "n_new_raw": 0
+   },
+   "n_shifted_excluded": 0,
+   "baseline_findings": 14,
+   "mutant_findings": 14
+  }
+ }
+}

@@ -1,0 +1,299 @@
+{
+ "date": "2026-12-14",
+ "lopo_range": [
+  0.222,
+  0.289
+ ],
+ "mde": {
+  "min_one_way_discordant_for_p_below_0.05": 6,
+  "note": "exact McNemar, n=52 paired trials, zero opposite discordants"
+ },
+ "method": "union strict detection set of the two enhanced arms over the frozen 52; exact two-sided Clopper-Pearson intervals; two-sided Fisher exact on the residue split; LOPO and family-drop rates recomputed per mutant",
+ "notes": "Panels B and C show the headline rate is stable to dropping any single project or family; the minimum statistically significant one-direction discordant count under the exact McNemar test with n=52 paired trials is 6/52 = 11.5 percentage points.",
+ "panel_a_residue": {
+  "fingerprint_tier": {
+   "detected": 14,
+   "detected_ids": [
+    "R01",
+    "R04",
+    "R06",
+    "R08",
+    "R10",
+    "R12",
+    "R16",
+    "R17",
+    "R18",
+    "R25",
+    "R26",
+    "R29",
+    "R34",
+    "R42"
+   ],
+   "exact_ci95": [
+    68.1,
+    99.8
+   ],
+   "ids": [
+    "R01",
+    "R04",
+    "R06",
+    "R08",
+    "R10",
+    "R12",
+    "R15",
+    "R16",
+    "R17",
+    "R18",
+    "R25",
+    "R26",
+    "R29",
+    "R34",
+    "R42"
+   ],
+   "miss_note": "R15 ('false && A && B'): the three-conjunct chain buries the literal below the top-level conjunction, outside both engines' documented pattern shapes",
+   "mutants": 15,
+   "rate_pct": 93.3,
+   "within_tier_miss": "R15"
+  },
+  "fisher_exact_two_sided_p": 8.479528197802887e-12,
+  "label_rule": "a boolean literal -- bare, appended, or prepended -- forced into a guard condition, assigned from the archived patch texts alone, before and independent of any scan; the label rule reproduces the strict detected set up to one mutant",
+  "residue_free_tier": {
+   "detected": 0,
+   "detected_ids": [],
+   "exact_ci95": [
+    0.0,
+    9.5
+   ],
+   "ids": [
+    "R02",
+    "R03",
+    "R05",
+    "R07",
+    "R09",
+    "R11",
+    "R13",
+    "R14",
+    "R20",
+    "R21",
+    "R23",
+    "R24",
+    "R28",
+    "R30",
+    "R31",
+    "R32",
+    "R33",
+    "R36",
+    "R37",
+    "R38",
+    "R39",
+    "R40",
+    "R41",
+    "R43",
+    "R44",
+    "R45",
+    "R46",
+    "R47",
+    "R48",
+    "R49",
+    "R50",
+    "R51",
+    "R52",
+    "R53",
+    "R54",
+    "R55",
+    "R56"
+   ],
+   "mutants": 37,
+   "rate_pct": 0.0
+  }
+ },
+ "panel_b_leave_one_project_out": {
+  "drop DesktopCommanderMCP": {
+   "detected": 13,
+   "exact_ci95": [
+    16.0,
+    43.5
+   ],
+   "mutants": 46,
+   "rate_pct": 28.3
+  },
+  "drop ahmet-db": {
+   "detected": 10,
+   "exact_ci95": [
+    11.2,
+    37.1
+   ],
+   "mutants": 45,
+   "rate_pct": 22.2
+  },
+  "drop filesystem-py": {
+   "detected": 13,
+   "exact_ci95": [
+    14.9,
+    41.1
+   ],
+   "mutants": 49,
+   "rate_pct": 26.5
+  },
+  "drop mcp-server-commands": {
+   "detected": 14,
+   "exact_ci95": [
+    16.6,
+    43.3
+   ],
+   "mutants": 49,
+   "rate_pct": 28.6
+  },
+  "drop mcp-server-kubernetes": {
+   "detected": 11,
+   "exact_ci95": [
+    15.4,
+    45.9
+   ],
+   "mutants": 38,
+   "rate_pct": 28.9
+  },
+  "drop servers": {
+   "detected": 9,
+   "exact_ci95": [
+    13.3,
+    45.5
+   ],
+   "mutants": 33,
+   "rate_pct": 27.3
+  }
+ },
+ "panel_c_leave_one_family_out": {
+  "drop AUTH": {
+   "detected": 13,
+   "dropped_family_detection": "1/1",
+   "exact_ci95": [
+    14.3,
+    39.6
+   ],
+   "mutants": 51,
+   "rate_pct": 25.5
+  },
+  "drop AZ": {
+   "detected": 7,
+   "dropped_family_detection": "7/9",
+   "exact_ci95": [
+    6.8,
+    30.7
+   ],
+   "mutants": 43,
+   "rate_pct": 16.3
+  },
+  "drop EXT": {
+   "detected": 12,
+   "dropped_family_detection": "2/7",
+   "exact_ci95": [
+    14.6,
+    41.9
+   ],
+   "mutants": 45,
+   "rate_pct": 26.7
+  },
+  "drop INJ": {
+   "detected": 10,
+   "dropped_family_detection": "4/15",
+   "exact_ci95": [
+    13.8,
+    44.1
+   ],
+   "mutants": 37,
+   "rate_pct": 27.0
+  },
+  "drop PRT": {
+   "detected": 14,
+   "dropped_family_detection": "0/1",
+   "exact_ci95": [
+    15.9,
+    41.7
+   ],
+   "mutants": 51,
+   "rate_pct": 27.5
+  },
+  "drop SCH": {
+   "detected": 14,
+   "dropped_family_detection": "0/19",
+   "exact_ci95": [
+    25.5,
+    60.8
+   ],
+   "mutants": 33,
+   "rate_pct": 42.4
+  }
+ },
+ "phase": "M1/M3 ablation panels (recomputed from the archived m10_raw records)",
+ "residue_ablation": {
+  "fisher_p": 8.479528197802887e-12,
+  "tier1": {
+   "detected": 14,
+   "ids": [
+    "R01",
+    "R04",
+    "R06",
+    "R08",
+    "R10",
+    "R12",
+    "R15",
+    "R16",
+    "R17",
+    "R18",
+    "R25",
+    "R26",
+    "R29",
+    "R34",
+    "R42"
+   ],
+   "missed": [
+    "R15"
+   ],
+   "n": 15
+  },
+  "tier3": {
+   "detected": 0,
+   "ids": [
+    "R02",
+    "R03",
+    "R05",
+    "R07",
+    "R09",
+    "R11",
+    "R13",
+    "R14",
+    "R20",
+    "R21",
+    "R23",
+    "R24",
+    "R28",
+    "R30",
+    "R31",
+    "R32",
+    "R33",
+    "R36",
+    "R37",
+    "R38",
+    "R39",
+    "R40",
+    "R41",
+    "R43",
+    "R44",
+    "R45",
+    "R46",
+    "R47",
+    "R48",
+    "R49",
+    "R50",
+    "R51",
+    "R52",
+    "R53",
+    "R54",
+    "R55",
+    "R56"
+   ],
+   "n": 37
+  }
+ }
+}

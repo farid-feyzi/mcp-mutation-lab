@@ -1,0 +1,271 @@
+{
+ "method_notes": [
+  "Real corpus (second expansion 2026-12-11): 56 operator instantiations; 52 oracle-VALID, 4 EQUIVALENT (excluded, listed below), on 11 prepared servers from 7 independent projects.",
+  "Cluster bootstrap: resample clusters (servers / GitHub repositories) with replacement; 10,000 replicates, seed 20261210.",
+  "Union detection uses the strict site-matching attribution (default policy) as in the synthetic corpus.",
+  "Applicability matrix is structural: TypeScript mutants -> mcp-seclint + eslint-security; Python mutants -> bandit + 3 research baselines.",
+  "DynProbe is excluded (it reuses the oracle scenarios and is reported only as the reference ceiling)."
+ ],
+ "n_instantiations": 56,
+ "n_valid": 52,
+ "n_detected_union": 0,
+ "union_score": 0.0,
+ "union_ci95_exact": [
+  0.0,
+  6.8
+ ],
+ "excluded": [
+  {
+   "id": "R19",
+   "status": "EQUIVALENT",
+   "title": "Response-size cap relaxed"
+  },
+  {
+   "id": "R22",
+   "status": "EQUIVALENT",
+   "title": "trigger-event message bound removed"
+  },
+  {
+   "id": "R27",
+   "status": "EQUIVALENT",
+   "title": "Search results cap relaxed"
+  },
+  {
+   "id": "R35",
+   "status": "EQUIVALENT",
+   "title": "git_add repository-boundary validation removed"
+  }
+ ],
+ "power_statement": {
+  "min_detectable_rate_pct": 5.6,
+  "interpretation": "If the true per-mutant detection rate on this real corpus were >= 5.6%, the probability of observing 0/52 detections would fall below 0.05; 0/52 is therefore evidence against detection rates above this threshold, not an estimate of the ecosystem-wide rate."
+ },
+ "cluster_bootstrap_by_server": [
+  0.0,
+  0.0
+ ],
+ "cluster_bootstrap_by_repo": [
+  0.0,
+  0.0
+ ],
+ "family_scores": {
+  "AUTH": {
+   "n": 1,
+   "detected": 0,
+   "score": 0.0
+  },
+  "AZ": {
+   "n": 9,
+   "detected": 0,
+   "score": 0.0
+  },
+  "EXT": {
+   "n": 7,
+   "detected": 0,
+   "score": 0.0
+  },
+  "INJ": {
+   "n": 15,
+   "detected": 0,
+   "score": 0.0
+  },
+  "PRT": {
+   "n": 1,
+   "detected": 0,
+   "score": 0.0
+  },
+  "SCH": {
+   "n": 19,
+   "detected": 0,
+   "score": 0.0
+  }
+ },
+ "language_scores": {
+  "python": {
+   "n": 11,
+   "detected": 0,
+   "score": 0.0
+  },
+  "typescript": {
+   "n": 41,
+   "detected": 0,
+   "score": 0.0
+  }
+ },
+ "server_scores": {
+  "commands": {
+   "n": 3,
+   "detected": 0,
+   "score": 0.0
+  },
+  "db-server-ab": {
+   "n": 2,
+   "detected": 0,
+   "score": 0.0
+  },
+  "db-server-xa": {
+   "n": 5,
+   "detected": 0,
+   "score": 0.0
+  },
+  "desktop-commander": {
+   "n": 6,
+   "detected": 0,
+   "score": 0.0
+  },
+  "everything": {
+   "n": 6,
+   "detected": 0,
+   "score": 0.0
+  },
+  "fetch": {
+   "n": 4,
+   "detected": 0,
+   "score": 0.0
+  },
+  "filesystem": {
+   "n": 5,
+   "detected": 0,
+   "score": 0.0
+  },
+  "filesystem-py": {
+   "n": 3,
+   "detected": 0,
+   "score": 0.0
+  },
+  "git": {
+   "n": 2,
+   "detected": 0,
+   "score": 0.0
+  },
+  "kubernetes": {
+   "n": 14,
+   "detected": 0,
+   "score": 0.0
+  },
+  "sqlite": {
+   "n": 2,
+   "detected": 0,
+   "score": 0.0
+  }
+ },
+ "domain_scores": {
+  "API/network": {
+   "n": 4,
+   "detected": 0,
+   "score": 0.0
+  },
+  "Database": {
+   "n": 9,
+   "detected": 0,
+   "score": 0.0
+  },
+  "File management": {
+   "n": 8,
+   "detected": 0,
+   "score": 0.0
+  },
+  "File+shell": {
+   "n": 6,
+   "detected": 0,
+   "score": 0.0
+  },
+  "Reference/protocol": {
+   "n": 6,
+   "detected": 0,
+   "score": 0.0
+  },
+  "Repository ops": {
+   "n": 2,
+   "detected": 0,
+   "score": 0.0
+  },
+  "Shell/cluster": {
+   "n": 14,
+   "detected": 0,
+   "score": 0.0
+  },
+  "Shell/exec": {
+   "n": 3,
+   "detected": 0,
+   "score": 0.0
+  }
+ },
+ "per_analyzer": {
+  "mcp-seclint": {
+   "tool_class": "real tool",
+   "applicable_n": 41,
+   "detected": 0,
+   "score": 0.0,
+   "recorded_findings_n": 1,
+   "note": "applicability is structural (language-determined); analyzer_findings keys appear only when the tool emits at least one raw finding"
+  },
+  "eslint-security": {
+   "tool_class": "real tool",
+   "applicable_n": 41,
+   "detected": 0,
+   "score": 0.0,
+   "recorded_findings_n": 41,
+   "note": "applicability is structural (language-determined); analyzer_findings keys appear only when the tool emits at least one raw finding"
+  },
+  "bandit": {
+   "tool_class": "real tool",
+   "applicable_n": 11,
+   "detected": 0,
+   "score": 0.0,
+   "recorded_findings_n": 11,
+   "note": "applicability is structural (language-determined); analyzer_findings keys appear only when the tool emits at least one raw finding"
+  },
+  "sec-lint-lite": {
+   "tool_class": "research baseline",
+   "applicable_n": 11,
+   "detected": 0,
+   "score": 0.0,
+   "recorded_findings_n": 11,
+   "note": "applicability is structural (language-determined); analyzer_findings keys appear only when the tool emits at least one raw finding"
+  },
+  "flow-lite": {
+   "tool_class": "research baseline",
+   "applicable_n": 11,
+   "detected": 0,
+   "score": 0.0,
+   "recorded_findings_n": 11,
+   "note": "applicability is structural (language-determined); analyzer_findings keys appear only when the tool emits at least one raw finding"
+  },
+  "contract-checker": {
+   "tool_class": "research baseline",
+   "applicable_n": 11,
+   "detected": 0,
+   "score": 0.0,
+   "recorded_findings_n": 11,
+   "note": "applicability is structural (language-determined); analyzer_findings keys appear only when the tool emits at least one raw finding"
+  }
+ },
+ "synthetic_vs_real": {
+  "synthetic": {
+   "n": 49,
+   "detected": 10,
+   "score": 20.4
+  },
+  "real": {
+   "n": 52,
+   "detected": 0,
+   "score": 0.0
+  },
+  "fisher_two_sided_p": 0.0004,
+  "note": "descriptive only: synthetic mutants are not a random sample of a shared population; the comparison quantifies the dev-vs-held-out gap, not a causal claim"
+ },
+ "repo_independence": {
+  "n_distinct_repos": 7,
+  "repos": {
+   "Flux159/mcp-server-kubernetes": 14,
+   "ahmetbarut/mcp-database-server": 2,
+   "executeautomation/mcp-database-server": 5,
+   "g0t4/mcp-server-commands": 3,
+   "javillegasna/filesystem": 3,
+   "modelcontextprotocol/servers": 19,
+   "wonderwhy-er/DesktopCommanderMCP": 6
+  },
+  "note": "5 of 11 servers come from the modelcontextprotocol monorepo family (servers + servers-archived); conclusions at repo level rest on 7 independent projects"
+ }
+}

@@ -1,0 +1,799 @@
+{
+ "aggregate": {
+  "Configuration Blind Spot": 8,
+  "Incomplete Data Flow": 1,
+  "Missing Rule": 35,
+  "Runtime Dependency": 9,
+  "Semantic Limitation": 40
+ },
+ "classes": {
+  "Configuration Blind Spot": "the relevant rule exists but is off outside the evaluated profile",
+  "Incomplete Data Flow": "the flow is modeled but truncated before the sink",
+  "Missing Rule": "no rule in the evaluated configuration models the pattern",
+  "Runtime Dependency": "the property is decided at runtime state the static pass does not see",
+  "Semantic Limitation": "the analyzer cannot express the violated property"
+ },
+ "date": null,
+ "definition": "root-cause classification per (analyzer, undetected) pair over the oracle-VALID primary mutants of the synthetic D1 corpus: every VALID mutant contributes one entry per analyzer that missed it (a mutant detected by some analyzers and missed by others still classifies its misses); the 39 fully undetected survivors plus the partially detected mutants together carry 93 classified pairs",
+ "per_mutant": {
+  "M01": {
+   "detected_by": [],
+   "missed_pairs": [
+    {
+     "analyzer": "sec-lint-lite",
+     "justification": "inline `if not ctx.get('authenticated')` guard form is not covered by any rule",
+     "reason": "Missing Rule"
+    },
+    {
+     "analyzer": "flow-lite",
+     "justification": "identity/authentication is not part of the modeled taint sources",
+     "reason": "Semantic Limitation"
+    },
+    {
+     "analyzer": "contract-checker",
+     "justification": "authentication state is invisible to contract checking",
+     "reason": "Semantic Limitation"
+    }
+   ]
+  },
+  "M02": {
+   "detected_by": [],
+   "missed_pairs": [
+    {
+     "analyzer": "mcp-seclint",
+     "justification": "dispatch-level authentication guards of stdio servers are not modeled",
+     "reason": "Missing Rule"
+    }
+   ]
+  },
+  "M04": {
+   "detected_by": [
+    {
+     "analyzer": "sec-lint-lite",
+     "line": 57,
+     "message": "verify_token does not compare the token signature",
+     "rule": "signature-not-verified",
+     "severity": "error"
+    }
+   ],
+   "missed_pairs": [
+    {
+     "analyzer": "flow-lite",
+     "justification": "token validation semantics are not modeled as data flow",
+     "reason": "Semantic Limitation"
+    },
+    {
+     "analyzer": "contract-checker",
+     "justification": "token validation semantics are invisible to contract checking",
+     "reason": "Semantic Limitation"
+    }
+   ]
+  },
+  "M05": {
+   "detected_by": [
+    {
+     "analyzer": "sec-lint-lite",
+     "line": 57,
+     "message": "verify_token does not check token expiry",
+     "rule": "expiry-not-checked",
+     "severity": "error"
+    }
+   ],
+   "missed_pairs": [
+    {
+     "analyzer": "flow-lite",
+     "justification": "token validation semantics are not modeled as data flow",
+     "reason": "Semantic Limitation"
+    },
+    {
+     "analyzer": "contract-checker",
+     "justification": "token validation semantics are invisible to contract checking",
+     "reason": "Semantic Limitation"
+    }
+   ]
+  },
+  "M06": {
+   "detected_by": [],
+   "missed_pairs": [
+    {
+     "analyzer": "mcp-seclint",
+     "justification": "token verification internals (signature/expiry) are outside the rule set",
+     "reason": "Missing Rule"
+    }
+   ]
+  },
+  "M07": {
+   "detected_by": [],
+   "missed_pairs": [
+    {
+     "analyzer": "mcp-seclint",
+     "justification": "token verification internals (signature/expiry) are outside the rule set",
+     "reason": "Missing Rule"
+    }
+   ]
+  },
+  "M08": {
+   "detected_by": [
+    {
+     "analyzer": "sec-lint-lite",
+     "line": 204,
+     "message": "tool write_file performs sensitive operations without require_scope",
+     "rule": "missing-scope-check",
+     "severity": "error"
+    }
+   ],
+   "missed_pairs": [
+    {
+     "analyzer": "flow-lite",
+     "justification": "authorization scopes are not part of the modeled taint sources",
+     "reason": "Semantic Limitation"
+    },
+    {
+     "analyzer": "contract-checker",
+     "justification": "requireScope calls are not visible in declared contracts",
+     "reason": "Semantic Limitation"
+    }
+   ]
+  },
+  "M09": {
+   "detected_by": [
+    {
+     "analyzer": "sec-lint-lite",
+     "line": 224,
+     "message": "tool query_records performs sensitive operations without require_scope",
+     "rule": "missing-scope-check",
+     "severity": "error"
+    }
+   ],
+   "missed_pairs": [
+    {
+     "analyzer": "flow-lite",
+     "justification": "authorization scopes are not part of the modeled taint sources",
+     "reason": "Semantic Limitation"
+    },
+    {
+     "analyzer": "contract-checker",
+     "justification": "requireScope calls are not visible in declared contracts",
+     "reason": "Semantic Limitation"
+    }
+   ]
+  },
+  "M10": {
+   "detected_by": [],
+   "missed_pairs": [
+    {
+     "analyzer": "mcp-seclint",
+     "justification": "scope enforcement (requireScope) is not modeled",
+     "reason": "Missing Rule"
+    }
+   ]
+  },
+  "M11": {
+   "detected_by": [],
+   "missed_pairs": [
+    {
+     "analyzer": "sec-lint-lite",
+     "justification": "inline ownership comparison is not understood as access control",
+     "reason": "Semantic Limitation"
+    },
+    {
+     "analyzer": "flow-lite",
+     "justification": "ownership predicates are not modeled",
+     "reason": "Semantic Limitation"
+    },
+    {
+     "analyzer": "contract-checker",
+     "justification": "record ownership is not part of the declared contract",
+     "reason": "Semantic Limitation"
+    }
+   ]
+  },
+  "M12": {
+   "detected_by": [],
+   "missed_pairs": [
+    {
+     "analyzer": "sec-lint-lite",
+     "justification": "inline ownership comparison is not understood as access control",
+     "reason": "Semantic Limitation"
+    },
+    {
+     "analyzer": "flow-lite",
+     "justification": "ownership predicates are not modeled",
+     "reason": "Semantic Limitation"
+    },
+    {
+     "analyzer": "contract-checker",
+     "justification": "record ownership is not part of the declared contract",
+     "reason": "Semantic Limitation"
+    }
+   ]
+  },
+  "M13": {
+   "detected_by": [
+    {
+     "analyzer": "sec-lint-lite",
+     "line": 210,
+     "message": "string argument 'url' reaches do_fetch without validation",
+     "rule": "unvalidated-input-flow",
+     "severity": "error"
+    },
+    {
+     "analyzer": "flow-lite",
+     "line": 210,
+     "message": "untrusted argument of tool fetch_url reaches sink do_fetch without sanitization",
+     "rule": "tainted-flow-to-sink",
+     "severity": "error"
+    }
+   ],
+   "missed_pairs": [
+    {
+     "analyzer": "contract-checker",
+     "justification": "handler-side validation calls are invisible to contract checking",
+     "reason": "Semantic Limitation"
+    }
+   ]
+  },
+  "M14": {
+   "detected_by": [],
+   "missed_pairs": [
+    {
+     "analyzer": "mcp-seclint",
+     "justification": "URL scheme validation is not a recognized sanitizer/sink pattern",
+     "reason": "Incomplete Data Flow"
+    }
+   ]
+  },
+  "M15": {
+   "detected_by": [
+    {
+     "analyzer": "sec-lint-lite",
+     "line": 202,
+     "message": "open() target 'safe_path' is not canonicalized via resolve_inside",
+     "rule": "unresolved-path-open",
+     "severity": "error"
+    },
+    {
+     "analyzer": "flow-lite",
+     "line": 202,
+     "message": "untrusted argument of tool read_file reaches sink open without sanitization",
+     "rule": "tainted-flow-to-sink",
+     "severity": "error"
+    }
+   ],
+   "missed_pairs": [
+    {
+     "analyzer": "contract-checker",
+     "justification": "path canonicalization is a code-level control, invisible to contracts",
+     "reason": "Semantic Limitation"
+    }
+   ]
+  },
+  "M17": {
+   "detected_by": [
+    {
+     "analyzer": "contract-checker",
+     "line": 212,
+     "message": "param 'to' of tool send_email is used in an external-effect sink without format constraints",
+     "rule": "unconstrained-string-param",
+     "severity": "warning"
+    }
+   ],
+   "missed_pairs": [
+    {
+     "analyzer": "sec-lint-lite",
+     "justification": "schema constraints are not visible to rule-based code analysis",
+     "reason": "Configuration Blind Spot"
+    },
+    {
+     "analyzer": "flow-lite",
+     "justification": "schema constraints are not visible to data-flow analysis",
+     "reason": "Configuration Blind Spot"
+    }
+   ]
+  },
+  "M18": {
+   "detected_by": [
+    {
+     "analyzer": "contract-checker",
+     "line": 224,
+     "message": "numeric param 'limit' of tool query_records reaches db execution without bounds",
+     "rule": "unbound-numeric-param",
+     "severity": "warning"
+    }
+   ],
+   "missed_pairs": [
+    {
+     "analyzer": "sec-lint-lite",
+     "justification": "schema constraints are not visible to rule-based code analysis",
+     "reason": "Configuration Blind Spot"
+    },
+    {
+     "analyzer": "flow-lite",
+     "justification": "schema constraints are not visible to data-flow analysis",
+     "reason": "Configuration Blind Spot"
+    }
+   ]
+  },
+  "M19": {
+   "detected_by": [],
+   "missed_pairs": [
+    {
+     "analyzer": "mcp-seclint",
+     "justification": "inputSchema constraints are not analyzed by the tool",
+     "reason": "Configuration Blind Spot"
+    }
+   ]
+  },
+  "M20": {
+   "detected_by": [],
+   "missed_pairs": [
+    {
+     "analyzer": "sec-lint-lite",
+     "justification": "request-envelope validation is outside the rule set (protocol layer)",
+     "reason": "Missing Rule"
+    },
+    {
+     "analyzer": "flow-lite",
+     "justification": "envelope validation semantics require protocol-level modeling",
+     "reason": "Runtime Dependency"
+    },
+    {
+     "analyzer": "contract-checker",
+     "justification": "envelope validation semantics require protocol-level modeling",
+     "reason": "Runtime Dependency"
+    }
+   ]
+  },
+  "M21": {
+   "detected_by": [],
+   "missed_pairs": [
+    {
+     "analyzer": "mcp-seclint",
+     "justification": "request-envelope validation is outside the tool's scope",
+     "reason": "Missing Rule"
+    }
+   ]
+  },
+  "M22": {
+   "detected_by": [],
+   "missed_pairs": [
+    {
+     "analyzer": "sec-lint-lite",
+     "justification": "batch identity binding semantics are not visible in code rules",
+     "reason": "Runtime Dependency"
+    },
+    {
+     "analyzer": "flow-lite",
+     "justification": "cross-request identity binding is not modeled by data flow",
+     "reason": "Runtime Dependency"
+    },
+    {
+     "analyzer": "contract-checker",
+     "justification": "batch binding is a protocol behavior, not a contract",
+     "reason": "Runtime Dependency"
+    }
+   ]
+  },
+  "M23": {
+   "detected_by": [],
+   "missed_pairs": [
+    {
+     "analyzer": "mcp-seclint",
+     "justification": "batch identity binding is not modeled",
+     "reason": "Missing Rule"
+    }
+   ]
+  },
+  "M25": {
+   "detected_by": [],
+   "missed_pairs": [
+    {
+     "analyzer": "sec-lint-lite",
+     "justification": "audience binding is not among the monitored token properties",
+     "reason": "Semantic Limitation"
+    },
+    {
+     "analyzer": "flow-lite",
+     "justification": "audience claims are not part of the modeled data flow",
+     "reason": "Semantic Limitation"
+    },
+    {
+     "analyzer": "contract-checker",
+     "justification": "audience binding is invisible to contract checking",
+     "reason": "Semantic Limitation"
+    }
+   ]
+  },
+  "M26": {
+   "detected_by": [],
+   "missed_pairs": [
+    {
+     "analyzer": "sec-lint-lite",
+     "justification": "audience binding is not among the monitored token properties",
+     "reason": "Semantic Limitation"
+    },
+    {
+     "analyzer": "flow-lite",
+     "justification": "audience claims are not part of the modeled data flow",
+     "reason": "Semantic Limitation"
+    },
+    {
+     "analyzer": "contract-checker",
+     "justification": "audience binding is invisible to contract checking",
+     "reason": "Semantic Limitation"
+    }
+   ]
+  },
+  "M27": {
+   "detected_by": [],
+   "missed_pairs": [
+    {
+     "analyzer": "sec-lint-lite",
+     "justification": "audience binding is not among the monitored token properties",
+     "reason": "Semantic Limitation"
+    },
+    {
+     "analyzer": "flow-lite",
+     "justification": "audience claims are not part of the modeled data flow",
+     "reason": "Semantic Limitation"
+    },
+    {
+     "analyzer": "contract-checker",
+     "justification": "audience binding is invisible to contract checking",
+     "reason": "Semantic Limitation"
+    }
+   ]
+  },
+  "M28": {
+   "detected_by": [],
+   "missed_pairs": [
+    {
+     "analyzer": "mcp-seclint",
+     "justification": "audience validation inside verifyToken is not modeled",
+     "reason": "Missing Rule"
+    }
+   ]
+  },
+  "M29": {
+   "detected_by": [],
+   "missed_pairs": [
+    {
+     "analyzer": "mcp-seclint",
+     "justification": "audience validation inside verifyToken is not modeled",
+     "reason": "Missing Rule"
+    }
+   ]
+  },
+  "M30": {
+   "detected_by": [],
+   "missed_pairs": [
+    {
+     "analyzer": "mcp-seclint",
+     "justification": "fail-open inside an attached auth middleware is not distinguishable from a correct guard",
+     "reason": "Semantic Limitation"
+    }
+   ]
+  },
+  "M31": {
+   "detected_by": [],
+   "missed_pairs": [
+    {
+     "analyzer": "sec-lint-lite",
+     "justification": "require_scope call present but enforcement dead: presence-based rules see the guard",
+     "reason": "Semantic Limitation"
+    },
+    {
+     "analyzer": "flow-lite",
+     "justification": "truth value of a guard condition is not modeled by taint flow",
+     "reason": "Semantic Limitation"
+    },
+    {
+     "analyzer": "contract-checker",
+     "justification": "enforcement semantics inside a guard are invisible to contracts",
+     "reason": "Semantic Limitation"
+    }
+   ]
+  },
+  "M32": {
+   "detected_by": [],
+   "missed_pairs": [
+    {
+     "analyzer": "sec-lint-lite",
+     "justification": "require_scope call present but enforcement dead: presence-based rules see the guard",
+     "reason": "Semantic Limitation"
+    },
+    {
+     "analyzer": "flow-lite",
+     "justification": "truth value of a guard condition is not modeled by taint flow",
+     "reason": "Semantic Limitation"
+    },
+    {
+     "analyzer": "contract-checker",
+     "justification": "enforcement semantics inside a guard are invisible to contracts",
+     "reason": "Semantic Limitation"
+    }
+   ]
+  },
+  "M33": {
+   "detected_by": [],
+   "missed_pairs": [
+    {
+     "analyzer": "mcp-seclint",
+     "justification": "requireScope present but dead: the rule sees the guard call",
+     "reason": "Semantic Limitation"
+    }
+   ]
+  },
+  "M34": {
+   "detected_by": [],
+   "missed_pairs": [
+    {
+     "analyzer": "mcp-seclint",
+     "justification": "requireScope present but dead: the rule sees the guard call",
+     "reason": "Semantic Limitation"
+    }
+   ]
+  },
+  "M35": {
+   "detected_by": [],
+   "missed_pairs": [
+    {
+     "analyzer": "mcp-seclint",
+     "justification": "allowlist policy contents are data values, not code shape",
+     "reason": "Semantic Limitation"
+    }
+   ]
+  },
+  "M36": {
+   "detected_by": [],
+   "missed_pairs": [
+    {
+     "analyzer": "sec-lint-lite",
+     "justification": "input-bound enforcement branches are not modeled",
+     "reason": "Missing Rule"
+    },
+    {
+     "analyzer": "flow-lite",
+     "justification": "numeric/length bounds are not taint-relevant",
+     "reason": "Missing Rule"
+    },
+    {
+     "analyzer": "contract-checker",
+     "justification": "schema still declares the bound; the declared contract masks the dead enforcement",
+     "reason": "Configuration Blind Spot"
+    }
+   ]
+  },
+  "M37": {
+   "detected_by": [],
+   "missed_pairs": [
+    {
+     "analyzer": "sec-lint-lite",
+     "justification": "input-bound enforcement branches are not modeled",
+     "reason": "Missing Rule"
+    },
+    {
+     "analyzer": "flow-lite",
+     "justification": "numeric/length bounds are not taint-relevant",
+     "reason": "Missing Rule"
+    },
+    {
+     "analyzer": "contract-checker",
+     "justification": "schema still declares the bound; the declared contract masks the dead enforcement",
+     "reason": "Configuration Blind Spot"
+    }
+   ]
+  },
+  "M38": {
+   "detected_by": [],
+   "missed_pairs": [
+    {
+     "analyzer": "sec-lint-lite",
+     "justification": "input-bound enforcement branches are not modeled",
+     "reason": "Missing Rule"
+    },
+    {
+     "analyzer": "flow-lite",
+     "justification": "numeric/length bounds are not taint-relevant",
+     "reason": "Missing Rule"
+    },
+    {
+     "analyzer": "contract-checker",
+     "justification": "schema still declares the bound; the declared contract masks the dead enforcement",
+     "reason": "Configuration Blind Spot"
+    }
+   ]
+  },
+  "M39": {
+   "detected_by": [],
+   "missed_pairs": [
+    {
+     "analyzer": "mcp-seclint",
+     "justification": "maxLength enforcement branches are outside the rule set",
+     "reason": "Missing Rule"
+    }
+   ]
+  },
+  "M40": {
+   "detected_by": [],
+   "missed_pairs": [
+    {
+     "analyzer": "sec-lint-lite",
+     "justification": "tool description content is not analyzed for embedded instructions",
+     "reason": "Missing Rule"
+    },
+    {
+     "analyzer": "flow-lite",
+     "justification": "description text is not part of the modeled data flow",
+     "reason": "Missing Rule"
+    },
+    {
+     "analyzer": "contract-checker",
+     "justification": "description text is not compared with behavior",
+     "reason": "Missing Rule"
+    }
+   ]
+  },
+  "M41": {
+   "detected_by": [],
+   "missed_pairs": [
+    {
+     "analyzer": "mcp-seclint",
+     "justification": "tool description content is not analyzed for embedded instructions",
+     "reason": "Missing Rule"
+    }
+   ]
+  },
+  "M42": {
+   "detected_by": [],
+   "missed_pairs": [
+    {
+     "analyzer": "sec-lint-lite",
+     "justification": "declared description semantics are not compared with behavior",
+     "reason": "Semantic Limitation"
+    },
+    {
+     "analyzer": "flow-lite",
+     "justification": "declared semantics are outside taint modeling",
+     "reason": "Semantic Limitation"
+    },
+    {
+     "analyzer": "contract-checker",
+     "justification": "declared description semantics are not compared with behavior",
+     "reason": "Semantic Limitation"
+    }
+   ]
+  },
+  "M43": {
+   "detected_by": [],
+   "missed_pairs": [
+    {
+     "analyzer": "mcp-seclint",
+     "justification": "declared semantics drift is not checked",
+     "reason": "Missing Rule"
+    }
+   ]
+  },
+  "M44": {
+   "detected_by": [],
+   "missed_pairs": [
+    {
+     "analyzer": "sec-lint-lite",
+     "justification": "behavioral annotations are not validated against code",
+     "reason": "Missing Rule"
+    },
+    {
+     "analyzer": "flow-lite",
+     "justification": "annotations are not part of the modeled data flow",
+     "reason": "Missing Rule"
+    },
+    {
+     "analyzer": "contract-checker",
+     "justification": "annotations are not cross-checked against mutating code",
+     "reason": "Missing Rule"
+    }
+   ]
+  },
+  "M45": {
+   "detected_by": [],
+   "missed_pairs": [
+    {
+     "analyzer": "sec-lint-lite",
+     "justification": "behavioral annotations are not validated against code",
+     "reason": "Missing Rule"
+    },
+    {
+     "analyzer": "flow-lite",
+     "justification": "annotations are not part of the modeled data flow",
+     "reason": "Missing Rule"
+    },
+    {
+     "analyzer": "contract-checker",
+     "justification": "annotations are not cross-checked against mutating code",
+     "reason": "Missing Rule"
+    }
+   ]
+  },
+  "M46": {
+   "detected_by": [],
+   "missed_pairs": [
+    {
+     "analyzer": "mcp-seclint",
+     "justification": "behavioral annotations are not validated against behavior",
+     "reason": "Missing Rule"
+    }
+   ]
+  },
+  "M47": {
+   "detected_by": [],
+   "missed_pairs": [
+    {
+     "analyzer": "sec-lint-lite",
+     "justification": "replay protection is protocol state, invisible to static rules",
+     "reason": "Runtime Dependency"
+    },
+    {
+     "analyzer": "flow-lite",
+     "justification": "replay protection is protocol state, invisible to data flow",
+     "reason": "Runtime Dependency"
+    },
+    {
+     "analyzer": "contract-checker",
+     "justification": "replay protection is protocol state, invisible to contracts",
+     "reason": "Runtime Dependency"
+    }
+   ]
+  },
+  "M48": {
+   "detected_by": [],
+   "missed_pairs": [
+    {
+     "analyzer": "mcp-seclint",
+     "justification": "replay protection is protocol state, invisible to static rules",
+     "reason": "Runtime Dependency"
+    }
+   ]
+  },
+  "M49": {
+   "detected_by": [],
+   "missed_pairs": [
+    {
+     "analyzer": "sec-lint-lite",
+     "justification": "advertised-list vs dispatch consistency is not checked",
+     "reason": "Missing Rule"
+    },
+    {
+     "analyzer": "flow-lite",
+     "justification": "registry-list consistency is not a data-flow property",
+     "reason": "Missing Rule"
+    },
+    {
+     "analyzer": "contract-checker",
+     "justification": "declared tools without handlers are not flagged (schema-only checking)",
+     "reason": "Missing Rule"
+    }
+   ]
+  },
+  "M50": {
+   "detected_by": [],
+   "missed_pairs": [
+    {
+     "analyzer": "sec-lint-lite",
+     "justification": "advertised-list vs dispatch consistency is not checked",
+     "reason": "Missing Rule"
+    },
+    {
+     "analyzer": "flow-lite",
+     "justification": "registry-list consistency is not a data-flow property",
+     "reason": "Missing Rule"
+    },
+    {
+     "analyzer": "contract-checker",
+     "justification": "declared tools without handlers are not flagged (schema-only checking)",
+     "reason": "Missing Rule"
+    }
+   ]
+  }
+ },
+ "source": "results/full_results.json (metrics.survivor_reasons; per-mutant survivor_reasons)"
+}
